@@ -8,12 +8,152 @@
    "ensembleShrink": 0.3
   }
  },
- "status": "proposed",
+ "status": "shadow",
  "createdAt": "2026-11-22",
  "history": [
   {
    "date": "2026-11-22",
    "status": "proposed"
+  },
+  {
+   "date": "2026-11-29",
+   "status": "shadow",
+   "reason": "qua cửa kiểm định ở vn (M5)"
   }
- ]
+ ],
+ "testedAt": "2026-11-29",
+ "result": {
+  "status": "shadow",
+  "threshold": 0.9,
+  "passed": [
+   {
+    "g": "vn",
+    "h": "1m",
+    "model": "M5"
+   }
+  ],
+  "details": {
+   "us_eq": {
+    "1m": {
+     "model": "M5",
+     "skill": 0.00719,
+     "pBetter": 0.755,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0549,
+     "coverage": 0.8185,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": 0.0228,
+     "pBetter": 0.8495,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0745,
+     "coverage": 0.8188,
+     "ok": false
+    }
+   },
+   "sea": {
+    "1m": {
+     "model": "M5",
+     "skill": -0.00148,
+     "pBetter": 0.411,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.028,
+     "coverage": 0.7997,
+     "ok": false
+    },
+    "3m": {
+     "model": "M2",
+     "skill": 0.00638,
+     "pBetter": 0.6265,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0949,
+     "coverage": 0.822,
+     "ok": false
+    }
+   },
+   "cmd_fx": {
+    "1m": {
+     "model": "M5",
+     "skill": 0.02084,
+     "pBetter": 1,
+     "improvesOverBase": true,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.018,
+     "coverage": 0.8009,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": 0.03415,
+     "pBetter": 0.9905,
+     "improvesOverBase": true,
+     "champion": "M5",
+     "championSkill": 0.03318,
+     "ece": 0.0599,
+     "coverage": 0.7893,
+     "ok": false
+    }
+   },
+   "vn": {
+    "1m": {
+     "model": "M5",
+     "skill": 0.01983,
+     "pBetter": 0.9175,
+     "improvesOverBase": true,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0387,
+     "coverage": 0.7976,
+     "ok": true
+    },
+    "3m": {
+     "model": "M4",
+     "skill": 0.01741,
+     "pBetter": 0.6765,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0567,
+     "coverage": 0.788,
+     "ok": false
+    }
+   },
+   "crypto": {
+    "1m": {
+     "model": "M3",
+     "skill": 0.00231,
+     "pBetter": 0.5905,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0329,
+     "coverage": 0.8166,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": -0.00345,
+     "pBetter": 0.3845,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0474,
+     "coverage": 0.8239,
+     "ok": false
+    }
+   }
+  },
+  "reason": "qua cửa kiểm định ở vn (M5)"
+ }
 }
