@@ -1,0 +1,241 @@
+{
+ "schemaVersion": 1,
+ "month": "2026-12",
+ "date": "2026-12-01",
+ "version": "2.0.0",
+ "backtest": {
+  "1m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.23953,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0847,
+    "coverage": 0.8185,
+    "tailSkill": 0.0912
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24739,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.017,
+    "coverage": 0.7987,
+    "tailSkill": 0.00646
+   },
+   "cmd_fx": {
+    "champion": "M1",
+    "brier": 0.25302,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0564,
+    "coverage": 0.8012,
+    "tailSkill": 0.04033
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.25537,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.085,
+    "coverage": 0.7984,
+    "tailSkill": 0.02687
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25342,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0349,
+    "coverage": 0.811,
+    "tailSkill": 0.01571
+   }
+  },
+  "3m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.2272,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.1355,
+    "coverage": 0.8188,
+    "tailSkill": 0.06794
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24942,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0821,
+    "coverage": 0.8193,
+    "tailSkill": 0.01182
+   },
+   "cmd_fx": {
+    "champion": "M5",
+    "brier": 0.23803,
+    "skill": 0.0337,
+    "pBetter": 0.9945,
+    "ece": 0.0517,
+    "coverage": 0.7888,
+    "tailSkill": 0.02776
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.25202,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0728,
+    "coverage": 0.7888,
+    "tailSkill": 0.02399
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25512,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.084,
+    "coverage": 0.8252,
+    "tailSkill": 0.00298
+   }
+  }
+ },
+ "live": {
+  "1m": {
+   "cmd_fx": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "crypto": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "us_eq": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "sea": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "vn": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   }
+  },
+  "3m": {
+   "cmd_fx": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "crypto": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "us_eq": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "sea": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "vn": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   }
+  }
+ },
+ "champion": {
+  "us_eq": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "sea": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "cmd_fx": {
+   "1m": "M1",
+   "3m": "M5"
+  },
+  "vn": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "crypto": {
+   "1m": "M1",
+   "3m": "M1"
+  }
+ },
+ "postmortems": [],
+ "experiments": [
+  {
+   "id": "exp-001",
+   "title": "Xu hướng chỉ dùng 3 và 12 tháng",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-002",
+   "title": "Vĩ mô thêm độ dốc lợi suất",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-003",
+   "title": "Vùng giá bootstrap phần dư",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-004",
+   "title": "Vùng giá nở theo VIX",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-005",
+   "title": "Tổ hợp tin M1 ít hơn",
+   "status": "shadow",
+   "reason": "qua cửa kiểm định ở vn (M5)"
+  },
+  {
+   "id": "exp-006",
+   "title": "Việt Nam dùng xuất khẩu",
+   "status": "shadow",
+   "reason": "qua cửa kiểm định ở vn (M5)"
+  }
+ ],
+ "optimize": {
+  "accepted": false,
+  "reason": "p_better 0.2 < 0.8",
+  "changes": [
+   {
+    "key": "ewmaLambda",
+    "from": 0.94,
+    "to": 0.99,
+    "gain": 0.001458
+   },
+   {
+    "key": "driftShrink",
+    "from": 0.5,
+    "to": 0.425,
+    "gain": 0.000496
+   }
+  ]
+ },
+ "qaIssues": [
+  "vn_ip: số cũ 640 ngày"
+ ],
+ "next": []
+}
