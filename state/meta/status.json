@@ -22,7 +22,8 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ],
   "3m": [
    "2026-11-22",
@@ -45,30 +46,31 @@
    "2026-12-09",
    "2026-12-10",
    "2026-12-11",
-   "2026-12-12"
+   "2026-12-12",
+   "2026-12-13"
   ]
  },
  "p7Pending": [
-  "2026-12-06",
   "2026-12-07",
   "2026-12-08",
   "2026-12-09",
   "2026-12-10",
   "2026-12-11",
-  "2026-12-12"
+  "2026-12-12",
+  "2026-12-13"
  ],
- "lastWeekly": "2026-12-06",
+ "lastWeekly": "2026-12-13",
  "lastMonthly": "2026-12",
  "version": "2.0.0",
  "engineVersion": "2.0.0",
  "lastRun": {
-  "date": "2026-12-12",
-  "at": "2026-12-12T00:41:24Z",
-  "ms": 1358,
+  "date": "2026-12-13",
+  "at": "2026-12-13T00:41:33Z",
+  "ms": 2413,
   "scored": 0,
   "p7": 0,
   "waiting": 0,
-  "weekly": false,
+  "weekly": true,
   "monthly": false,
   "errors": [],
   "notes": []
@@ -199,27 +201,33 @@
    "hash": "a7bfb209fa67d6cf63f6ad9190a969185b356e09140b25205d4a3dc1bc3f6d6b",
    "version": "2.0.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-13",
+   "hash": "a23ae32e870872c3a0c2ab57ac6e7560694798c8de747cc260fae0b2a5f406d1",
+   "version": "2.0.0",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-10",
-  "btc": "2026-12-11",
-  "doge": "2026-12-11",
-  "eth": "2026-12-11",
-  "gold": "2026-12-11",
-  "ndq": "2026-12-10",
+  "brent": "2026-12-11",
+  "btc": "2026-12-12",
+  "doge": "2026-12-12",
+  "eth": "2026-12-12",
+  "gold": "2026-12-12",
+  "ndq": "2026-12-11",
   "set": "2026-12-11",
-  "sol": "2026-12-11",
+  "sol": "2026-12-12",
   "spx": "2026-12-11",
   "sti": "2026-12-11",
-  "trx": "2026-12-10",
-  "usdvnd": "2026-12-10",
+  "trx": "2026-12-12",
+  "usdvnd": "2026-12-11",
   "ust10y": "2026-12-10",
   "vni": "2026-12-11"
  },
  "qaIssues": [
-  "usdvnd: giữ số cũ ('cnbc', 'VND='): RuntimeError: HTTP 503: <!DOCTYPE html> <html> <head> <title>503 Backend fetch failed</title> </head> <body> <h1>Error 503 Backend fetch failed</h1> <p>Backend fetch ",
-  "cn_lpr1y: số cũ 21 ngày",
-  "vn_ip: số cũ 650 ngày"
+  "cn_lpr1y: số cũ 22 ngày",
+  "cn_10y: giữ số cũ ChunkedEncodingError: Response ended prematurely",
+  "vn_ip: số cũ 651 ngày"
  ]
 }
