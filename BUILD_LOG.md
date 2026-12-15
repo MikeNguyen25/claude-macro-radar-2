@@ -191,3 +191,8 @@ Kế hoạch ở `docs/PLAN.md` (bản sao trong Project). Mike cho chạy tiế
   ý tưởng mô hình đi qua workflow experiment.
 - Kiểm: 25 kiểm thử Node (thêm 8 cho changelog và release); E2E 360 px, 1280 px, trang bị bọc, và chủ sở hữu giả lập gửi đề
   xuất; A/B ngày 15/12: 28/28 mục giống hệt; phép A/B bắt được cả thay đổi m1Prior 12→13 (Δp tối đa 0,0008).
+- Đăng artifact lúc 18:01 ngày 15/12 (web/ và data/changelog.json; số liệu giữ bản sáng). Tác vụ định kỳ
+  "macro-radar 2 · cải tiến 05:13" (trig_01E263XKDSxpPkaNqBUy3W64), tự duyệt, không thông báo đẩy vì tin nhắn 07:40 đã nêu
+  bản mới; lần chạy đầu 05:13 ngày 16/12.
+- Giới hạn: proxy của phiên không cho đẩy tag (git push tag bị ngắt, REST git/refs bị chặn), nên không dùng tag; trang link
+  tới commit đã thêm `changelog/<version>.json`. Chưa thử được quyền đẩy của phiên tự động trước lần chạy đầu.
