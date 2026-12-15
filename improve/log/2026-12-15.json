@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-15",
+ "status": "released",
+ "version": "2.1.0",
+ "backlog": null,
+ "title": "Nút “Có gì mới” và mỗi sáng một bản cập nhật",
+ "reason": null,
+ "updatedAt": "2026-12-15T10:54:40Z",
+ "history": [
+  {
+   "at": "2026-12-15T10:54:40Z",
+   "status": "released",
+   "version": "2.1.0"
+  }
+ ]
+}

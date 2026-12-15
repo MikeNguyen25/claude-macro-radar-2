@@ -1,7 +1,7 @@
 // Khung trang: đầu trang, điều hướng theo #hash, giao diện sáng/tối, nạp số liệu rồi vẽ trang đang mở.
 
 import { h, $, $$ } from './lib/dom.js';
-import { S, loadCore, initCaps, onChange } from './lib/store.js';
+import { S, loadCore, loadChangelog, initCaps, onChange } from './lib/store.js';
 import * as F from './lib/fmt.js';
 import * as overview from './views/overview.js';
 import * as assets from './views/assets.js';
@@ -11,6 +11,7 @@ import * as reliability from './views/reliability.js';
 import * as ai from './views/ai.js';
 import * as method from './views/method.js';
 import * as log from './views/log.js';
+import { initNews, updateNewsButton, onDataChange } from './views/news.js';
 
 const ROUTES = [
   ['tong-quan', 'Tổng quan', overview], ['tai-san', 'Tài sản', assets], ['vi-mo', 'Vĩ mô', macro], ['kich-ban', 'Kịch bản', scenario],
@@ -45,13 +46,21 @@ function shell() {
   <header class="top">
     <div class="top-row">
       <div class="brand"><h1>macro-radar <b>2</b></h1><span class="run-line" id="run-line">Đang tải…</span></div>
+      <button class="icon-btn news-btn" id="news-btn" type="button" aria-haspopup="dialog" aria-controls="news" aria-label="Có gì mới">
+        <span class="news-label">Có gì mới</span><span class="news-ver" id="news-ver"></span><span class="news-dot" id="news-dot" hidden></span></button>
       <button class="icon-btn" id="theme-btn" type="button">Tự động</button>
     </div>
     <nav class="tabs" aria-label="Các trang"><ul>${ROUTES.map(([id, label]) => h`<li><a href="#${id}" data-route="${id}">${label}</a></li>`)}</ul></nav>
   </header>
   <main id="main" tabindex="-1"></main>
   <footer><p>Công cụ tham khảo cá nhân, không phải khuyến nghị mua bán. Mỗi con số có nguồn và ngày; số thiếu được ghi "Chưa đủ cơ sở".</p>
-    <p id="foot-line"></p></footer>`);
+    <p id="foot-line"></p></footer>
+  <dialog id="news" class="news" aria-labelledby="news-title">
+    <div class="news-head"><div><h2 id="news-title">Có gì mới</h2><p class="note" id="news-sub"></p></div>
+      <button class="icon-btn" id="news-close" type="button" data-action="news-close">Đóng</button></div>
+    <div class="news-body" id="news-body"></div>
+  </dialog>`);
+  initNews();
   applyTheme(store.get('mr2-theme') || '');
   $('#theme-btn').addEventListener('click', () => {
     const cur = document.documentElement.getAttribute('data-theme') || '';
@@ -64,8 +73,9 @@ function shell() {
 function headerLine() {
   const c = S.core;
   const el = $('#run-line');
+  updateNewsButton();
   if (!c) { el.textContent = S.error ? 'Lỗi tải số liệu' : 'Đang tải…'; return; }
-  el.textContent = `Dự báo ${F.date(c.date)} · v${c.version}${S.owner ? ' · chủ sở hữu' : ''}`;
+  el.textContent = `Dự báo ${F.date(c.date)}${S.owner ? ' · chủ sở hữu' : ''}`;
   $('#foot-line').textContent = `Engine ${c.engineVersion} · số liệu tạo lúc ${F.vnTime(c.generatedAt)}${c.publishedAt ? ` · đăng lúc ${F.vnTime(c.publishedAt)}` : ''}`;
 }
 
@@ -115,9 +125,10 @@ function boot() {
   onChange(() => {
     if (pending) return;
     pending = true;
-    requestAnimationFrame(() => { pending = false; render(true); });
+    requestAnimationFrame(() => { pending = false; render(true); onDataChange(); });
   });
   loadCore();
+  loadChangelog();
   initCaps();
 }
 

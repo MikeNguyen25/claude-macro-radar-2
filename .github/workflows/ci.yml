@@ -5,7 +5,7 @@ name: ci
 on:
   push:
     branches: [main]
-    paths: ["src/**", "web/**", "tools/**", "tests/**", "build.mjs", "package.json", "package-lock.json", ".github/workflows/ci.yml"]
+    paths: ["src/**", "web/**", "tools/**", "tests/**", "changelog/**", "improve/**", "build.mjs", "package.json", "package-lock.json", ".github/workflows/ci.yml"]
   pull_request:
   workflow_dispatch:
 
@@ -25,6 +25,8 @@ jobs:
       - run: npm ci --no-audit --no-fund
       - name: Kiểm thử
         run: npm test
+      - name: Nhật ký phiên bản và kế hoạch cải tiến (changelog/, improve/)
+        run: node tools/release.mjs check
       - name: web/ khớp mã nguồn (tác vụ 07:40 đăng giao diện từ web/)
         run: |
           node build.mjs --out /tmp/web-check > /dev/null

@@ -1,0 +1,440 @@
+{
+ "schemaVersion": 1,
+ "updated": "2026-12-15",
+ "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
+ "items": [
+  {
+   "id": "B-001",
+   "title": "So với hôm qua: xác suất đổi bao nhiêu và vì sao",
+   "kind": "insight",
+   "priority": 1,
+   "status": "todo",
+   "size": "M",
+   "story": "Sáng nào anh cũng thấy ngay tài sản nào đổi xác suất tăng nhiều nhất so với dự báo hôm trước, và đổi vì giá, vì vĩ mô hay vì đổi nhà vô địch.",
+   "accept": [
+    "Runner (buildSite) thêm core.changes: mỗi tài sản × kỳ hạn có xác suất nhà vô địch hôm nay, ở dự báo liền trước trong sổ (state/forecasts), chênh lệch theo điểm %, cờ đổi nhà vô địch, thay đổi giá giữa hai ngày",
+    "Tổng quan có thẻ \"So với hôm qua\": tối đa 6 thay đổi lớn nhất (|Δ| ≥ 1 điểm %), mũi tên lên/xuống, link sang trang tài sản; không có dự báo trước thì ghi rõ",
+    "Tin nhắn sáng có một dòng nêu 3 thay đổi lớn nhất (vẫn tối đa 12 dòng)",
+    "Kiểm thử runner cho trường hợp có và không có dự báo trước; E2E kiểm thẻ hiện",
+    "Phép so A/B: dự báo không đổi"
+   ],
+   "hints": "tools/mrc.mjs buildSite (S có các doc forecasts/*); trong sổ, items[].m[champ] chính là pc của bundle; src/ui/views/overview.js; dailyMessage trong tools/mrc.mjs.",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-002",
+   "title": "Bớt báo động giả về số liệu cũ trong tin nhắn và trang",
+   "kind": "reliability",
+   "priority": 2,
+   "status": "todo",
+   "size": "S",
+   "story": "Tin nhắn sáng và thẻ Chất lượng số liệu chỉ nêu sự cố thật, không còn lặp lại \"cn_lpr1y: số cũ 24 ngày\" hay \"vn_ip: số cũ 653 ngày\" mỗi ngày.",
+   "accept": [
+    "Ngưỡng \"số cũ\" theo lịch công bố của từng chuỗi: LPR Trung Quốc công bố khoảng ngày 20 hằng tháng nên chỉ báo khi quá 45 ngày; chuỗi tháng khác theo pubLagDays trong catalog",
+    "Chuỗi nguồn đã ngừng (vn_ip của IMF dừng ở 03/2025) gắn nhãn \"nguồn đã ngừng\", hiện ở trang Phương pháp, không nêu lại trong tin nhắn",
+    "Làm ở lớp thông báo (runner hoặc trang), không đổi cách engine chọn số liệu: A/B giống hệt",
+    "Release ghi số cảnh báo trước và sau trên số liệu hôm nay"
+   ],
+   "hints": "data/qa/latest.json do jobs/update.py ghi; phiên không gọi được nguồn số liệu nên lọc ở tools/mrc.mjs (buildSite, dailyMessage) theo catalog, kiểm thử bằng Node. Không sửa src/engine/data.mjs.",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-003",
+   "title": "Biểu đồ xác suất theo thời gian trên trang Tài sản",
+   "kind": "insight",
+   "priority": 1,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh thấy xác suất tăng 1 và 3 tháng của từng tài sản đã đi thế nào qua các ngày (ví dụ BTC từ 48% lên 55% trong 3 tuần), đặt cạnh giá.",
+   "accept": [
+    "Runner thêm vào bundle chuỗi xác suất nhà vô địch theo ngày lấy từ sổ dự báo (tối đa 180 ngày gần nhất, dạng gọn); bundle tăng không quá 15 KB",
+    "Trang Tài sản có biểu đồ đường xác suất 1m và 3m, vạch 50% và tần suất lịch sử M1",
+    "Ít hơn 5 ngày số liệu thì hiện bảng thay biểu đồ",
+    "E2E kiểm biểu đồ hiện ở 360 px và 1280 px"
+   ],
+   "hints": "state/forecasts/*.json items[].m[champ]; src/ui/lib/charts.js; src/ui/views/assets.js",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-004",
+   "title": "Cảnh báo khi xác suất giảm sâu cao bất thường",
+   "kind": "insight",
+   "priority": 1,
+   "status": "todo",
+   "size": "S",
+   "story": "Trên Tổng quan anh thấy ngay tài sản nào có xác suất giảm sâu trong 30 ngày cao hơn hẳn thường lệ (ví dụ Brent 18% so với thường lệ 13%), kèm ngưỡng giảm.",
+   "accept": [
+    "Thẻ hoặc dải trên Tổng quan liệt kê tài sản có pt ≥ 1,3 × ptBase, ghi pt, ptBase và ngưỡng k",
+    "Không tài sản nào vượt thì ghi một dòng \"Không tài sản nào có rủi ro giảm sâu cao bất thường\"",
+    "Chỉ dùng số đã có trong bundle (live[].pt, ptBase, k): không đổi engine",
+    "E2E kiểm thẻ"
+   ],
+   "hints": "src/ui/views/overview.js; live items có pt, ptBase, k; giải thích ngưỡng ở trang Tài sản (tailBlock trong assets.js)",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-005",
+   "title": "Giá sáng thứ Ba còn dùng giá thứ Sáu: Brent, Nasdaq, lợi suất 10 năm",
+   "kind": "data",
+   "priority": 2,
+   "status": "todo",
+   "size": "M",
+   "story": "Dự báo mỗi sáng dùng giá đóng cửa phiên gần nhất cho cả 14 tài sản; hôm 15/12 Brent, Nasdaq và lợi suất 10 năm Mỹ vẫn dùng giá ngày 11/12.",
+   "accept": [
+    "Tìm nguyên nhân từng chuỗi (nguồn chính trễ: FRED NASDAQCOM, DGS10 trễ 1 phiên; CNBC @LCO.1 chưa có phiên thứ Hai) bằng log job và workflow probe",
+    "Đổi hoặc bổ sung nguồn mới hơn đã kiểm từ máy GitHub (ví dụ CNBC .IXIC, US10Y, Treasury CSV), giữ nguồn cũ làm đối chiếu, nối chuỗi không tạo bước nhảy, ghi data/revisions",
+    "QA báo khi một tài sản cũ hơn các tài sản cùng thị trường từ 1 phiên trở lên",
+    "Release ghi ngày giá của từng tài sản trước và sau"
+   ],
+   "hints": "jobs/update.py, data/probe.json, workflow probe.yml và history.yml (chạy bằng mcp__github__actions_run_trigger hoặc gh api dispatch). Phiên không gọi thẳng được nguồn số liệu: thử qua workflow probe.",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-006",
+   "title": "Việt Nam có góc phần tư tạm tính từ số nhập tay",
+   "kind": "insight",
+   "priority": 2,
+   "status": "todo",
+   "size": "M",
+   "story": "Ô Việt Nam trên Tổng quan không còn ghi \"Thiếu số liệu để xếp góc phần tư\": anh thấy góc phần tư tạm tính từ CPI, lạm phát cơ bản và PMI đã nhập, ghi rõ là tạm tính.",
+   "accept": [
+    "Tính góc phần tư Việt Nam chỉ để hiển thị từ chuỗi manual/ (CPI, lạm phát cơ bản, PMI) và chuỗi tự động sẵn có (tỷ giá, xuất khẩu), ghi nguồn và kỳ",
+    "Nhãn \"tạm tính, chưa vào mô hình\" ở mọi chỗ hiện",
+    "Không đưa vào mô hình: A/B giống hệt",
+    "Kiểm thử phần tính với số mẫu"
+   ],
+   "hints": "src/engine/regime.mjs (regions), core.manual trong bundle (mrc.mjs aiLayer nạp từ doc manual/), src/ui/views/overview.js regimeCard và macro.js manualCard",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-007",
+   "title": "Phép thử: xu hướng điều chỉnh theo biến động",
+   "kind": "model",
+   "priority": 2,
+   "status": "todo",
+   "size": "M",
+   "story": "Chủ nhật này hệ thống kiểm định thêm một giả thuyết mới về xu hướng (lợi suất chia độ biến động); anh xem kết quả ở Nhật ký, qua cửa thì tự chạy song song.",
+   "accept": [
+    "Thêm đặc trưng r3v, r12v (lợi suất 3, 12 tháng chia độ biến động thực cùng kỳ) trong src/engine/features.mjs, chỉ dùng tháng đã khép như các đặc trưng khác",
+    "Cấu hình mặc định không dùng đặc trưng mới: A/B giống hệt",
+    "Kiểm thử chống nhìn trước và tất định cho đặc trưng mới",
+    "Chạy workflow experiment với override features.M2 có r12v; release ghi id phép thử, forecastImpact experiment"
+   ],
+   "hints": "src/engine/features.mjs, experiments.mjs; workflow experiment.yml (inputs title, override, hypothesis); propose chỉ nhận khóa params, features, bandMethod, riskBandMultiplier, pool",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-008",
+   "title": "Tương quan 90 ngày giữa các tài sản",
+   "kind": "insight",
+   "priority": 2,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh thấy tài sản nào đang đi cùng nhau (ví dụ BTC và Nasdaq) và tương quan đổi thế nào so với 1 năm trước, để biết danh mục có thật sự đa dạng không.",
+   "accept": [
+    "Bảng nhiệt tương quan lợi suất ngày 90 phiên của 14 tài sản, tính trong trình duyệt từ data/history.json, chỉ ngày cả hai cùng có giá",
+    "Bấm một ô thấy tương quan 90 ngày so với cùng kỳ năm trước",
+    "Ghi rõ là thống kê mô tả, không phải dự báo",
+    "Dùng được ở 360 px (cuộn ngang trong khung bảng), E2E kiểm"
+   ],
+   "hints": "S.history.assets (d, c) nạp bằng loadHistory(); đặt ở trang Kịch bản; src/ui/lib/charts.js",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-009",
+   "title": "Thành tích sổ dự báo trên Tổng quan",
+   "kind": "insight",
+   "priority": 2,
+   "status": "todo",
+   "size": "S",
+   "story": "Từ 22/12 (dự báo 1 tháng đầu tiên tới hạn), Tổng quan cho anh biết đã chấm bao nhiêu dự báo thật, đúng hướng bao nhiêu, Brier so với M1, bao nhiêu lần giá nằm trong vùng 80%.",
+   "accept": [
+    "Thẻ gọn trên Tổng quan từ core.liveStats và core.recentScores, link sang Độ tin cậy",
+    "Chưa có dự báo tới hạn thì ghi ngày tới hạn đầu tiên",
+    "Dưới 6 khoảng không trùng nhau thì ghi \"chỉ ghi nhận, chưa kết luận\" như trang Độ tin cậy"
+   ],
+   "hints": "src/ui/views/reliability.js (thẻ Kết quả trực tiếp), core.liveStats, core.recentScores",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-010",
+   "title": "Tóm tắt tuần trong tin nhắn và Nhật ký ngày Chủ nhật",
+   "kind": "insight",
+   "priority": 3,
+   "status": "todo",
+   "size": "S",
+   "story": "Sáng Chủ nhật anh nhận bản tóm tắt tuần: tài sản biến động mạnh nhất, xác suất đổi nhiều nhất, phép thử tuần này, dự báo tới hạn đúng sai, các bản cập nhật trong tuần.",
+   "accept": [
+    "Runner dựng core.week vào Chủ nhật từ sổ dự báo 7 ngày, phép thử, điểm và changelog",
+    "Tin nhắn Chủ nhật dùng tóm tắt tuần (vẫn tối đa 12 dòng)",
+    "Nhật ký có thẻ Tuần này"
+   ],
+   "hints": "tools/mrc.mjs daily (weekly), dailyMessage; tools/changelog.mjs",
+   "deps": [
+    "B-001"
+   ],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-011",
+   "title": "Sức khỏe nguồn số liệu",
+   "kind": "reliability",
+   "priority": 3,
+   "status": "todo",
+   "size": "S",
+   "story": "Anh thấy nguồn nào đang hỏng hoặc chậm và từ bao giờ (theo lần gọi thử Chủ nhật), trước khi nó làm thiếu số liệu.",
+   "accept": [
+    "Runner gói phần cần của data/probe.json vào bundle: trạng thái từng nguồn chính và nguồn đối chiếu, so với lần gọi thử trước",
+    "Nhật ký có thẻ Nguồn; tin nhắn sáng cảnh báo khi một nguồn chính lỗi 2 lần gọi thử liền",
+    "Kiểm thử với probe mẫu"
+   ],
+   "hints": "data/probe.json, jobs/probe.py, workflow probe.yml",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-012",
+   "title": "Những tháng vĩ mô giống hôm nay và chuyện gì xảy ra sau đó",
+   "kind": "insight",
+   "priority": 3,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh xem 5–10 tháng trong quá khứ có bức tranh vĩ mô giống hôm nay nhất và các tài sản đã đi thế nào 1 và 3 tháng sau.",
+   "accept": [
+    "Tìm k tháng gần nhất theo điểm tổng hợp vĩ mô và tâm lý rủi ro, chỉ dùng số đã công bố tại từng tháng (tôn trọng pubLagDays)",
+    "Bảng lợi suất 1 và 3 tháng sau, trung vị và tỷ lệ tăng",
+    "Ghi rõ là tham khảo mô tả, chưa kiểm định như mô hình",
+    "Kiểm thử chống nhìn trước"
+   ],
+   "hints": "src/engine/regime.mjs, features.mjs (điểm tổng hợp), data/history.json; trang Kịch bản",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-013",
+   "title": "Thêm Nikkei 225, KOSPI, Hang Seng, Shanghai Composite để theo dõi",
+   "kind": "data",
+   "priority": 3,
+   "status": "todo",
+   "size": "L",
+   "story": "Anh xem giá, biến động và biểu đồ của 4 chỉ số châu Á lớn ngay trong radar, cạnh STI, SET và VN-Index.",
+   "accept": [
+    "jobs/update.py lấy lịch sử ngày từ nguồn đã kiểm qua workflow probe (ví dụ CNBC .N225, .KS11, .HSI, .SSEC), có đối chiếu nếu được; nạp bằng workflow history",
+    "Chỉ hiển thị (forecast: false) như VIX và DXY, không vào nhóm nào: A/B giống hệt",
+    "Trang Tài sản chọn được 4 chỉ số, có biểu đồ và nguồn",
+    "Việc lớn: ngày 1 chỉ gọi thử nguồn và ghi kết quả; ngày 2 nạp số liệu và hiện trên trang"
+   ],
+   "hints": "data/catalog.json, jobs/update.py (CNBC), workflow probe.yml, history.yml; cách VIX, DXY được đánh dấu chỉ hiển thị",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-014",
+   "title": "Lịch sự kiện vĩ mô 2 tuần tới",
+   "kind": "insight",
+   "priority": 3,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh biết trước những ngày có thể làm xác suất đổi mạnh: họp Fed, CPI Mỹ, việc làm Mỹ, PMI Trung Quốc, CPI Việt Nam.",
+   "accept": [
+    "File data/events.json: ngày chính thức (Fed, BLS) 3 tháng tới, mỗi sự kiện có nguồn và link đã mở trong phiên; ngày ước lượng (Cục Thống kê) ghi \"dự kiến\"",
+    "Thẻ trên Tổng quan: sự kiện 14 ngày tới",
+    "runbook-improve ghi cách cập nhật mỗi tháng"
+   ],
+   "hints": "federalreserve.gov/monetarypolicy/fomccalendars.htm, bls.gov/schedule; WebSearch rồi WebFetch, không lấy ngày từ trí nhớ",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-015",
+   "title": "Nếu vĩ mô đổi thì xác suất đổi ra sao: thanh trượt",
+   "kind": "insight",
+   "priority": 3,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh kéo thanh \"lãi suất Mỹ cao hơn 1 độ lệch chuẩn\" và thấy xác suất M3 của từng tài sản đổi thế nào.",
+   "accept": [
+    "Runner xuất hệ số M3 hiện hành theo nhóm vào bundle",
+    "Trang Kịch bản có thanh trượt cho các yếu tố vĩ mô; xác suất M3 tính lại trong trình duyệt",
+    "Ghi rõ M3 là ứng viên hay nhà vô địch ở từng nhóm; không phải dự báo chính thức",
+    "Kiểm thử: thanh trượt về 0 thì ra đúng xác suất M3 hôm nay"
+   ],
+   "hints": "src/engine/models.mjs (M3 logistic ridge), engine.mjs liveForecast; src/ui/views/scenario.js",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-016",
+   "title": "Phép thử: M1 co mạnh hơn về tỷ lệ nhóm để giảm sai lệch hiệu chỉnh",
+   "kind": "model",
+   "priority": 3,
+   "status": "todo",
+   "size": "S",
+   "story": "Anh thấy hệ thống thử một cách giảm ECE của M1 (đang 3,3–13,6% ở phần lớn nhóm) và kết quả kiểm định ở Nhật ký.",
+   "accept": [
+    "Thêm vào trang Độ tin cậy biểu đồ ECE theo nhóm của M1 so với mục tiêu 3 điểm %",
+    "Chạy workflow experiment với override params.m1Prior 24 và 36 (hai phép thử), giả thuyết ghi rõ",
+    "release ghi id phép thử, forecastImpact experiment"
+   ],
+   "hints": "PARAM_SPECS m1Prior (3–48), src/ui/views/reliability.js, workflow experiment.yml",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-017",
+   "title": "Khoảng cách tới đỉnh 52 tuần và mức sụt sâu nhất",
+   "kind": "insight",
+   "priority": 3,
+   "status": "todo",
+   "size": "S",
+   "story": "Với mỗi tài sản anh thấy giá đang cách đỉnh 52 tuần bao nhiêu %, đỉnh cách đây bao nhiêu ngày, và lần sụt sâu nhất 5 năm qua.",
+   "accept": [
+    "Tính trong trình duyệt từ data/history.json; hiện ở trang Tài sản và một cột gọn trên Tổng quan (ẩn ở 360 px nếu chật)",
+    "Lợi suất 10 năm Mỹ tính theo điểm cơ bản",
+    "E2E kiểm"
+   ],
+   "hints": "src/ui/views/assets.js, overview.js; S.history",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-018",
+   "title": "Phép thử: hiệu ứng tháng trước Tết cho VN-Index",
+   "kind": "model",
+   "priority": 4,
+   "status": "todo",
+   "size": "M",
+   "story": "Trước Tết, hệ thống kiểm định giả thuyết VN-Index có quy luật mùa vụ quanh Tết; anh xem kết quả trước khi Tết tới.",
+   "accept": [
+    "Thêm đặc trưng mùa vụ (tháng trước Tết theo lịch âm, có bảng ngày Tết 2000–2030 kèm nguồn) trong features.mjs, mặc định không dùng: A/B giống hệt",
+    "Kiểm thử chống nhìn trước",
+    "Chạy workflow experiment cho nhóm vn"
+   ],
+   "hints": "src/engine/features.mjs; override features.M3.vn",
+   "deps": [
+    "B-007"
+   ],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-019",
+   "title": "Lợi suất trái phiếu chính phủ Việt Nam 10 năm tự động",
+   "kind": "data",
+   "priority": 4,
+   "status": "todo",
+   "size": "M",
+   "story": "Trang Vĩ mô có lợi suất TPCP Việt Nam 10 năm cập nhật tự động mỗi ngày thay vì không có.",
+   "accept": [
+    "Gọi thử nguồn qua workflow probe (worldgovernmentbonds.com trả 200 trong probe 22/11; HNX lỗi SSL)",
+    "jobs/update.py lấy chuỗi, chỉ hiển thị cho tới khi đủ 36 tháng",
+    "Trang Vĩ mô hiện chuỗi kèm nguồn"
+   ],
+   "hints": "data/probe.md mục Việt Nam; jobs/update.py; data/catalog.json",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-020",
+   "title": "So sánh hai tài sản trên cùng biểu đồ",
+   "kind": "feature",
+   "priority": 4,
+   "status": "todo",
+   "size": "M",
+   "story": "Anh chọn hai tài sản (ví dụ vàng và BTC) và xem giá quy về 100 trên cùng biểu đồ cho 3 tháng, 1 năm, 5 năm.",
+   "accept": [
+    "Trang Tài sản có ô chọn tài sản thứ hai; biểu đồ quy về 100 ở đầu khoảng",
+    "Lợi suất 10 năm Mỹ thì so theo điểm cơ bản thay đổi, ghi chú rõ",
+    "E2E kiểm"
+   ],
+   "hints": "src/ui/views/assets.js, src/ui/lib/charts.js",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-021",
+   "title": "Ghim tài sản hay xem lên đầu Tổng quan",
+   "kind": "feature",
+   "priority": 5,
+   "status": "todo",
+   "size": "S",
+   "story": "Anh ghim vài tài sản hay theo dõi để chúng luôn nằm đầu danh sách Tổng quan trên điện thoại.",
+   "accept": [
+    "Nút ghim trên mỗi dòng; lưu trong trình duyệt (bọc try/catch), không lưu được thì vẫn chạy",
+    "E2E kiểm ghim và bỏ ghim"
+   ],
+   "hints": "src/ui/views/overview.js probList; localStorage như mr2-theme trong main.js",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-022",
+   "title": "Tự động đọc CPI Việt Nam từ thông cáo của Cục Thống kê",
+   "kind": "data",
+   "priority": 4,
+   "status": "todo",
+   "size": "L",
+   "story": "CPI và lạm phát cơ bản Việt Nam vào radar tự động ngay ngày Cục Thống kê công bố, có đối chiếu với số nhập tay.",
+   "accept": [
+    "Ngày 1: gọi thử trang thông cáo của nso.gov.vn qua workflow probe, ghi cấu trúc trang",
+    "Ngày 2: job macro-daily đọc kỳ mới nhất, đối chiếu với doc manual/vn_cpi; lệch thì không ghi và báo",
+    "Chỉ hiển thị cho tới khi đủ 36 tháng"
+   ],
+   "hints": "data/probe.md (site.nso_vn trả 200); jobs/update.py; src/engine/manual.mjs",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-15",
+   "done": null
+  }
+ ]
+}

@@ -69,8 +69,9 @@ node mr/tools/mrc.mjs ai --data mr/data --state mr/state --site mr/site --out mr
 ```
 
 `mr-out/result.json` có `page` (file trang, trong `mr/web/`), `files` (map đường dẫn đăng → file nguồn tuyệt đối: số liệu
-hôm nay, mã giao diện, Chủ nhật thêm `data/raw.json`), `dbWrites` và `message`. `aiIssues` liệt kê chỗ runner đã kẹp hay
-sửa; `notes` ghi việc chấm M6. Không cần chạy lại.
+hôm nay, nhật ký phiên bản `data/changelog.json` cho nút "Có gì mới", mã giao diện, Chủ nhật thêm `data/raw.json`),
+`dbWrites` và `message`. `aiIssues` liệt kê chỗ runner đã kẹp hay sửa; `notes` ghi việc chấm M6. Không cần chạy lại.
+`message` đã có dòng "Mới: v…" về bản cập nhật của tác vụ cải tiến 05:13 (hoặc lý do hôm nay chưa có bản mới).
 
 ## 5. Đăng file lên artifact
 
@@ -106,6 +107,8 @@ Bước nào lỗi thì vẫn nhắn, thêm một dòng nêu bước lỗi và l
 
 ## Ghi chú
 
+- Tác vụ cải tiến 05:13 (`tools/runbook-improve.md`) đẩy bản mới lên main trước 07:15; tác vụ này đăng `web/` và
+  `data/changelog.json` của commit đó. Không sửa `changelog/` hay `improve/` ở đây.
 - Chủ nhật: GitHub Actions chạy phép thử; kết quả có trong tin nhắn và tab Nhật ký.
 - Lần chạy đầu tháng: GitHub Actions ra quyết định tháng (lên ngôi, tối ưu tham số, đánh giá tháng).
 - Quay lại version cũ: workflow `rollback` trên GitHub. Đề xuất phép thử: workflow `experiment`.

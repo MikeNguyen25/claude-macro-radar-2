@@ -75,8 +75,72 @@ try {
     await page.click('#theme-btn');
     const theme = await page.evaluate(() => document.documentElement.getAttribute('data-theme'));
     if (theme !== 'light') fail(`${tag}: nút giao diện không đổi sang sáng (${theme})`);
+    // Có gì mới: nút góc phải có version và chấm báo; mở ra thấy danh sách bản cập nhật; Esc đóng, chấm tắt
+    await page.evaluate(() => { location.hash = 'tong-quan'; });
+    await page.waitForSelector('.prob-row', { timeout: 10000 });
+    const ver = (await page.locator('#news-ver').textContent()) || '';
+    if (!/^v\d+\.\d+\.\d+$/.test(ver)) fail(`${tag}: nút Có gì mới không có version (${ver})`);
+    if (await page.locator('#news-dot').isHidden()) fail(`${tag}: lần đầu mở trang mà không có chấm báo bản mới`);
+    const btnBox = await page.locator('#news-btn').boundingBox();
+    if (!btnBox || btnBox.x + btnBox.width < vp.width * 0.6) fail(`${tag}: nút Có gì mới không nằm bên phải đầu trang`);
+    const strip = page.locator('.news-strip button[data-action="open-news"]');
+    if (await strip.count()) await strip.click(); else await page.click('#news-btn');
+    await page.waitForSelector('dialog#news[open] .rel h3', { timeout: 10000 }).catch(() => fail(`${tag}: bảng Có gì mới không hiện bản cập nhật`));
+    const rels = await page.locator('dialog#news .rel').count();
+    const newsOverflow = await page.evaluate(() => { const b = document.querySelector('#news-body'); return b ? b.scrollWidth - b.clientWidth : 0; });
+    if (newsOverflow > 2) fail(`${tag}: bảng Có gì mới cuộn ngang ${newsOverflow}px`);
+    const bg = await page.evaluate(() => getComputedStyle(document.querySelector('dialog#news')).backgroundColor);
+    if (!/^rgb\(/.test(bg)) fail(`${tag}: nền bảng Có gì mới không đặc (${bg})`);
+    if (shotsDir) await page.screenshot({ path: path.join(shotsDir, `${vp.width}${vp.wrap ? '-boc' : ''}-co-gi-moi.png`), animations: 'disabled' });
+    await page.locator('dialog#news button[data-action="news-filter"][data-k="model"]').click();
+    await page.waitForFunction(() => document.querySelector('dialog#news button[data-k="model"]')?.getAttribute('aria-pressed') === 'true');
+    await page.keyboard.press('Escape');
+    await page.waitForFunction(() => !document.querySelector('dialog#news')?.open, null, { timeout: 5000 }).catch(() => fail(`${tag}: Esc không đóng bảng Có gì mới`));
+    if (!(await page.locator('#news-dot').isHidden())) fail(`${tag}: đã xem mà chấm báo vẫn còn`);
+    if (await page.locator('.news-strip').count()) fail(`${tag}: đã xem mà dải báo bản mới vẫn còn`);
+    console.log(`  Có gì mới: ${ver}, ${rels} bản`);
     if (errors.length) fail(`${tag}: lỗi console: ${errors.slice(0, 3).join(' | ')}`);
     console.log(`✓ ${tag}: ${rows} tài sản, tải ${loadMs} ms, ${ROUTES.length} trang`);
+    await ctx.close();
+  }
+  // Chủ sở hữu (giả lập capability user và db của nền tảng): gửi đề xuất cải tiến từ bảng Có gì mới
+  {
+    const ctx = await browser.newContext({ viewport: { width: 1280, height: 900 }, locale: 'vi-VN' });
+    await ctx.route(/fonts\.(googleapis|gstatic)\.com/, (r) => r.abort());
+    await ctx.addInitScript(() => {
+      const store = {};
+      window.__db = store;
+      const snap = (p) => ({ exists: p in store, data: () => store[p] });
+      const query = (col) => {
+        const q = { orderBy: () => q, limit: () => q,
+          get: async () => ({ docs: Object.keys(store).filter((k) => k.startsWith(`${col}/`)).map((k) => ({ id: k.slice(col.length + 1), data: () => store[k] })) }) };
+        return q;
+      };
+      const caps = {
+        user: { isOwner: async () => true, can: async () => true },
+        db: { doc: (p) => ({ get: async () => snap(p), set: async (data) => { store[p] = data; } }), collection: query },
+      };
+      window.claude = { use: async (name) => caps[name] || null };
+    });
+    const page = await ctx.newPage();
+    const errors = [];
+    page.on('pageerror', (e) => errors.push(String(e)));
+    await page.goto(`${base}#tong-quan`);
+    await page.waitForSelector('.prob-row', { timeout: 15000 });
+    await page.waitForFunction(() => /chủ sở hữu/.test(document.querySelector('#run-line')?.textContent || ''), null, { timeout: 5000 }).catch(() => fail('chủ sở hữu: không nhận capability user'));
+    await page.click('#news-btn');
+    await page.waitForSelector('#idea-text', { timeout: 5000 }).catch(() => fail('chủ sở hữu: không có ô đề xuất'));
+    await page.fill('#idea-text', 'Thêm Nikkei 225 vào trang Tài sản');
+    await page.click('button[data-action="idea-send"]');
+    await page.waitForSelector('.idea-list .idea', { timeout: 5000 }).catch(() => fail('chủ sở hữu: đề xuất vừa gửi không hiện'));
+    const saved = await page.evaluate(() => Object.entries(window.__db).filter(([k]) => k.startsWith('ideas/')).map(([k, v]) => [k, v.text, v.status]));
+    if (saved.length !== 1 || saved[0][1] !== 'Thêm Nikkei 225 vào trang Tài sản' || saved[0][2] !== 'new') fail(`chủ sở hữu: doc ideas/ ghi sai ${JSON.stringify(saved)}`);
+    if (shotsDir) {
+      await page.locator('#news-ideas').scrollIntoViewIfNeeded();
+      await page.screenshot({ path: path.join(shotsDir, '1280-co-gi-moi-de-xuat.png'), animations: 'disabled' });
+    }
+    if (errors.length) fail(`chủ sở hữu: lỗi trang: ${errors.slice(0, 3).join(' | ')}`);
+    console.log(`✓ chủ sở hữu: gửi đề xuất, lưu ${saved[0]?.[0]}`);
     await ctx.close();
   }
 } finally {

@@ -12,6 +12,9 @@ export const S = {
   ui: {},              // trạng thái giao diện theo trang (lựa chọn nhóm, kỳ hạn...)
   aiRun: null,         // nhận định AI chạy tay trong phiên này
   sandbox: null,       // kết quả bàn thử cấu hình
+  changelog: null,     // data/changelog.json: các bản cập nhật, việc sắp làm (nạp sau bundle)
+  changelogP: null,
+  changelogError: null,
 };
 
 const listeners = new Set();
@@ -39,6 +42,16 @@ export async function loadCore() {
     S.error = `Không tải được số liệu (${e.message}). Thử tải lại trang sau ít phút.`;
   }
   emit();
+}
+
+/** Nhật ký phiên bản (nút "Có gì mới"). Thiếu file thì trang dùng bản gọn trong bundle. */
+export function loadChangelog() {
+  if (!S.changelogP) {
+    S.changelogP = fetchJson('data/changelog.json', 20000)
+      .then((d) => { S.changelog = d && Array.isArray(d.releases) ? d : null; emit(); return S.changelog; })
+      .catch((e) => { S.changelogError = e.message; emit(); return null; });
+  }
+  return S.changelogP;
 }
 
 /** Lịch sử giá, chuỗi vĩ mô và dự báo kiểm định: chỉ nạp khi trang cần. */

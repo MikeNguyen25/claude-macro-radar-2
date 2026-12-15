@@ -8,6 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import * as esbuild from 'esbuild';
+import { buildChangelog } from './tools/changelog.mjs';
 
 const MAX_INDEX_BYTES = 300 * 1024;
 const args = process.argv.slice(2);
@@ -62,6 +63,10 @@ if (site) {
     for (const f of fs.readdirSync(path.join(stateDir, 'forecasts'))) fs.copyFileSync(path.join(stateDir, 'forecasts', f), path.join(out, 'ledger', f));
   }
   if (fs.existsSync('data/prices')) execFileSync(process.execPath, ['tools/mrc.mjs', 'raw', '--data', 'data', '--out', path.join(out, 'data', 'raw.json')]);
+  // nhật ký phiên bản cho nút "Có gì mới" (tác vụ 07:40 đăng bản thật qua mrc.mjs ai)
+  const st = stateDir && fs.existsSync(path.join(stateDir, 'meta', 'status.json')) ? JSON.parse(fs.readFileSync(path.join(stateDir, 'meta', 'status.json'), 'utf8')) : null;
+  const today = new Date(Date.now() + 7 * 3600e3).toISOString().slice(0, 10);
+  fs.writeFileSync(path.join(out, 'data', 'changelog.json'), JSON.stringify(buildChangelog({ root: '.', stateDir: stateDir || 'state', status: st, today, generatedAt: new Date().toISOString() })));
   res.preview = site;
 }
 console.log(JSON.stringify(res));

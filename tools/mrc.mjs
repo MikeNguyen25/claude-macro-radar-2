@@ -22,6 +22,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import * as E from '../src/engine/index.mjs';
 import { validateAi, analysisDoc, verifyAnalysisDoc, aiBadge, AI_MAX_DEV } from '../src/engine/ai.mjs';
 import { MANUAL_SERIES, manualDue } from '../src/engine/manual.mjs';
+import { ROOT, loadReleases, maxVersion, buildChangelog, releaseBrief } from './changelog.mjs';
 
 export { validateAi, analysisDoc, verifyAnalysisDoc, aiBadge, MANUAL_SERIES, manualDue };
 
@@ -118,6 +119,14 @@ export function cmpVersion(a, b) {
   return 0;
 }
 
+/**
+ * Version đang chạy: lớn nhất giữa version trong trạng thái và bản cập nhật mã mới nhất (changelog/).
+ * Bản cập nhật mã và thay đổi mô hình dùng chung một dãy số, nên sổ dự báo ghi đúng version của mã đã tạo ra nó.
+ */
+export function runningVersion(statusVersion, root = ROOT) {
+  return maxVersion(statusVersion || INITIAL_VERSION, loadReleases(root).map((r) => r.version)) || INITIAL_VERSION;
+}
+
 // ------------------------------------------------------------------ số liệu
 
 export function loadData(dir) {
@@ -156,7 +165,7 @@ export function daily(o) {
   const { raw, qa, catalog } = loadData(o.data || 'data');
   const status = clone(S['meta/status']) || { schemaVersion: E.SCHEMA_VERSION };
   const first = !S['config/current'];
-  let version = status.version || INITIAL_VERSION;
+  let version = runningVersion(status.version, o.root || ROOT);
   let config = clone(S['config/current']?.config) || {};
   let configVersion = S['config/current']?.configVersion || 1;
   const notes = [];
@@ -625,6 +634,10 @@ export function aiLayer(o) {
     recent: aiScored.map((x) => ({ fd: x.fd, a: x.a, g: x.g, y: x.y, ret: x.ret, m6: x.models.M6?.p, m1: x.models.M1?.p })) };
   core.manual = manual;
   core.publishedAt = createdAt;
+  // ---- nhật ký phiên bản: bản cập nhật mã (changelog/), thay đổi mô hình (state/versions/), việc sắp làm
+  const changelog = buildChangelog({ root: o.root || ROOT, stateDir: o.state || 'state', status: S['meta/status'] || null, today, generatedAt: createdAt });
+  core.releases = releaseBrief(changelog);
+  core.appVersion = changelog.current || core.version;
   latest.ai = ai ? { label: 'AI, chưa kiểm chứng', headline: ai.headline, regime: ai.regime, live: aiLive.all,
     assets: ai.assets.map((a) => ({ id: a.id, prob_up: a.prob_up, view: a.view, confidence: a.confidence })) } : null;
   latest.fields = { ...latest.fields, ai: 'Nhận định của Claude (M6): xác suất tăng 30 ngày, quan điểm, độ tự tin. Chỉ để tham khảo cho tới khi kỹ năng trực tiếp so với M1 đạt cửa kiểm chứng (live.badge).' };
@@ -634,6 +647,7 @@ export function aiLayer(o) {
   writeJson(path.join(outDir, 'files', 'data', 'latest.json'), latest);
   writeJson(path.join(outDir, 'files', 'ledger', `${today}.json`), fdoc, true);
   writeJson(path.join(outDir, 'files', 'data', 'ai_scores.json'), aiScores);
+  writeJson(path.join(outDir, 'files', 'data', 'changelog.json'), changelog);
   if (analysis) writeJson(path.join(outDir, 'files', 'analyses', `${today}.json`), analysis, true);
 
   // ---- lệnh ghi DB (doc nhỏ); doc đã có cần ifVersion
@@ -658,7 +672,7 @@ export function aiLayer(o) {
 
   // ---- file đăng lên artifact: số liệu hôm nay, cộng trang và mã giao diện đã đóng gói trong repo (web/), nên giao
   // diện trên artifact luôn khớp commit đã qua CI. Chủ nhật (hoặc --raw) thêm số liệu thô cho bàn thử cấu hình.
-  const files = Object.fromEntries(['data/bundle.json', 'data/history.json', 'data/latest.json', 'data/ai_scores.json', `ledger/${today}.json`,
+  const files = Object.fromEntries(['data/bundle.json', 'data/history.json', 'data/latest.json', 'data/ai_scores.json', 'data/changelog.json', `ledger/${today}.json`,
     ...(analysis ? [`analyses/${today}.json`] : [])].map((f) => [f, path.resolve(outDir, 'files', f)]));
   const webDir = path.resolve(o.web && o.web !== true ? o.web : path.join(path.dirname(fileURLToPath(import.meta.url)), '..', 'web'));
   const page = fs.existsSync(path.join(webDir, 'index.html')) ? path.join(webDir, 'index.html') : null;
@@ -668,7 +682,7 @@ export function aiLayer(o) {
   if (o.raw === true || o.raw === 'yes' || weekday(today) === 0) {
     files['data/raw.json'] = rawBundle({ data: o.data || 'data', out: path.resolve(outDir, 'files', 'data', 'raw.json') }).file;
   }
-  const message = dailyMessage(core, { ai, issues, aiScored, aiLive, S, today });
+  const message = dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, changelog });
   fs.writeFileSync(path.join(outDir, 'message.txt'), `${message}\n`);
   return { ok: true, today, version: core.version, ops: ops.map((x) => `${x.path}${x.ifVersion ? ` (ifVersion ${x.ifVersion})` : ''}`), opBytes: JSON.stringify(ops).length,
     aiIssues: issues, aiScored: aiScored.length, aiDue: dueDate, notes, page, files, dbWrites: path.resolve(outDir, 'db_writes.json'), message };
@@ -687,11 +701,32 @@ const fmtPct = (x, d = 0) => (x === null || x === undefined || !Number.isFinite(
 const fmtNum = (x, d = 3) => (x === null || x === undefined || !Number.isFinite(x) ? '–' : x.toFixed(d).replace('.', ','));
 const viDate = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 
+/** Giờ Việt Nam (0–23) của một mốc ISO UTC. */
+const vnHour = (isoZ) => new Date(Date.parse(isoZ) + 7 * 3600e3).getUTCHours();
+
+/**
+ * Dòng "có gì mới" của tin nhắn sáng: bản cập nhật mã ra từ sau tin nhắn hôm qua (hôm nay, hoặc hôm qua sau 08:00),
+ * hoặc lý do hôm nay chưa có bản mới.
+ */
+export function releaseLine(changelog, today) {
+  if (!changelog) return null;
+  const code = (changelog.releases || []).filter((r) => r.source === 'release');
+  const yesterday = new Date(Date.parse(`${today}T00:00:00Z`) - 864e5).toISOString().slice(0, 10);
+  const fresh = code.filter((r) => r.date === today || (r.date === yesterday && r.createdAt && vnHour(r.createdAt) >= 8));
+  const cut = (s, n) => (s.length > n ? `${s.slice(0, n - 1)}…` : s);
+  if (fresh.length) return `Mới: ${fresh.slice(0, 2).map((r) => `v${r.version} ${cut(r.title, 70)}`).join('; ')} (nút “Có gì mới” góc trên bên phải).`;
+  const att = (changelog.attempts || []).find((a) => a.date === today);
+  if (att && att.status !== 'released') return `Cải tiến hôm nay chưa ra bản mới: ${cut(att.reason || att.status, 110)}.`;
+  return code[0] ? `Hôm nay chưa có bản cập nhật mới (bản gần nhất v${code[0].version}, ${viDate(code[0].date)}).` : null;
+}
+
 /** Tin nhắn hằng ngày cho Mike, tối đa 12 dòng. */
-export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today }) {
+export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, changelog = null }) {
   const L = [];
   const names = Object.fromEntries(core.assets.map((a) => [a.id, a.name]));
-  L.push(`macro-radar 2 · ${viDate(today)}/${today.slice(0, 4)} · v${core.version}`);
+  L.push(`macro-radar 2 · ${viDate(today)}/${today.slice(0, 4)} · v${maxVersion(core.version, changelog?.current || []) || core.version}`);
+  const rl = releaseLine(changelog, today);
+  if (rl) L.push(rl);
   if (core.moves?.length) L.push(`Phiên gần nhất: ${core.moves.map((m) => `${m.name} ${m.ch >= 0 ? '+' : '−'}${m.kind === 'yield' ? `${Math.round(Math.abs(m.ch) * 100)} điểm cơ bản` : fmtPct(Math.abs(m.ch), 1)}`).join(', ')}.`);
   const us = core.regime.regions.us;
   L.push(`Kịch bản: Mỹ ${us.label.charAt(0).toLowerCase()}${us.label.slice(1)}; tâm lý thị trường ${core.regime.risk.label.toLowerCase()}.`);
@@ -786,7 +821,7 @@ export function rollback(o) {
   const today = o.today || vnToday();
   const status = clone(S['meta/status']) || {};
   const cur = S['config/current'] || {};
-  const version = bumpVersion(status.version || INITIAL_VERSION, 'patch');
+  const version = bumpVersion(runningVersion(status.version, o.root || ROOT), 'patch');
   const configVersion = (cur.configVersion || 1) + 1;
   const cfgOut = { schemaVersion: E.SCHEMA_VERSION, configVersion, updatedAt: today, config: v.snapshot.config };
   const reg = clone(S['models/registry']) || { champion: {}, history: [] };

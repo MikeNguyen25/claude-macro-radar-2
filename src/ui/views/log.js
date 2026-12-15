@@ -6,16 +6,18 @@ import { S, byId, fetchJson, saveFile, loadHistory } from '../lib/store.js';
 import * as F from '../lib/fmt.js';
 import { sha256, canonical } from '../../engine/util.mjs';
 import { GROUP_ORDER, groupName, modelName } from './common.js';
+import { releases, currentVersion, kindChip } from './news.js';
 
 const REPO = 'https://github.com/MikeNguyen25/claude-macro-radar-2';
 const statusChip = (s) => h`<span class="chip ${s === 'promoted' ? 'strong' : s === 'shadow' ? 'weak' : s === 'rejected' ? 'bad' : 'none'}">${F.EXP_STATUS[s] || s}</span>`;
 
 function versionsCard(c) {
-  const vs = c.versions || [];
-  return h`<section class="card" aria-labelledby="t-ver"><header><h2 id="t-ver">Version</h2><span class="note">Đang chạy v${c.version}</span></header>
-    ${vs.length ? h`<div class="table-wrap"><table><thead><tr><th>Version</th><th>Ngày</th><th>Thay đổi</th></tr></thead>
-      <tbody>${vs.map((v) => h`<tr><th scope="row" class="nowrap">${v.version}</th><td class="nowrap">${F.date(v.date)}</td><td>${(v.events || []).map((e) => h`<div>${e.text}</div>`)}</td></tr>`)}</tbody></table></div>` : h`<p class="muted">Chưa có version nào.</p>`}
-    <p class="note">Mỗi thay đổi cấu hình hay nhà vô địch tạo một version kèm ảnh chụp cấu hình. Muốn quay lại: mở <a href="${REPO}/actions/workflows/rollback.yml" rel="noopener" target="_blank">workflow rollback</a> trên GitHub, bấm Run workflow và nhập version (ví dụ ${vs[1]?.version || vs[0]?.version || '2.0.0'}). Lần dự báo kế tiếp dùng cấu hình đã quay lại.</p>
+  const vs = releases().slice(0, 12);
+  const model = (c.versions || []).map((v) => v.version);
+  return h`<section class="card" aria-labelledby="t-ver"><header><h2 id="t-ver">Version</h2><span class="note">Đang chạy v${currentVersion() || c.version}</span></header>
+    ${vs.length ? h`<ul class="ver-list">${vs.map((v) => h`<li><div class="rel-meta"><span class="rel-ver">v${v.version}</span><span>${F.date(v.date)}</span>${kindChip(v.kind)}${v.source === 'runner' ? h`<span class="tag">tự động</span>` : ''}</div><div>${v.title}</div></li>`)}</ul>` : h`<p class="muted">Chưa có version nào.</p>`}
+    <div class="row"><button class="btn secondary" type="button" data-action="open-news">Xem chi tiết từng bản</button></div>
+    <p class="note">Bản cập nhật mã (tính năng, số liệu, sửa lỗi) và thay đổi mô hình dùng chung một dãy số. Thay đổi cấu hình hay nhà vô địch có ảnh chụp cấu hình; muốn quay lại: mở <a href="${REPO}/actions/workflows/rollback.yml" rel="noopener" target="_blank">workflow rollback</a> trên GitHub, bấm Run workflow và nhập version mô hình (ví dụ ${model[1] || model[0] || '2.0.0'}). Lần dự báo kế tiếp dùng cấu hình đã quay lại.</p>
   </section>`;
 }
 

@@ -1,0 +1,53 @@
+{
+ "schemaVersion": 1,
+ "version": "2.1.0",
+ "date": "2026-12-15",
+ "createdAt": "2026-12-15T10:54:40Z",
+ "kind": "feature",
+ "title": "Nút “Có gì mới” và mỗi sáng một bản cập nhật",
+ "summary": "Góc trên bên phải có nút xem nội dung từng version. Từ sáng 16/12, tác vụ cải tiến lúc 05:13 mỗi ngày làm một việc trong kế hoạch, kiểm thử, rồi bản mới lên trang cùng dự báo 07:40.",
+ "story": "Giờ anh có thể bấm “Có gì mới” để xem mỗi version đổi gì, vì sao, xem ở đâu và có làm đổi dự báo không; xem 5 việc sắp làm; và gửi đề xuất để Claude làm vào sáng hôm sau.",
+ "changes": [
+  "Nút “Có gì mới” ở góc trên bên phải: version đang chạy, chấm đỏ khi có bản chưa xem; mở ra là danh sách các bản cập nhật, lọc theo loại.",
+  "Mỗi bản ghi rõ: đổi gì, giờ anh làm được gì, vì sao hữu ích, xem ở trang nào, số trước và sau, dự báo có bị ảnh hưởng không, link xem mã đã đổi trên GitHub.",
+  "Mục “Sắp làm” hiện 5 việc kế tiếp; ô “Đề xuất cải tiến” (chỉ chủ sở hữu) gửi ý tưởng vào kế hoạch.",
+  "Tác vụ cải tiến hằng ngày với kế hoạch 22 việc và rào chắn: không sửa sổ dự báo, phép so A/B chứng minh dự báo không đổi, kiểm thử và CI phải xanh.",
+  "Tin nhắn sáng thêm dòng “Mới: …”, hoặc lý do hôm đó chưa có bản mới.",
+  "Bản cập nhật mã và thay đổi mô hình dùng chung một dãy số version; sổ dự báo ghi version của mã đã tạo ra nó."
+ ],
+ "why": "Từ 25/11 tới 15/12 app không đổi một dòng mã nào. Giờ mỗi sáng có một thay đổi cụ thể, kèm bằng chứng nó không làm hỏng dự báo, và anh thấy được nó ở đâu.",
+ "where": [
+  {
+   "label": "Nút Có gì mới (góc trên bên phải)",
+   "route": "co-gi-moi"
+  },
+  {
+   "label": "Bảng Version trong Nhật ký",
+   "route": "nhat-ky"
+  },
+  {
+   "label": "Dải báo bản mới trên Tổng quan",
+   "route": "tong-quan"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Bản cập nhật mã từ 25/11 tới 15/12",
+   "before": "0",
+   "after": "1"
+  },
+  {
+   "label": "Việc trong kế hoạch cải tiến",
+   "before": "0",
+   "after": "22"
+  },
+  {
+   "label": "Mục dự báo giống hệt khi so A/B",
+   "before": "–",
+   "after": "28/28"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 15/12/2026.",
+ "by": "Claude · phiên làm việc với Mike"
+}

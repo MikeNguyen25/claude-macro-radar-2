@@ -4,6 +4,7 @@ import { h } from '../lib/dom.js';
 import { S, byId, liveOf } from '../lib/store.js';
 import * as F from '../lib/fmt.js';
 import { GROUP_ORDER, groupName, pbar, AI_LABEL } from './common.js';
+import { newsStrip } from './news.js';
 
 function freshness(c) {
   const today = F.vnToday();
@@ -99,5 +100,5 @@ function dataCard(c) {
 
 export function render() {
   const c = S.core;
-  return h`${freshness(c)}${regimeCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
+  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
 }

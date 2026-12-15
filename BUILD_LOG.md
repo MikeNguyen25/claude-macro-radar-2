@@ -173,3 +173,21 @@ Kế hoạch ở `docs/PLAN.md` (bản sao trong Project). Mike cho chạy tiế
   tác vụ 07:40 tự chạy job (00:41–00:43 UTC). Thêm chặn trong `prices-daily`: lần chạy theo lịch nào trễ sang 00:00–07:00 giờ
   Việt Nam thì không dự báo, để dự báo mỗi ngày luôn dùng giá của buổi sáng.
 - Version vẫn là 2.0.0. App là công cụ tham khảo, không khuyến nghị mua bán.
+
+## G8 Có gì mới và cải tiến hằng ngày, 2.1.0 (15/12/2026)
+
+- Mike: cần xem được nội dung từng version (góc trên bên phải) và mỗi ngày app phải có một cập nhật thật sự hữu ích. Trước
+  đó từ 25/11 tới 15/12 repo chỉ có commit dữ liệu và dự báo, version đứng ở 2.0.0.
+- Trang: nút "Có gì mới" ở góc trên bên phải (version đang chạy, chấm báo bản chưa xem), hộp thoại liệt kê bản cập nhật mã và
+  thay đổi mô hình (lọc theo loại; mỗi bản có đổi gì, giờ làm được gì, vì sao, xem ở đâu, số trước/sau, ảnh hưởng dự báo,
+  link so mã trên GitHub), mục "Sắp làm", ô "Đề xuất cải tiến" ghi doc `ideas/<id>` (chỉ chủ sở hữu). Dải báo bản mới trên
+  Tổng quan; bảng Version ở Nhật ký đọc cùng nguồn.
+- Số liệu: `changelog/<version>.json` (bản mã), `state/versions/` (mô hình) gộp thành `data/changelog.json` do `mrc.mjs ai`
+  đăng mỗi sáng. `mrc.mjs daily` lấy version lớn nhất giữa trạng thái và changelog, nên sổ dự báo ghi version của mã đã tạo ra
+  nó; tin nhắn sáng thêm dòng "Mới: v…" hoặc lý do chưa có bản mới.
+- Cải tiến hằng ngày: tác vụ 05:13, `tools/runbook-improve.md`, kế hoạch 22 việc trong `improve/backlog.json`,
+  `tools/release.mjs` (pick xoay vòng loại việc; ab so dự báo của mã gốc và mã mới trên cùng số liệu; add kiểm ghi chú, đổi
+  version, đánh dấu việc; log khi không ra được bản). Rào chắn: không sửa `state/`, `data/`, `site/`; A/B phải giống hệt;
+  ý tưởng mô hình đi qua workflow experiment.
+- Kiểm: 25 kiểm thử Node (thêm 8 cho changelog và release); E2E 360 px, 1280 px, trang bị bọc, và chủ sở hữu giả lập gửi đề
+  xuất; A/B ngày 15/12: 28/28 mục giống hệt; phép A/B bắt được cả thay đổi m1Prior 12→13 (Δp tối đa 0,0008).

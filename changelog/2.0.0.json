@@ -1,0 +1,30 @@
+{
+ "schemaVersion": 1,
+ "version": "2.0.0",
+ "date": "2026-11-25",
+ "createdAt": "2026-11-25T02:32:00Z",
+ "kind": "feature",
+ "title": "Bản đầu tiên: radar 14 tài sản và sổ dự báo có hash",
+ "summary": "Xác suất tăng 1 và 3 tháng cho 14 tài sản, kiểm định 303 tháng (07/2001–09/2026), sổ dự báo ghi một lần mỗi ngày và nhận định AI mỗi sáng. Phát hành sau ba sáng chạy liền 23–25/11 không lỗi.",
+ "story": "Mỗi sáng anh xem xác suất tăng của 14 tài sản, biết nhóm nào đã có kỹ năng thật so với tần suất lịch sử, và tự kiểm được dự báo cũ chưa bị sửa.",
+ "changes": [
+  "8 trang tiếng Việt: Tổng quan, Tài sản, Vĩ mô, Kịch bản, Độ tin cậy, AI, Phương pháp, Nhật ký.",
+  "Mô hình M0–M5; M1 (tần suất lịch sử) làm chuẩn. Chỉ nhóm hàng hóa, tỷ giá, lợi suất kỳ 3 tháng có nhà vô địch khác M1 (M5, BSS +3,3%).",
+  "Sổ dự báo bất biến có hash SHA-256, tự chấm khi tới hạn so với M1.",
+  "GitHub Actions lấy giá 16 chuỗi và 39 chuỗi vĩ mô; tác vụ 07:40 viết nhận định AI (M6), đăng trang và nhắn tin.",
+  "Phép thử Chủ nhật, quyết định đầu tháng; quay lại cấu hình cũ bằng workflow rollback."
+ ],
+ "why": "Có một chuẩn trung thực để biết khi nào mô hình thật sự hơn tần suất lịch sử, thay vì tin vào con số đẹp.",
+ "where": [
+  { "label": "Tổng quan", "route": "tong-quan" },
+  { "label": "Độ tin cậy", "route": "do-tin-cay" },
+  { "label": "Sổ dự báo trong Nhật ký", "route": "nhat-ky" }
+ ],
+ "metrics": [
+  { "label": "Độ phủ vùng 80% (10 nhóm × kỳ hạn)", "before": "–", "after": "78,8–82,4%" },
+  { "label": "Nhóm × kỳ hạn có kỹ năng hơn M1", "before": "–", "after": "1/10" }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Bản đầu tiên của sổ dự báo; dự báo đầu tiên ghi ngày 22/11/2026.",
+ "by": "Claude · phiên dựng app với Mike"
+}

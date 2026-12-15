@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
-import { validateAi, bumpVersion, manualDue, saveState, daily, aiLayer, verifyAnalysisDoc, loadState, statusReport } from '../tools/mrc.mjs';
+import { validateAi, bumpVersion, manualDue, saveState, daily, aiLayer, verifyAnalysisDoc, loadState, statusReport, runningVersion } from '../tools/mrc.mjs';
 
 const live = [
   { a: 'btc', h: '1m', pc: 0.55, champ: 'M1', badge: 'none' },
@@ -55,10 +55,10 @@ test('một ngày đầy đủ trên số liệu thật: dự báo, bỏ qua l�
   const r = daily({ data: 'data', state: st, site, today: '2026-11-20' });
   assert.equal(r.items, 28);
   assert.deepEqual(r.missing, []);
-  assert.equal(r.version, '2.0.0');
+  assert.equal(r.version, runningVersion(null), 'version của sổ dự báo là version của mã (bản mới nhất trong changelog/)');
   assert.match(daily({ data: 'data', state: st, site, today: '2026-11-20' }).skipped, /đã có/);
   const S = loadState(st);
-  assert.ok(S['forecasts/2026-11-20'] && S['config/current'] && S['models/registry'] && S['versions/2.0.0']);
+  assert.ok(S['forecasts/2026-11-20'] && S['config/current'] && S['models/registry'] && S[`versions/${r.version}`]);
   assert.equal(statusReport({ state: st, site, today: '2026-11-20' }).forecastReady, true);
   for (const f of ['bundle.json', 'history.json', 'latest.json', 'ai_context.json']) assert.ok(fs.existsSync(path.join(site, f)), f);
   assert.ok(fs.statSync(path.join(site, 'ai_context.json')).size < 30 * 1024, 'ngữ cảnh AI dưới 30 KB');
@@ -71,6 +71,12 @@ test('một ngày đầy đủ trên số liệu thật: dự báo, bỏ qua l�
   assert.ok(an && verifyAnalysisDoc(an.data));
   assert.ok(ops.every((x) => JSON.stringify(x.data).length < 256 * 1024));
   assert.ok(res.message.split('\n').length <= 12);
+  assert.match(res.message.split('\n')[1], /bản cập nhật|^Mới:/, 'dòng 2 của tin nhắn nói về bản cập nhật');
+  // nhật ký phiên bản đi kèm file đăng; bundle có bản gọn cho tin nhắn và trang
+  const cl = JSON.parse(fs.readFileSync(res.files['data/changelog.json'], 'utf8'));
+  assert.ok(cl.releases.length >= 1 && cl.current);
+  const bundle = JSON.parse(fs.readFileSync(res.files['data/bundle.json'], 'utf8'));
+  assert.ok(Array.isArray(bundle.releases) && bundle.appVersion);
   assert.ok(fs.existsSync(path.join(out, 'files', 'ledger', '2026-11-20.json')));
   assert.ok(fs.existsSync(path.join(out, 'files', 'analyses', '2026-11-20.json')));
   const writes = JSON.parse(fs.readFileSync(path.join(out, 'db_writes.json'), 'utf8'));
