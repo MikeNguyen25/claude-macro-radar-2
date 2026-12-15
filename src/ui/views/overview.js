@@ -87,6 +87,29 @@ function movesCard(c) {
   </section>`;
 }
 
+const WHY = { champ: 'đổi mô hình dẫn nhóm', price: 'có giá mới', macro: 'giá đứng yên, đổi do số liệu khác' };
+
+/** Thẻ So với hôm qua: tối đa 6 thay đổi xác suất lớn nhất (≥ 1 điểm %) so với dự báo liền trước trong sổ. Bundle cũ không có trường này thì ẩn. */
+function changesCard(c) {
+  const ch = c.changes;
+  if (!ch) return '';
+  const head = h`<header><h2 id="t-changes">So với hôm qua</h2><span class="note">${ch.prevDate ? `Xác suất tăng hôm nay so với dự báo ngày ${F.date(ch.prevDate)}` : 'Chưa có dự báo trước'}</span></header>`;
+  if (!ch.prevDate) return h`<section class="card" id="changes" aria-labelledby="t-changes">${head}<p class="muted">Sổ dự báo chưa có ngày nào trước hôm nay để so.</p></section>`;
+  const big = ch.items.filter((x) => Math.abs(x.d) >= 0.01).slice(0, 6);
+  const body = big.length
+    ? h`<div class="table-wrap"><table>
+      <thead><tr><th>Tài sản · vì sao đổi</th><th class="num">Đổi · trước → nay</th></tr></thead>
+      <tbody>${big.map((x) => {
+        const a = byId(x.a);
+        const why = x.why === 'champ' ? `${WHY.champ} (${x.champ0} → ${x.champ})` : x.why === 'price' ? `${WHY.price} (${F.change(x.px, a)})` : WHY.macro;
+        return h`<tr class="chg-row"><th scope="row"><a href="#tai-san-${x.a}">${a?.name || x.a}</a> <span class="muted small">${F.HZ[x.h]}</span><br><span class="small muted">${why}</span></th>
+          <td class="num"><b class="${x.d >= 0 ? 'up' : 'down'}"><span aria-hidden="true">${x.d >= 0 ? '▲' : '▼'}</span> ${F.pp(x.d)}</b><br><span class="small muted">${F.pct(x.p0, 1)} → ${F.pct(x.p, 1)}</span></td></tr>`;
+      })}</tbody></table></div>`
+    : h`<p>Không xác suất nào đổi từ 1 điểm % trở lên (${ch.items.length} mục đã so).</p>`;
+  return h`<section class="card" id="changes" aria-labelledby="t-changes">${head}${body}
+    <p class="note">Xác suất của mô hình đang dẫn từng nhóm, đúng con số trang hiện mỗi ngày. Chỉ nêu thay đổi từ 1 điểm % trở lên, lớn nhất trước.</p></section>`;
+}
+
 function dataCard(c) {
   const issues = [...(c.qa?.issues || []), ...(c.runNotes?.errors || [])];
   const stale = c.series.filter((s) => s.stale).map((s) => s.name);
@@ -100,5 +123,5 @@ function dataCard(c) {
 
 export function render() {
   const c = S.core;
-  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
+  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
 }

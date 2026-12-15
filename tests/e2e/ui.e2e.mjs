@@ -48,6 +48,9 @@ try {
     const loadMs = Date.now() - t0;
     await page.waitForFunction(() => getComputedStyle(document.documentElement).getPropertyValue('--bg').trim() !== '', null, { timeout: 5000 })
       .catch(() => fail(`${tag}: CSS của trang không được áp dụng`));
+    // So với hôm qua: bundle có trường changes thì thẻ phải hiện
+    const hasChanges = await page.evaluate(async () => { try { return !!(await (await fetch('data/bundle.json')).json()).changes; } catch { return null; } });
+    if (hasChanges && !(await page.locator('#changes h2').count())) fail(`${tag}: thiếu thẻ So với hôm qua`);
     const rows = await page.locator('.prob-row').count();
     if (rows < 14) fail(`${tag}: tổng quan chỉ có ${rows} dòng tài sản`);
     if (loadMs > 2000) fail(`${tag}: tổng quan hiện sau ${loadMs} ms (mục tiêu < 2000)`);

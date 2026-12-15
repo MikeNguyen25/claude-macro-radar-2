@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-16",
+ "status": "released",
+ "version": "2.2.0",
+ "backlog": "B-001",
+ "title": "So với hôm qua: xác suất đổi bao nhiêu và vì sao",
+ "reason": null,
+ "updatedAt": "2026-12-15T22:17:05Z",
+ "history": [
+  {
+   "at": "2026-12-15T22:17:05Z",
+   "status": "released",
+   "version": "2.2.0"
+  }
+ ]
+}

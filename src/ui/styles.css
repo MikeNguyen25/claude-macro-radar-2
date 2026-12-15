@@ -140,6 +140,7 @@ table { width: 100%; border-collapse: collapse; font-size: var(--step--1); }
 th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line); vertical-align: top; }
 th { color: var(--muted); font-weight: 550; white-space: nowrap; }
 td.num, th.num { text-align: right; white-space: nowrap; }
+.chg-row th { white-space: normal; color: var(--ink); font-weight: 450; }
 tbody tr:hover { background: var(--sunken); }
 tr.group-row td { background: var(--sunken); font-weight: 600; color: var(--ink); }
 

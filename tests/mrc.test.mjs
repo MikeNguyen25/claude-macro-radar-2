@@ -103,3 +103,40 @@ test('một ngày đầy đủ trên số liệu thật: dự báo, bỏ qua l�
   assert.equal(res2.aiScored, 0);
   assert.equal(JSON.parse(fs.readFileSync(res2.files['data/ai_scores.json'], 'utf8')).done['2026-10-01'], 1);
 });
+
+test('So với hôm qua: so với dự báo liền trước trong sổ, xếp theo độ lớn, lý do đổi', async () => {
+  const { forecastChanges, changesLine } = await import('../tools/mrc.mjs');
+  const items = [
+    { a: 'gold', h: '1m', pc: 0.6, champ: 'M5', px: 2100, pd: '2026-12-15' },
+    { a: 'btc', h: '1m', pc: 0.5, champ: 'M1', px: 100, pd: '2026-12-14' },
+    { a: 'ust10y', h: '1m', pc: 0.45, champ: 'M1', px: 4.3, pd: '2026-12-15' },
+    { a: 'new', h: '1m', pc: 0.5, champ: 'M1', px: 1, pd: '2026-12-15' },
+  ];
+  const S = {
+    'forecasts/2026-12-13': { date: '2026-12-13', items: [{ a: 'gold', h: '1m', m: { M1: 0.1, M5: 0.1 }, champ: 'M1' }] },
+    'forecasts/2026-12-14': { date: '2026-12-14', items: [
+      { a: 'gold', h: '1m', m: { M1: 0.55, M5: 0.58 }, champ: 'M1', px: 2000, pd: '2026-12-14' },
+      { a: 'btc', h: '1m', m: { M1: 0.495 }, champ: 'M1', px: 100, pd: '2026-12-14' },
+      { a: 'ust10y', h: '1m', m: { M1: 0.48 }, champ: 'M1', px: 4.2, pd: '2026-12-14' },
+    ] },
+    'forecasts/2026-12-15': { date: '2026-12-15', items: [] },
+  };
+  const ch = forecastChanges(items, S, '2026-12-15', { ust10y: 'yield' });
+  assert.equal(ch.prevDate, '2026-12-14', 'bỏ doc của chính hôm nay, lấy ngày liền trước');
+  assert.deepEqual(ch.items.map((x) => x.a), ['gold', 'ust10y', 'btc'], 'tài sản mới chưa có trong doc trước thì bỏ qua');
+  const gold = ch.items[0];
+  assert.equal(gold.p0, 0.55, 'p0 là xác suất nhà vô địch hôm trước');
+  assert.equal(gold.d, 0.05);
+  assert.equal(gold.why, 'champ');
+  assert.equal(gold.px, 0.05);
+  const ust = ch.items[1];
+  assert.equal(ust.why, 'price');
+  assert.equal(ust.px, 0.1, 'lợi suất: chênh lệch tuyệt đối');
+  assert.equal(ch.items[2].why, 'macro', 'giá đứng yên');
+  const line = changesLine(ch, { gold: 'Vàng', ust10y: 'Lợi suất 10 năm' });
+  assert.equal(line, 'So với dự báo 14/12: Vàng 1 tháng +5,0 điểm % (đổi mô hình dẫn); Lợi suất 10 năm 1 tháng −3,0 điểm % (giá mới).');
+  const none = forecastChanges(items, { 'forecasts/2026-12-15': { date: '2026-12-15', items: [] } }, '2026-12-15');
+  assert.deepEqual(none, { prevDate: null, items: [] });
+  assert.match(changesLine(none, {}), /chưa có dự báo trước/);
+  assert.equal(changesLine(undefined, {}), null, 'bundle cũ: không có dòng');
+});

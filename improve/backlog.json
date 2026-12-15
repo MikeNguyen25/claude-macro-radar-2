@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-15",
+ "updated": "2026-12-16",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -8,7 +8,7 @@
    "title": "So với hôm qua: xác suất đổi bao nhiêu và vì sao",
    "kind": "insight",
    "priority": 1,
-   "status": "todo",
+   "status": "done",
    "size": "M",
    "story": "Sáng nào anh cũng thấy ngay tài sản nào đổi xác suất tăng nhiều nhất so với dự báo hôm trước, và đổi vì giá, vì vĩ mô hay vì đổi nhà vô địch.",
    "accept": [
@@ -22,7 +22,10 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.2.0",
+    "date": "2026-12-16"
+   }
   },
   {
    "id": "B-002",

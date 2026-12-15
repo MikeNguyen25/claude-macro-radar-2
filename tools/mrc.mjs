@@ -417,6 +417,32 @@ export function topMoves(run, n = 3) {
   return out.sort((a, b) => b.z - a.z).slice(0, n);
 }
 
+/**
+ * So dự báo hôm nay với dự báo liền trước trong sổ (state/forecasts), mỗi tài sản × kỳ hạn.
+ * p là xác suất nhà vô địch hôm nay, p0 là xác suất nhà vô địch ở doc trước (đúng con số trang đã hiện hôm đó).
+ * why: 'champ' khi đổi nhà vô địch, 'price' khi có giá mới, 'macro' khi giá đứng yên (đổi do số liệu khác).
+ * @param {object[]} items run.live.items @param {object} S các doc state @param {string} today
+ * @param {Object<string,string>} kinds id tài sản → 'price' | 'yield'
+ */
+export function forecastChanges(items, S, today, kinds = {}) {
+  const prevKey = Object.keys(S).filter((k) => k.startsWith('forecasts/') && k.slice(10) < today).sort().pop();
+  if (!prevKey) return { prevDate: null, items: [] };
+  const prev = S[prevKey];
+  const byKey = new Map((prev.items || []).map((it) => [`${it.a}|${it.h}`, it]));
+  const out = [];
+  for (const it of items) {
+    const o = byKey.get(`${it.a}|${it.h}`);
+    const p0 = o ? o.m?.[o.champ] : null;
+    if (!o || !Number.isFinite(p0) || !Number.isFinite(it.pc)) continue;
+    const px = Number.isFinite(it.px) && Number.isFinite(o.px) ? (kinds[it.a] === 'yield' ? it.px - o.px : (o.px ? it.px / o.px - 1 : null)) : null;
+    const cc = o.champ !== it.champ;
+    out.push({ a: it.a, h: it.h, p: r4(it.pc), p0: r4(p0), d: r4(it.pc - p0), champ: it.champ, champ0: o.champ, cc,
+      px: r4(px), pd: it.pd, pd0: o.pd, why: cc ? 'champ' : it.pd !== o.pd ? 'price' : 'macro' });
+  }
+  out.sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || x.a.localeCompare(y.a) || x.h.localeCompare(y.h));
+  return { prevDate: prev.date, items: out };
+}
+
 /** Kỹ năng trực tiếp theo kỳ hạn, nhóm và mô hình (từ tóm tắt sổ dự báo). */
 export function liveStats(summary, groups, registry) {
   const out = {};
@@ -472,6 +498,7 @@ export function buildSite(run, ctx) {
   core.recentScores = list('scores/').filter((x) => x.date && x.matured).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
     .map((x) => ({ date: x.date, matured: x.matured.map((m) => ({ fd: m.fd, a: m.a, g: m.g, h: m.h, champ: m.champ, p: m.models[m.champ]?.p ?? m.models.M1?.p, m1: m.models.M1?.p, y: m.y, ret: m.ret, inBand: m.inBand, tail: m.tail })) }));
   core.moves = topMoves(run);
+  core.changes = forecastChanges(run.live.items, S, today, Object.fromEntries(run.data.forecastAssets.map((A) => [A.id, A.kind])));
   core.runNotes = { notes: ctx.notes || [], errors: ctx.errors || [], versionEvents: ctx.versionEvents || [] };
   core.ai = null;
   core.aiScores = null;
@@ -720,6 +747,18 @@ export function releaseLine(changelog, today) {
   return code[0] ? `Hôm nay chưa có bản cập nhật mới (bản gần nhất v${code[0].version}, ${viDate(code[0].date)}).` : null;
 }
 
+const WHY_SHORT = { champ: 'đổi mô hình dẫn', price: 'giá mới', macro: 'số liệu khác' };
+
+/** Một dòng tin nhắn: 3 thay đổi xác suất lớn nhất (≥ 1 điểm %) so với dự báo liền trước. */
+export function changesLine(ch, names) {
+  if (!ch) return null;
+  if (!ch.prevDate) return 'So với hôm qua: chưa có dự báo trước trong sổ để so.';
+  const big = (ch.items || []).filter((x) => Math.abs(x.d) >= 0.01).slice(0, 3);
+  const pp = (d) => `${d >= 0 ? '+' : '−'}${(Math.abs(d) * 100).toFixed(1).replace('.', ',')} điểm %`;
+  if (!big.length) return `So với dự báo ${viDate(ch.prevDate)}: không xác suất nào đổi từ 1 điểm % trở lên.`;
+  return `So với dự báo ${viDate(ch.prevDate)}: ${big.map((x) => `${names[x.a] || x.a} ${x.h === '1m' ? '1 tháng' : '3 tháng'} ${pp(x.d)} (${WHY_SHORT[x.why]})`).join('; ')}.`;
+}
+
 /** Tin nhắn hằng ngày cho Mike, tối đa 12 dòng. */
 export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, changelog = null }) {
   const L = [];
@@ -732,6 +771,8 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
   L.push(`Kịch bản: Mỹ ${us.label.charAt(0).toLowerCase()}${us.label.slice(1)}; tâm lý thị trường ${core.regime.risk.label.toLowerCase()}.`);
   const calls = core.live.filter((i) => i.call !== 0);
   if (calls.length) L.push(`Nghiêng có cơ sở: ${calls.map((i) => `${names[i.a]} ${i.h === '1m' ? '1 tháng' : '3 tháng'} ${fmtPct(i.pc)} tăng (thường lệ ${fmtPct(i.base)})`).join('; ')}.`);
+  const cl = changesLine(core.changes, names);
+  if (cl) L.push(cl);
   const sk = [];
   for (const [g, hs] of Object.entries(core.badges)) for (const [h, b] of Object.entries(hs)) if (b.key === 'strong') sk.push(`${core.names.groups[g]} ${h === '1m' ? '1 tháng' : '3 tháng'}`);
   L.push(`Kỹ năng đã kiểm chứng: ${sk.length ? sk.join(', ') : 'chưa nhóm nào'}; nơi khác dùng tần suất lịch sử (M1).`);

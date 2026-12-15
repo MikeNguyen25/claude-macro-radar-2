@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "version": "2.2.0",
+ "date": "2026-12-16",
+ "createdAt": "2026-12-15T22:17:05Z",
+ "kind": "insight",
+ "title": "So với hôm qua: xác suất đổi bao nhiêu và vì sao",
+ "summary": "Tổng quan có thẻ mới nêu tối đa 6 thay đổi xác suất tăng lớn nhất so với dự báo hôm trước trong sổ, kèm lý do đổi; tin nhắn sáng thêm một dòng tóm tắt.",
+ "story": "Giờ anh có thể mở Tổng quan là biết ngay tài sản nào đổi xác suất nhiều nhất so với dự báo hôm qua, và đổi vì có giá mới, vì số liệu khác hay vì đổi mô hình dẫn nhóm.",
+ "changes": [
+  "Thẻ \"So với hôm qua\" trên Tổng quan: tài sản và kỳ hạn, mức đổi theo điểm %, xác suất trước → nay, lý do đổi, link sang trang tài sản.",
+  "Chỉ nêu thay đổi từ 1 điểm % trở lên; ngày nào không có thì thẻ ghi rõ, chưa có dự báo trước trong sổ thì cũng ghi rõ.",
+  "Tin nhắn sáng có dòng \"So với dự báo <ngày>\" nêu 3 thay đổi lớn nhất.",
+  "Số liệu so sánh lấy từ sổ dự báo đã khóa hash (state/forecasts), ghi vào bundle ở trường mới changes."
+ ],
+ "why": "Biết dự báo đổi ở đâu và vì sao giúp anh không phải tự dò 28 con số mỗi sáng, và nhận ra khi mô hình đổi ý thật chứ không chỉ vì giá nhích.",
+ "where": [
+  {
+   "label": "Tổng quan, thẻ So với hôm qua",
+   "route": "tong-quan"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Số mục được so với hôm trước",
+   "before": "–",
+   "after": "28/28"
+  },
+  {
+   "label": "Số mục đổi ≥ 1 điểm % (chạy thử số liệu 16/12 so với dự báo 15/12)",
+   "before": "–",
+   "after": "0/28 (lớn nhất 0,03 điểm %)"
+  },
+  {
+   "label": "Dung lượng thêm vào bundle.json",
+   "before": "–",
+   "after": "4,2 KB"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 16/12/2026.",
+ "backlog": "B-001",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}
