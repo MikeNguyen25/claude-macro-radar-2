@@ -212,7 +212,7 @@ export function add({ notes, today = vnToday(), engine = false, partial = null, 
     changed.push('improve/backlog.json');
   }
   changed.push(writeLog(root, { date: rel.date, status: 'released', version, backlog: rel.backlog || null, title: rel.title, reason: null }));
-  return { ok: true, version, tag: `v${version}`, changed, next: 'npm run web && npm test, rồi commit, git tag v<version>, push main và tag' };
+  return { ok: true, version, changed, next: 'npm run web && npm test, rồi commit "v<version>: <title>" và push main (không dùng tag: proxy của phiên không cho đẩy tag)' };
 }
 
 // ------------------------------------------------------------------ main

@@ -151,11 +151,12 @@ Viết `/tmp/notes.json` (tiếng Việt, câu ngắn, nói bằng lời của n
 node tools/release.mjs add --notes /tmp/notes.json        # thêm --engine nếu đã sửa src/engine/; --partial "..." nếu việc lớn mới xong một phần
 npm run web && npm test
 V=$(node -p "require('./package.json').version")
-git add -A && git commit -q -m "v$V: <title>" && git tag "v$V"
-for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && git push -q origin "v$V" && break; sleep 9; done
+git add -A && git commit -q -m "v$V: <title>"
+for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 9; done
 ```
 
-Không bao giờ `push --force`. Rebase xung đột (hiếm, vì Actions chỉ ghi `state/`, `data/`, `site/`): dừng, ghi log, báo.
+Không dùng tag (proxy của phiên không cho đẩy tag; trang link tới commit đã thêm `changelog/<version>.json`). Không bao giờ
+`push --force`. Rebase xung đột (hiếm, vì Actions chỉ ghi `state/`, `data/`, `site/`): dừng, ghi log, báo.
 
 ### 8. Chờ CI
 
@@ -164,7 +165,7 @@ gh api "repos/MikeNguyen25/claude-macro-radar-2/actions/runs?head_sha=$(git rev-
 ```
 
 Hỏi lại mỗi 60 giây, tối đa 15 phút. CI đỏ: lỗi rõ thì sửa một lần (bản `fix` kế tiếp); không thì `git revert` commit bản
-cập nhật, xóa tag (`git push origin :refs/tags/v$V`), `node tools/release.mjs log --status reverted --reason "..."`, commit, đẩy.
+cập nhật, `node tools/release.mjs log --status reverted --reason "..."`, commit, đẩy.
 
 ### 9. Khi không ra được bản
 

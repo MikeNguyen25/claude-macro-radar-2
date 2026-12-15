@@ -70,10 +70,10 @@ export function newsStrip() {
     <button class="btn secondary sm" type="button" data-action="open-news">Xem có gì mới</button></div>`;
 }
 
-function relCard(r, open, all) {
+function relCard(r, open) {
   const isCode = r.source === 'release';
-  const prev = all.slice(all.indexOf(r) + 1).find((x) => x.source === 'release');
-  const codeLink = prev ? `${REPO}/compare/v${prev.version}...v${r.version}` : `${REPO}/tree/v${r.version}`;
+  // commit đã thêm changelog/<version>.json chính là commit của bản cập nhật
+  const codeLink = `${REPO}/commits/main/changelog/${r.version}.json`;
   const list = (xs) => (xs?.length ? h`<ul>${xs.map((x) => h`<li>${x}</li>`)}</ul>` : '');
   const details = isCode
     ? h`${r.story ? h`<p class="rel-story">${r.story}</p>` : ''}${list(r.changes)}
@@ -83,7 +83,7 @@ function relCard(r, open, all) {
         <tbody>${r.metrics.map((m) => h`<tr><th scope="row">${m.label}</th><td>${m.before}</td><td>${m.after}</td></tr>`)}</tbody></table></div>` : ''}
       ${r.modelEvents?.length ? h`<p class="small"><b>Mô hình:</b> ${r.modelEvents.join('; ')}</p>` : ''}
       <p class="note">Dự báo: ${r.forecastNote || IMPACT[r.forecastImpact] || '–'}${r.experiment ? ` (${r.experiment})` : ''}</p>
-      <p class="note">${r.by ? `${r.by} · ` : ''}<a href="${codeLink}" target="_blank" rel="noopener">Xem mã đã đổi</a></p>`
+      <p class="note">${r.by ? `${r.by} · ` : ''}<a href="${codeLink}" target="_blank" rel="noopener">Xem commit trên GitHub</a></p>`
     : h`${list(r.changes)}<p class="note">${r.forecastNote || 'Quyết định tự động của GitHub Actions khi đủ cửa kiểm định; quay lại bằng workflow rollback.'}</p>`;
   return h`<article class="rel" aria-label="Phiên bản ${r.version}">
     <div class="rel-meta"><span class="rel-ver">v${r.version}</span><span>${F.date(r.date)}</span>${kindChip(r.kind)}${isCode ? '' : h`<span class="tag">tự động</span>`}</div>
@@ -111,7 +111,7 @@ function listHtml() {
   const n = (kk) => all.filter((r) => kk === 'all' || fam(r.kind) === kk).length;
   const limit = S.ui.newsMore ? shown.length : PAGE;
   return h`<div class="pills" role="group" aria-label="Lọc theo loại">${FILTERS.map(([id, label]) => h`<button type="button" data-action="news-filter" data-k="${id}" aria-pressed="${k === id}">${label} <span class="muted">${n(id)}</span></button>`)}</div>
-    ${shown.length ? shown.slice(0, limit).map((r, i) => relCard(r, i === 0, all)) : h`<p class="muted">Chưa có bản nào thuộc loại này.</p>`}
+    ${shown.length ? shown.slice(0, limit).map((r, i) => relCard(r, i === 0)) : h`<p class="muted">Chưa có bản nào thuộc loại này.</p>`}
     ${shown.length > limit ? h`<button class="btn secondary" type="button" data-action="news-more">Xem thêm ${shown.length - limit} bản cũ hơn</button>` : ''}`;
 }
 
