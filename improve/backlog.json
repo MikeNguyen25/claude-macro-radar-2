@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-16",
+ "updated": "2026-12-17",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -32,7 +32,7 @@
    "title": "Bớt báo động giả về số liệu cũ trong tin nhắn và trang",
    "kind": "reliability",
    "priority": 2,
-   "status": "todo",
+   "status": "done",
    "size": "S",
    "story": "Tin nhắn sáng và thẻ Chất lượng số liệu chỉ nêu sự cố thật, không còn lặp lại \"cn_lpr1y: số cũ 24 ngày\" hay \"vn_ip: số cũ 653 ngày\" mỗi ngày.",
    "accept": [
@@ -45,7 +45,10 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.2.1",
+    "date": "2026-12-17"
+   }
   },
   {
    "id": "B-003",

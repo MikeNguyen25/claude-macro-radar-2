@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "version": "2.2.1",
+ "date": "2026-12-17",
+ "createdAt": "2026-12-16T22:18:00Z",
+ "kind": "reliability",
+ "title": "Bớt báo động giả về số liệu cũ",
+ "summary": "Cảnh báo \"số cũ\" giờ xét theo nhịp công bố thực của từng chuỗi; chuỗi có nguồn đã ngừng được gắn nhãn ở Phương pháp thay vì báo lại mỗi ngày.",
+ "story": "Giờ anh đọc dòng Sự cố số liệu trong tin nhắn sáng và thẻ Chất lượng số liệu là biết đó là sự cố thật, không còn thấy \"cn_lpr1y: số cũ\" hay \"vn_ip: số cũ\" lặp lại mỗi ngày.",
+ "changes": [
+  "Ngưỡng \"số cũ\" của mỗi chuỗi vĩ mô = 1,5 lần khoảng cách điển hình giữa các kỳ công bố + độ trễ công bố, không thấp hơn ngưỡng cũ. LPR 1 năm của Trung Quốc công bố khoảng mỗi 31 ngày nên chỉ báo khi quá 48 ngày.",
+  "Chuỗi quá 365 ngày không có số mới được coi là nguồn đã ngừng: Sản xuất công nghiệp VN (IMF, số cuối 01/03/2025) có nhãn \"nguồn đã ngừng\" trong danh mục nguồn ở Phương pháp và không nêu lại trong tin nhắn.",
+  "Thẻ Chất lượng số liệu (Tổng quan, Nhật ký) ghi rõ chuỗi nào được bỏ qua và vì sao; danh sách cảnh báo gốc vẫn giữ trong bundle (issuesAll) để đối chiếu.",
+  "Cảnh báo về giá, lỗi nguồn, lệch đối chiếu và chuỗi ngày thật sự cũ vẫn báo như trước."
+ ],
+ "why": "Cảnh báo lặp lại mỗi ngày làm Mike quen bỏ qua; lọc đi thì một sự cố thật sẽ nổi bật ngay.",
+ "where": [
+  {
+   "label": "Tổng quan, thẻ Chất lượng số liệu",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Nhật ký, thẻ Chất lượng số liệu",
+   "route": "nhat-ky"
+  },
+  {
+   "label": "Phương pháp, Danh mục nguồn",
+   "route": "phuong-phap"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Cảnh báo số liệu trên số liệu ngày 17/12/2026",
+   "before": "2",
+   "after": "0"
+  },
+  {
+   "label": "Chuỗi chưa tới kỳ công bố / nguồn đã ngừng",
+   "before": "–",
+   "after": "1 / 1"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 17/12/2026. Chỉ đổi lớp thông báo; engine và số liệu không đổi.",
+ "backlog": "B-002",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

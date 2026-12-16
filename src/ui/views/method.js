@@ -71,13 +71,23 @@ function configSection(c) {
   </details>`;
 }
 
+const stoppedIds = (c) => new Set((c.qa?.stopped || []).map((x) => x.id));
+
+/** Chuỗi có nguồn đã ngừng cập nhật: nêu một lần ở đây thay vì báo "số cũ" mỗi ngày. */
+function stoppedNote(c) {
+  const st = c.qa?.stopped || [];
+  if (!st.length) return '';
+  return h`<p class="note"><b>Nguồn đã ngừng cập nhật</b>: ${st.map((x) => `${x.name} (${x.source || 'nguồn chính'}), số cuối ${F.date(x.last)}, đã ${x.ageDays} ngày không có số mới`).join('; ')}. Chuỗi này không còn được nêu là sự cố trong tin nhắn sáng; mô hình tự bỏ chuỗi quá cũ.</p>`;
+}
+
 function catalogSection(c) {
   const cat = c.catalog;
   if (!cat) return '';
   return h`<details><summary>Danh mục nguồn (${cat.assets.length} chuỗi giá, ${cat.series.length} chuỗi vĩ mô)</summary>
     <div class="table-wrap"><table><thead><tr><th>Chuỗi</th><th>Nguồn chính</th><th>Đối chiếu</th><th>Từ</th></tr></thead>
     <tbody>${cat.assets.map((a) => h`<tr><th scope="row">${a.name}</th><td class="small">${sourceLink(a.source)}</td><td class="small">${a.check?.source ? sourceLink(a.check.source) : '–'}</td><td class="nowrap">${F.date(a.first)}</td></tr>`)}
-      ${cat.series.map((s) => h`<tr><th scope="row">${s.name}</th><td class="small">${sourceLink(s.source)}</td><td class="small muted">trễ công bố ${s.pubLagDays} ngày</td><td class="nowrap">${F.date(s.first)}</td></tr>`)}</tbody></table></div>
+      ${cat.series.map((s) => h`<tr><th scope="row">${s.name}${stoppedIds(c).has(s.id) ? h` <span class="chip bad">nguồn đã ngừng</span>` : ''}</th><td class="small">${sourceLink(s.source)}</td><td class="small muted">trễ công bố ${s.pubLagDays} ngày</td><td class="nowrap">${F.date(s.first)}</td></tr>`)}</tbody></table></div>
+    ${stoppedNote(c)}
     <p class="note">Mã nguồn và số liệu: <a href="${REPO}" rel="noopener" target="_blank">${REPO.replace('https://', '')}</a>.</p>
   </details>`;
 }

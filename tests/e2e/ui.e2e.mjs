@@ -73,6 +73,15 @@ try {
       const txt = await page.locator('.ledger-result').first().textContent();
       if (!/khớp/.test(txt) || /không/.test(txt)) fail(`${tag}: kiểm hash sổ dự báo: ${txt}`);
     } else fail(`${tag}: không có nút kiểm sổ dự báo`);
+    // Bớt báo động giả: nguồn đã ngừng không nằm trong danh sách sự cố, được gắn nhãn ở Phương pháp
+    const qaStopped = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.stopped || []).catch(() => []));
+    if (qaStopped.length) {
+      const issuesTxt = await page.locator('section[aria-labelledby="t-qa"] ul').first().textContent().catch(() => '');
+      if (qaStopped.some((x) => issuesTxt.includes(`${x.id}: số cũ`))) fail(`${tag}: nguồn đã ngừng vẫn nằm trong danh sách sự cố`);
+      await page.evaluate(() => { location.hash = 'phuong-phap'; });
+      await page.waitForTimeout(300);
+      if (!(await page.locator('.chip', { hasText: 'nguồn đã ngừng' }).count())) fail(`${tag}: Phương pháp thiếu nhãn "nguồn đã ngừng"`);
+    }
     await page.evaluate(() => { location.hash = 'tai-san-ust10y'; });
     await page.waitForSelector('#price-chart svg path.ln', { timeout: 10000 }).catch(() => fail(`${tag}: biểu đồ lợi suất không hiện`));
     await page.click('#theme-btn');

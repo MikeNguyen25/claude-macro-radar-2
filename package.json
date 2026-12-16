@@ -1,6 +1,6 @@
 {
   "name": "claude-macro-radar-2",
-  "version": "2.2.0",
+  "version": "2.2.1",
   "private": true,
   "description": "macro-radar 2: radar vĩ mô và dự báo xác suất đa tài sản cho Mike",
   "type": "module",

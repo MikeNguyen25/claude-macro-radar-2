@@ -140,3 +140,23 @@ test('So với hôm qua: so với dự báo liền trước trong sổ, xếp th
   assert.match(changesLine(none, {}), /chưa có dự báo trước/);
   assert.equal(changesLine(undefined, {}), null, 'bundle cũ: không có dòng');
 });
+
+test('Bớt báo động giả: "số cũ" theo nhịp công bố thực, nguồn đã ngừng tách riêng', async () => {
+  const { qaNotice, typicalGap } = await import('../tools/mrc.mjs');
+  const monthly20 = ['2026-06-22', '2026-07-20', '2026-08-20', '2026-09-20', '2026-10-20', '2026-11-20'];
+  assert.equal(typicalGap(monthly20), 31);
+  assert.equal(typicalGap(['2026-01-01']), null);
+  const series = [
+    { id: 'lpr', name: 'LPR', freq: 'D', pubLagDays: 1, d: monthly20, source: { name: 'X' } },
+    { id: 'ip', name: 'IP', freq: 'M', pubLagDays: 60, d: ['2025-01-01', '2025-02-01', '2025-03-01'], source: { name: 'IMF' } },
+    { id: 'us', name: 'US', freq: 'D', pubLagDays: 1, d: ['2026-11-01', '2026-11-02', '2026-11-03', '2026-11-04'] },
+  ];
+  const qa = { series: [{ id: 'lpr', last: '2026-11-20' }], issues: ['lpr: số cũ 26 ngày', 'ip: số cũ 655 ngày', 'us: số cũ 30 ngày', 'btc: số cũ 5 ngày', 'lpr: giữ số cũ lỗi'] };
+  const n = qaNotice(qa, series);
+  assert.deepEqual(n.issues, ['us: số cũ 30 ngày', 'btc: số cũ 5 ngày', 'lpr: giữ số cũ lỗi'], 'chuỗi ngày thật sự cũ, giá và lỗi nguồn vẫn báo');
+  assert.deepEqual(n.issuesAll, qa.issues, 'giữ nguyên bản để đối chiếu');
+  assert.deepEqual(n.quieted, [{ id: 'lpr', name: 'LPR', last: '2026-11-20', ageDays: 26, gapDays: 31, limitDays: 48 }]);
+  assert.deepEqual(n.stopped, [{ id: 'ip', name: 'IP', last: '2025-03-01', ageDays: 655, source: 'IMF' }]);
+  assert.deepEqual(qaNotice({ ...qa, issues: ['lpr: số cũ 49 ngày'] }, series).issues, ['lpr: số cũ 49 ngày'], 'quá ngưỡng nhịp công bố thì vẫn báo');
+  assert.equal(qaNotice(null, series), null);
+});

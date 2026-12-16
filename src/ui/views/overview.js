@@ -110,12 +110,21 @@ function changesCard(c) {
     <p class="note">Xác suất của mô hình đang dẫn từng nhóm, đúng con số trang hiện mỗi ngày. Chỉ nêu thay đổi từ 1 điểm % trở lên, lớn nhất trước.</p></section>`;
 }
 
+/** Số báo động "số cũ" đã lọc vì chưa tới kỳ công bố hoặc nguồn đã ngừng (bundle cũ: ẩn). */
+function quietLine(qa) {
+  const q = qa?.quieted?.length || 0, st = qa?.stopped?.length || 0;
+  if (!q && !st) return '';
+  const parts = [q ? `${q} chuỗi chưa tới kỳ công bố mới` : '', st ? `${st} chuỗi có nguồn đã ngừng` : ''].filter(Boolean);
+  return h`<p class="note">Không tính là sự cố: ${parts.join(', ')}. <a href="#nhat-ky">Xem chi tiết</a>.</p>`;
+}
+
 function dataCard(c) {
   const issues = [...(c.qa?.issues || []), ...(c.runNotes?.errors || [])];
   const stale = c.series.filter((s) => s.stale).map((s) => s.name);
   return h`<section class="card" aria-labelledby="t-data">
     <header><h2 id="t-data">Chất lượng số liệu</h2><a class="small" href="#nhat-ky">Nhật ký đầy đủ</a></header>
     ${issues.length ? h`<ul>${issues.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>Không có sự cố trong lần cập nhật gần nhất.</p>`}
+    ${quietLine(c.qa)}
     ${stale.length ? h`<p class="note">Chuỗi vĩ mô quá cũ nên không vào mô hình: ${stale.join(', ')}.</p>` : ''}
     <p class="note">Số liệu chạy lúc ${F.vnTime(c.status?.lastRun?.at || c.generatedAt)}${c.publishedAt ? h`, đăng lúc ${F.vnTime(c.publishedAt)}` : ''}.</p>
   </section>`;

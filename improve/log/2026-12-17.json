@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-17",
+ "status": "released",
+ "version": "2.2.1",
+ "backlog": "B-002",
+ "title": "Bớt báo động giả về số liệu cũ",
+ "reason": null,
+ "updatedAt": "2026-12-16T22:18:00Z",
+ "history": [
+  {
+   "at": "2026-12-16T22:18:00Z",
+   "status": "released",
+   "version": "2.2.1"
+  }
+ ]
+}

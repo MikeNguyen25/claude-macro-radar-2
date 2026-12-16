@@ -143,6 +143,51 @@ export function loadData(dir) {
   };
 }
 
+// ------------------------------------------------------------------ lớp thông báo chất lượng số liệu
+
+const STALE_BASE_BY_FREQ = { D: 10, W: 20, M: 75, Q: 200 }; // như STALE_BY_FREQ của jobs/update.py
+export const QA_STOPPED_DAYS = 365;                          // quá chừng này không có số mới: coi là nguồn đã ngừng
+const DAY_MS = 86400000;
+
+/** Khoảng cách điển hình (trung vị, ngày) giữa các điểm gần nhất của một chuỗi: nhịp công bố thực. */
+export function typicalGap(dates, n = 12) {
+  const d = (dates || []).slice(-(n + 1)).map((x) => Date.parse(x));
+  const gaps = d.slice(1).map((t, i) => Math.round((t - d[i]) / DAY_MS)).filter((g) => g > 0).sort((a, b) => a - b);
+  if (!gaps.length) return null;
+  const m = gaps.length >> 1;
+  return gaps.length % 2 ? gaps[m] : Math.round((gaps[m - 1] + gaps[m]) / 2);
+}
+
+/**
+ * Lọc báo động "số cũ" giả trước khi đưa lên trang và tin nhắn. Chỉ là lớp thông báo: không đổi số liệu
+ * engine dùng. Ngưỡng theo nhịp công bố thực của chuỗi (1,5 lần khoảng cách điển hình + trễ công bố,
+ * không thấp hơn ngưỡng gốc của job); chuỗi không có số mới quá QA_STOPPED_DAYS ngày là "nguồn đã ngừng".
+ * Trả bản sao qa: issues đã lọc, thêm issuesAll (nguyên bản), quieted và stopped.
+ */
+export function qaNotice(qa, series = []) {
+  if (!qa?.issues) return qa || null;
+  const byId = Object.fromEntries((series || []).map((s) => [s.id, s]));
+  const qaById = Object.fromEntries((qa.series || []).map((s) => [s.id, s]));
+  const issues = [], quieted = [], stopped = [];
+  for (const text of qa.issues) {
+    const m = /^(\S+): số cũ (\d+) ngày$/.exec(text);
+    const s = m && byId[m[1]];
+    if (!s) { issues.push(text); continue; }
+    const age = Number(m[2]);
+    const last = qaById[s.id]?.last || s.d?.[s.d.length - 1] || null;
+    const lag = s.pubLagDays || 0;
+    if (age > QA_STOPPED_DAYS) {
+      stopped.push({ id: s.id, name: s.name, last, ageDays: age, source: s.source?.name || null });
+      continue;
+    }
+    const gap = typicalGap(s.d);
+    const limit = Math.max((STALE_BASE_BY_FREQ[s.freq] ?? 75) + lag, gap ? Math.ceil(gap * 1.5) + lag : 0);
+    if (age <= limit) quieted.push({ id: s.id, name: s.name, last, ageDays: age, gapDays: gap, limitDays: limit });
+    else issues.push(text);
+  }
+  return { ...qa, issues, issuesAll: qa.issues, quieted, stopped };
+}
+
 const champObj = (registry) => (registry?.champion
   ? Object.fromEntries(Object.entries(registry.champion).map(([g, hs]) => [g, Object.fromEntries(Object.entries(hs).map(([h, m]) => [h, { model: m }]))]))
   : null);
@@ -162,7 +207,8 @@ export function daily(o) {
   const S = loadState(stateDir);
   if (S[`forecasts/${today}`] && !o.force) return { ok: true, today, skipped: 'đã có dự báo hôm nay (sổ dự báo ghi một lần mỗi ngày)' };
 
-  const { raw, qa, catalog } = loadData(o.data || 'data');
+  const { raw, qa: qaRaw, catalog } = loadData(o.data || 'data');
+  const qa = qaNotice(qaRaw, raw.series); // chỉ lớp thông báo; assets (qaFlags) giữ nguyên
   const status = clone(S['meta/status']) || { schemaVersion: E.SCHEMA_VERSION };
   const first = !S['config/current'];
   let version = runningVersion(status.version, o.root || ROOT);
