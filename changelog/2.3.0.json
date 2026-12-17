@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "version": "2.3.0",
+ "date": "2026-12-18",
+ "createdAt": "2026-12-17T22:16:56Z",
+ "kind": "insight",
+ "title": "Xác suất tăng theo ngày trên trang Tài sản",
+ "summary": "Trang Tài sản có thẻ mới vẽ xác suất tăng sau 1 và 3 tháng của từng tài sản qua các ngày, lấy đúng con số đã ghi sổ mỗi ngày, ngay dưới biểu đồ giá.",
+ "story": "Giờ anh có thể mở một tài sản là thấy xác suất tăng 1 và 3 tháng đã đi thế nào từ 22/11 tới nay, đặt ngay dưới biểu đồ giá, thay vì chỉ thấy con số của hôm nay.",
+ "changes": [
+  "Thẻ \"Xác suất tăng theo ngày\" trên trang Tài sản: đường 1 tháng, đường 3 tháng, vạch 50% và tần suất lịch sử 1 tháng (M1)",
+  "Dòng tóm tắt đầu → cuối kỳ, ví dụ BTC 1 tháng 54,7% → 54,4% (−0,3 điểm %)",
+  "Sổ dự báo còn dưới 5 ngày thì hiện bảng thay biểu đồ; bundle cũ không có số thì ẩn thẻ",
+  "Trục thời gian của biểu đồ ngắn (dưới 75 ngày) chia theo tuần, nhãn ngày/tháng"
+ ],
+ "why": "Biết xác suất đang nhích dần hay đứng yên giúp phân biệt tín hiệu bền với dao động một ngày.",
+ "where": [
+  {
+   "label": "Tài sản, thẻ Xác suất tăng theo ngày",
+   "route": "tai-san"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Số ngày xác suất xem được trên trang",
+   "before": "1",
+   "after": "27"
+  },
+  {
+   "label": "Dung lượng thêm vào bundle",
+   "before": "–",
+   "after": "3,7 KB"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 18/12/2026.",
+ "backlog": "B-003",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

@@ -22,6 +22,13 @@ export function niceTicks(lo, hi, n = 5) {
 /** Vạch chia trục thời gian (số ngày kể từ 1970): đầu năm, đầu quý hoặc đầu tháng. */
 function timeTicks(x0, x1, maxTicks) {
   const span = x1 - x0;
+  if (span <= 75) {
+    // Khoảng ngắn (chuỗi xác suất theo ngày): vạch mỗi 7 hoặc 14 ngày, nhãn ngày/tháng
+    const step = span / 7 > maxTicks ? 14 : 7;
+    const out = [];
+    for (let t = x0; t <= x1; t += step) out.push({ t, label: `${dayIso(t).slice(8, 10)}/${dayIso(t).slice(5, 7)}` });
+    return out;
+  }
   const stepMonths = span > 365 * 12 ? 60 : span > 365 * 6 ? 24 : span > 365 * 3 ? 12 : span > 400 ? 6 : span > 200 ? 3 : span > 90 ? 2 : 1;
   const d0 = new Date(x0 * 864e5);
   let y = d0.getUTCFullYear();
@@ -47,7 +54,7 @@ const path = (pts) => pts.map(([x, y], i) => `${i ? 'L' : 'M'}${x.toFixed(1)},${
  * Biểu đồ đường theo thời gian, có thể kèm quạt dự báo (vùng 80% kỳ 1 và 3 tháng).
  * @param {{w:number, h?:number, title:string, series:{x:number[], y:number[], cls?:string}[],
  *   fan?:{x0:number, y0:number, h1?:{x:number, lo:number, mid:number, hi:number}, h3?:{x:number, lo:number, mid:number, hi:number}},
- *   yfmt?:(v:number)=>string, refY?:number}} o
+ *   yfmt?:(v:number)=>string, refY?:number, yInclude?:number[]}} o
  */
 export function lineChart(o) {
   const w = Math.max(260, Math.round(o.w));
@@ -55,6 +62,7 @@ export function lineChart(o) {
   const xs = [];
   const ys = [];
   for (const s of o.series) for (let i = 0; i < s.x.length; i++) if (finite(s.y[i])) { xs.push(s.x[i]); ys.push(s.y[i]); }
+  for (const v of o.yInclude || []) if (finite(v) && ys.length) ys.push(v);
   const f = o.fan;
   if (f) for (const p of [f.h1, f.h3]) if (p) { xs.push(p.x); ys.push(p.lo, p.hi); }
   if (!xs.length) return `<svg viewBox="0 0 ${w} 60" role="img" aria-label="${esc(o.title)}"><text x="0" y="30">Chưa có số liệu</text></svg>`;

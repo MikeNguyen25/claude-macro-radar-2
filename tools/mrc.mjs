@@ -32,6 +32,7 @@ export const WEB_FILES = ['app.js', 'app.css', 'sandbox-worker.js'];
 export const REPO = 'MikeNguyen25/claude-macro-radar-2';
 const PENDING_KEEP_DAYS = 120;   // bỏ ngày chờ chấm cũ hơn chừng này
 const LEDGER_LIST_KEEP = 400;    // số ngày sổ dự báo liệt kê trong status và bundle
+const PROB_HIST_DAYS = 100;      // số ngày chuỗi xác suất theo ngày gửi kèm bundle (biểu đồ trang Tài sản)
 const HISTORY_OOS_MONTHS = 36;   // số tháng dự báo kiểm định gửi cho trang
 
 // ------------------------------------------------------------------ tiện ích
@@ -489,6 +490,29 @@ export function forecastChanges(items, S, today, kinds = {}) {
   return { prevDate: prev.date, items: out };
 }
 
+/**
+ * Chuỗi xác suất tăng của nhà vô địch theo ngày, lấy từ sổ dự báo (state/forecasts) và dự báo hôm nay.
+ * Dạng gọn: d là danh sách ngày, p[tài sản][kỳ hạn] là xác suất theo phần nghìn (số nguyên), null khi ngày đó không có.
+ * Giữ tối đa `keep` ngày gần nhất để bundle không phình (28 mục × 100 ngày ≈ 14 KB).
+ * @param {object[]} items run.live.items (pc là xác suất nhà vô địch hôm nay) @param {object} S các doc state
+ * @param {string} today @param {number} keep
+ */
+export function probHistory(items, S, today, keep = PROB_HIST_DAYS) {
+  const days = Object.keys(S).filter((k) => k.startsWith('forecasts/') && k.slice(10) < today).map((k) => k.slice(10)).sort();
+  const docs = days.map((d) => S[`forecasts/${d}`]);
+  const cols = docs.map((doc) => new Map((doc.items || []).map((it) => [`${it.a}|${it.h}`, it.m?.[it.champ]])));
+  cols.push(new Map(items.map((it) => [`${it.a}|${it.h}`, it.pc])));
+  const d = [...days, today];
+  const from = Math.max(0, d.length - keep);
+  const pm = (v) => (Number.isFinite(v) ? Math.round(v * 1000) : null);
+  const p = {};
+  for (const it of items) {
+    p[it.a] = p[it.a] || {};
+    p[it.a][it.h] = cols.slice(from).map((m) => pm(m.get(`${it.a}|${it.h}`)));
+  }
+  return { d: d.slice(from), p };
+}
+
 /** Kỹ năng trực tiếp theo kỳ hạn, nhóm và mô hình (từ tóm tắt sổ dự báo). */
 export function liveStats(summary, groups, registry) {
   const out = {};
@@ -545,6 +569,7 @@ export function buildSite(run, ctx) {
     .map((x) => ({ date: x.date, matured: x.matured.map((m) => ({ fd: m.fd, a: m.a, g: m.g, h: m.h, champ: m.champ, p: m.models[m.champ]?.p ?? m.models.M1?.p, m1: m.models.M1?.p, y: m.y, ret: m.ret, inBand: m.inBand, tail: m.tail })) }));
   core.moves = topMoves(run);
   core.changes = forecastChanges(run.live.items, S, today, Object.fromEntries(run.data.forecastAssets.map((A) => [A.id, A.kind])));
+  core.probHist = probHistory(run.live.items, S, today);
   core.runNotes = { notes: ctx.notes || [], errors: ctx.errors || [], versionEvents: ctx.versionEvents || [] };
   core.ai = null;
   core.aiScores = null;

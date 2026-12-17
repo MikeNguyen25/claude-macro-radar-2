@@ -58,7 +58,16 @@ try {
       await page.evaluate((h) => { location.hash = h; }, r);
       await page.waitForFunction((h) => document.querySelector(`nav a[data-route="${h}"]`)?.getAttribute('aria-current') === 'page', r);
       await page.waitForSelector('main h2', { timeout: 10000 });
-      if (r === 'tai-san') await page.waitForSelector('#price-chart svg path.ln', { timeout: 15000 }).catch(() => fail(`${tag}: biểu đồ giá không hiện`));
+      if (r === 'tai-san') {
+        await page.waitForSelector('#price-chart svg path.ln', { timeout: 15000 }).catch(() => fail(`${tag}: biểu đồ giá không hiện`));
+        // Xác suất theo ngày: bundle có probHist thì phải có thẻ; từ 5 ngày là biểu đồ có đường 1 và 3 tháng, ít hơn là bảng
+        const nDays = await page.evaluate(async () => { try { return (await (await fetch('data/bundle.json')).json()).probHist?.d?.length ?? null; } catch { return null; } });
+        if (nDays) {
+          if (!(await page.locator('#prob-hist h2').count())) fail(`${tag}: thiếu thẻ Xác suất tăng theo ngày`);
+          else if (nDays >= 5 && (await page.locator('#prob-hist svg path.ln').count()) < 2) fail(`${tag}: biểu đồ xác suất theo ngày thiếu đường`);
+          else if (nDays < 5 && !(await page.locator('#prob-hist table').count())) fail(`${tag}: ít ngày mà không có bảng xác suất`);
+        }
+      }
       const bad = await page.locator('main .callout.bad').count();
       if (bad) fail(`${tag}: trang ${r} có hộp lỗi`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

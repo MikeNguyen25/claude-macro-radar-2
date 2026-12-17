@@ -141,6 +141,26 @@ test('So với hôm qua: so với dự báo liền trước trong sổ, xếp th
   assert.equal(changesLine(undefined, {}), null, 'bundle cũ: không có dòng');
 });
 
+test('Xác suất theo ngày: lấy xác suất nhà vô địch từ sổ, thêm hôm nay, phần nghìn, cắt số ngày', async () => {
+  const { probHistory } = await import('../tools/mrc.mjs');
+  const items = [{ a: 'gold', h: '1m', pc: 0.6123 }, { a: 'gold', h: '3m', pc: 0.55 }, { a: 'new', h: '1m', pc: 0.5 }];
+  const S = {
+    'forecasts/2026-12-13': { date: '2026-12-13', items: [{ a: 'gold', h: '1m', m: { M1: 0.1, M5: 0.48 }, champ: 'M5' }] },
+    'forecasts/2026-12-14': { date: '2026-12-14', items: [{ a: 'gold', h: '1m', m: { M1: 0.55 }, champ: 'M1' }, { a: 'gold', h: '3m', m: { M1: 0.52 }, champ: 'M1' }] },
+    'forecasts/2026-12-15': { date: '2026-12-15', items: [{ a: 'gold', h: '1m', m: { M1: 0.9 }, champ: 'M1' }] },
+    'meta/status': {},
+  };
+  const ph = probHistory(items, S, '2026-12-15');
+  assert.deepEqual(ph.d, ['2026-12-13', '2026-12-14', '2026-12-15'], 'doc của chính hôm nay thay bằng dự báo đang chạy');
+  assert.deepEqual(ph.p.gold['1m'], [480, 550, 612], 'xác suất của nhà vô địch ngày đó, phần nghìn');
+  assert.deepEqual(ph.p.gold['3m'], [null, 520, 550], 'ngày thiếu mục là null');
+  assert.deepEqual(ph.p.new['1m'], [null, null, 500]);
+  const cut = probHistory(items, S, '2026-12-15', 2);
+  assert.deepEqual(cut.d, ['2026-12-14', '2026-12-15']);
+  assert.deepEqual(cut.p.gold['1m'], [550, 612]);
+  assert.deepEqual(probHistory(items, {}, '2026-12-15'), { d: ['2026-12-15'], p: { gold: { '1m': [612], '3m': [550] }, new: { '1m': [500] } } });
+});
+
 test('Bớt báo động giả: "số cũ" theo nhịp công bố thực, nguồn đã ngừng tách riêng', async () => {
   const { qaNotice, typicalGap } = await import('../tools/mrc.mjs');
   const monthly20 = ['2026-06-22', '2026-07-20', '2026-08-20', '2026-09-20', '2026-10-20', '2026-11-20'];

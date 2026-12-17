@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-17",
+ "updated": "2026-12-18",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -55,7 +55,7 @@
    "title": "Biểu đồ xác suất theo thời gian trên trang Tài sản",
    "kind": "insight",
    "priority": 1,
-   "status": "todo",
+   "status": "done",
    "size": "M",
    "story": "Anh thấy xác suất tăng 1 và 3 tháng của từng tài sản đã đi thế nào qua các ngày (ví dụ BTC từ 48% lên 55% trong 3 tuần), đặt cạnh giá.",
    "accept": [
@@ -68,7 +68,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.3.0",
+    "date": "2026-12-18"
+   },
+   "notes": "Giữ 100 ngày thay vì 180 để bundle không quá 15 KB (đo 27 ngày = 3,7 KB, ≈137 byte/ngày); đủ phủ kỳ 3 tháng."
   },
   {
    "id": "B-004",

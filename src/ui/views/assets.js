@@ -106,6 +106,44 @@ function chartHtml(a, range, width) {
   return raw(lineChart({ w: width, h: width < 500 ? 220 : 280, title, series: [{ x, y: v }], fan, yfmt: yfmt(a) }));
 }
 
+/** Chuỗi xác suất tăng theo ngày của tài sản (từ sổ dự báo); null khi bundle cũ chưa có. */
+function probSeries(id) {
+  const ph = S.core.probHist;
+  if (!ph?.d?.length || !ph.p?.[id]) return null;
+  const v = (hz) => (ph.p[id][hz] || []).map((x) => (x === null || x === undefined ? null : x / 1000));
+  const p1 = v('1m');
+  const p3 = v('3m');
+  const n = ph.d.filter((_, i) => F.ok(p1[i]) || F.ok(p3[i])).length;
+  return { d: ph.d, p1, p3, n };
+}
+
+/** Thẻ "Xác suất tăng theo ngày": biểu đồ khi có từ 5 ngày, ít hơn thì bảng. */
+function probBlock(a, width) {
+  const ps = probSeries(a.id);
+  if (!ps || !ps.n) return '';
+  const base = liveOf(a.id, '1m')?.base;
+  const first = ps.d.findIndex((_, i) => F.ok(ps.p1[i]) || F.ok(ps.p3[i]));
+  const last = ps.d.length - 1;
+  const delta = (arr) => (F.ok(arr[first]) && F.ok(arr[last]) ? h` (${F.pp(arr[last] - arr[first])})` : '');
+  const head = h`<header><h2 id="t-ph">Xác suất tăng theo ngày</h2><span class="note">${ps.n} ngày trong sổ dự báo, ${F.date(ps.d[first])} – ${F.date(ps.d[last])}</span></header>`;
+  const sum = h`<p class="small">1 tháng: ${F.pct(ps.p1[first], 1)} → <b>${F.pct(ps.p1[last], 1)}</b>${delta(ps.p1)}. 3 tháng: ${F.pct(ps.p3[first], 1)} → <b>${F.pct(ps.p3[last], 1)}</b>${delta(ps.p3)}.</p>`;
+  if (ps.n < 5) {
+    return h`<section class="card" id="prob-hist" aria-labelledby="t-ph">${head}${sum}<div class="table-wrap"><table>
+      <thead><tr><th>Ngày</th><th class="num">Sau 1 tháng</th><th class="num">Sau 3 tháng</th></tr></thead>
+      <tbody>${ps.d.map((d, i) => h`<tr><td>${F.date(d)}</td><td class="num">${F.pct(ps.p1[i], 1)}</td><td class="num">${F.pct(ps.p3[i], 1)}</td></tr>`).reverse()}</tbody></table></div>
+      <p class="note">Từ 5 ngày trở lên sẽ hiện biểu đồ.</p></section>`;
+  }
+  const x = ps.d.map(F.dayNum);
+  const series = [{ x, y: ps.p1 }, { x, y: ps.p3, cls: 'p3' }];
+  if (F.ok(base)) series.push({ x: [x[0], x[last]], y: [base, base], cls: 'base' });
+  const title = `${a.name}: xác suất tăng sau 1 tháng và 3 tháng theo từng ngày dự báo, kèm vạch 50% và tần suất lịch sử`;
+  const chart = lineChart({ w: width, h: width < 500 ? 200 : 240, title, series, refY: 0.5, yInclude: [0.5], yfmt: (v) => F.pct(v) });
+  return h`<section class="card" id="prob-hist" aria-labelledby="t-ph">${head}
+    <div class="chart">${raw(chart)}</div>
+    <ul class="legend"><li><i></i>Sau 1 tháng</li><li><i class="p3"></i>Sau 3 tháng</li>${F.ok(base) ? h`<li><i class="base"></i>Tần suất lịch sử 1 tháng (M1) ${F.pct(base, 1)}</li>` : ''}<li><i class="half"></i>50%</li></ul>
+    ${sum}<p class="note">Mỗi điểm là xác suất của mô hình đang dẫn đúng như trang đã hiện ngày hôm đó (đã ghi sổ, không vẽ lại). Đặt cạnh biểu đồ giá ở trên để xem xác suất đổi theo giá hay theo số liệu vĩ mô.</p></section>`;
+}
+
 export function render(ctx) {
   const c = S.core;
   const want = ctx.arg && byId(ctx.arg)?.forecast ? ctx.arg : S.ui.asset || 'btc';
@@ -126,6 +164,7 @@ export function render(ctx) {
       <div class="chart" id="price-chart">${chartHtml(a, range, ctx.width - 34)}</div>
       <p class="note">Đường liền: lịch sử. Vùng đậm: 80% khả năng sau 30 ngày; vùng nhạt: sau 91 ngày; nét đứt: trung vị.</p>
     </section>
+    ${probBlock(a, ctx.width - 34)}
     <div class="grid-2">
       ${['1m', '3m'].map((hz) => {
         const x = liveOf(a.id, hz);

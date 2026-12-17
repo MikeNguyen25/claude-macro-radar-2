@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-18",
+ "status": "released",
+ "version": "2.3.0",
+ "backlog": "B-003",
+ "title": "Xác suất tăng theo ngày trên trang Tài sản",
+ "reason": null,
+ "updatedAt": "2026-12-17T22:16:56Z",
+ "history": [
+  {
+   "at": "2026-12-17T22:16:56Z",
+   "status": "released",
+   "version": "2.3.0"
+  }
+ ]
+}
