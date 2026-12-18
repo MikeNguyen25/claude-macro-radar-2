@@ -51,6 +51,13 @@ try {
     // So với hôm qua: bundle có trường changes thì thẻ phải hiện
     const hasChanges = await page.evaluate(async () => { try { return !!(await (await fetch('data/bundle.json')).json()).changes; } catch { return null; } });
     if (hasChanges && !(await page.locator('#changes h2').count())) fail(`${tag}: thiếu thẻ So với hôm qua`);
+    // Rủi ro giảm sâu: bundle có pt kỳ 1 tháng thì thẻ phải hiện, đúng số dòng pt ≥ 1,3 × ptBase, hoặc dòng "Không tài sản nào"
+    const nTail = await page.evaluate(async () => { try { const l = (await (await fetch('data/bundle.json')).json()).live.filter((i) => i.h === '1m' && Number.isFinite(i.pt)); return l.length ? l.filter((i) => i.ptBase > 0 && i.pt >= 1.3 * i.ptBase - 1e-12).length : null; } catch { return null; } });
+    if (nTail !== null) {
+      if (!(await page.locator('#tail-risk h2').count())) fail(`${tag}: thiếu thẻ Rủi ro giảm sâu`);
+      else if ((await page.locator('#tail-risk .tail-row').count()) !== nTail) fail(`${tag}: thẻ Rủi ro giảm sâu không đủ ${nTail} dòng`);
+      else if (!nTail && !/Không tài sản nào/.test(await page.locator('#tail-risk').innerText())) fail(`${tag}: thẻ Rủi ro giảm sâu thiếu dòng trống`);
+    }
     const rows = await page.locator('.prob-row').count();
     if (rows < 14) fail(`${tag}: tổng quan chỉ có ${rows} dòng tài sản`);
     if (loadMs > 2000) fail(`${tag}: tổng quan hiện sau ${loadMs} ms (mục tiêu < 2000)`);

@@ -5,6 +5,7 @@ import { S, byId, liveOf } from '../lib/store.js';
 import * as F from '../lib/fmt.js';
 import { GROUP_ORDER, groupName, pbar, AI_LABEL } from './common.js';
 import { newsStrip } from './news.js';
+import { tailAlerts, tailThreshold, TAIL_RATIO } from '../lib/tail.js';
 
 function freshness(c) {
   const today = F.vnToday();
@@ -110,6 +111,31 @@ function changesCard(c) {
     <p class="note">Xác suất của mô hình đang dẫn từng nhóm, đúng con số trang hiện mỗi ngày. Chỉ nêu thay đổi từ 1 điểm % trở lên, lớn nhất trước.</p></section>`;
 }
 
+/** Ngưỡng giảm sâu dạng chữ, cùng cách tính với trang Tài sản: giá "9,1%", lợi suất "30 điểm cơ bản". */
+function thrText(a, k) {
+  const t = tailThreshold(a?.kind, k);
+  if (!t) return '–';
+  return t.bp !== undefined ? `${F.num(t.bp, 0)} điểm cơ bản` : F.pct(t.drop, 1);
+}
+
+/** Thẻ Rủi ro giảm sâu: tài sản có xác suất giảm quá ngưỡng trong 1 tháng ≥ 1,3 lần tần suất lịch sử. Bundle thiếu pt thì ẩn. */
+function tailCard(c) {
+  if (!c.live?.some((i) => i.h === '1m' && F.ok(i.pt))) return '';
+  const list = tailAlerts(c.live, { hz: '1m' });
+  const head = h`<header><h2 id="t-tail">Rủi ro giảm sâu cao bất thường</h2><span class="note">1 tháng · xác suất giảm quá ngưỡng từ ${F.num(TAIL_RATIO, 1)} lần thường lệ trở lên</span></header>`;
+  const body = list.length
+    ? h`<div class="table-wrap"><table>
+      <thead><tr><th>Tài sản · ngưỡng giảm</th><th class="num">Xác suất · thường lệ</th></tr></thead>
+      <tbody>${list.map((x) => {
+        const a = byId(x.a);
+        return h`<tr class="tail-row"><th scope="row"><a href="#tai-san-${x.a}">${a?.name || x.a}</a><br><span class="small muted">${a?.kind === 'yield' ? 'lợi suất' : 'giá'} giảm quá ${thrText(a, x.k)}</span></th>
+          <td class="num"><b class="down">${F.pct(x.pt)}</b> <span class="muted">so với ${F.pct(x.ptBase)}</span><br><span class="small muted">gấp ${F.num(x.ratio, 1)} lần</span></td></tr>`;
+      })}</tbody></table></div>`
+    : h`<p>Không tài sản nào có rủi ro giảm sâu cao bất thường.</p>`;
+  return h`<section class="card" id="tail-risk" aria-labelledby="t-tail">${head}${body}
+    <p class="note">"Thường lệ" là tần suất giảm quá ngưỡng trong lịch sử của chính tài sản; ngưỡng mỗi nhóm chọn để giảm sâu xảy ra khoảng 1/8 số tháng. Đây là chỉ báo rủi ro, không phải khuyến nghị mua bán.</p></section>`;
+}
+
 /** Số báo động "số cũ" đã lọc vì chưa tới kỳ công bố hoặc nguồn đã ngừng (bundle cũ: ẩn). */
 function quietLine(qa) {
   const q = qa?.quieted?.length || 0, st = qa?.stopped?.length || 0;
@@ -132,5 +158,5 @@ function dataCard(c) {
 
 export function render() {
   const c = S.core;
-  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
+  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${tailCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
 }

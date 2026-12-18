@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -79,7 +79,7 @@
    "title": "Cảnh báo khi xác suất giảm sâu cao bất thường",
    "kind": "insight",
    "priority": 1,
-   "status": "todo",
+   "status": "done",
    "size": "S",
    "story": "Trên Tổng quan anh thấy ngay tài sản nào có xác suất giảm sâu trong 30 ngày cao hơn hẳn thường lệ (ví dụ Brent 18% so với thường lệ 13%), kèm ngưỡng giảm.",
    "accept": [
@@ -92,7 +92,10 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.4.0",
+    "date": "2026-12-19"
+   }
   },
   {
    "id": "B-005",

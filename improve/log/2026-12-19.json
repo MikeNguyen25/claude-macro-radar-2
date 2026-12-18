@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-19",
+ "status": "released",
+ "version": "2.4.0",
+ "backlog": "B-004",
+ "title": "Tổng quan nêu tài sản có rủi ro giảm sâu cao bất thường",
+ "reason": null,
+ "updatedAt": "2026-12-18T22:18:01Z",
+ "history": [
+  {
+   "at": "2026-12-18T22:18:01Z",
+   "status": "released",
+   "version": "2.4.0"
+  }
+ ]
+}
