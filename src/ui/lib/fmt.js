@@ -13,6 +13,8 @@ export const pct = (x, d = 0) => (ok(x) ? `${nf(d).format(x * 100)}%` : '–');
 export const signed = (x, d = 1) => (ok(x) ? `${x > 0 ? '+' : x < 0 ? '−' : '±'}${nf(d).format(Math.abs(x))}` : '–');
 /** Chênh lệch xác suất, tính bằng điểm phần trăm. */
 export const pp = (x, d = 1) => (ok(x) ? `${signed(x * 100, d)} điểm %` : '–');
+/** Dòng sự cố số liệu: bỏ trang HTML lỗi mà máy chủ nguồn trả kèm (vd. "HTTP 403: <HTML>…"), chỉ giữ phần đọc được. */
+export const issueText = (s) => String(s ?? '').replace(/:?\s*<(?:!doctype|html)\b[\s\S]*$/i, '').trim();
 export const date = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '–');
 export const dshort = (iso) => (iso ? `${iso.slice(8, 10)}/${iso.slice(5, 7)}` : '–');
 export const month = (iso) => (iso ? `${iso.slice(5, 7)}/${iso.slice(0, 4)}` : '–');

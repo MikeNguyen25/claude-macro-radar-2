@@ -149,7 +149,7 @@ function dataCard(c) {
   const stale = c.series.filter((s) => s.stale).map((s) => s.name);
   return h`<section class="card" aria-labelledby="t-data">
     <header><h2 id="t-data">Chất lượng số liệu</h2><a class="small" href="#nhat-ky">Nhật ký đầy đủ</a></header>
-    ${issues.length ? h`<ul>${issues.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>Không có sự cố trong lần cập nhật gần nhất.</p>`}
+    ${issues.length ? h`<ul>${issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố trong lần cập nhật gần nhất.</p>`}
     ${quietLine(c.qa)}
     ${stale.length ? h`<p class="note">Chuỗi vĩ mô quá cũ nên không vào mô hình: ${stale.join(', ')}.</p>` : ''}
     <p class="note">Số liệu chạy lúc ${F.vnTime(c.status?.lastRun?.at || c.generatedAt)}${c.publishedAt ? h`, đăng lúc ${F.vnTime(c.publishedAt)}` : ''}.</p>

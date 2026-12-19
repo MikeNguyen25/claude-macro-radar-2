@@ -71,7 +71,7 @@ function qaCard(c) {
   const qa = c.qa;
   if (!qa) return '';
   return h`<section class="card" aria-labelledby="t-qa"><header><h2 id="t-qa">Chất lượng số liệu</h2><span class="note">Lần cập nhật ${F.vnTime(qa.generated_at)}</span></header>
-    ${qa.issues?.length ? h`<ul>${qa.issues.map((x) => h`<li>${x}</li>`)}</ul>` : h`<p>Không có sự cố.</p>`}
+    ${qa.issues?.length ? h`<ul>${qa.issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố.</p>`}
     ${quietNote(qa)}
     <div class="table-wrap"><table><thead><tr><th>Chuỗi giá</th><th>Phiên mới nhất</th><th>Đối chiếu</th><th class="num">Lệch tối đa</th></tr></thead>
     <tbody>${(qa.assets || []).map((a) => h`<tr><th scope="row">${byId(a.id)?.name || a.id}</th><td>${F.date(a.last)}${a.stale ? h` <b class="down">cũ</b>` : ''}</td>

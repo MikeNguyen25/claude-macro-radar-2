@@ -1,0 +1,46 @@
+{
+ "schemaVersion": 1,
+ "version": "2.5.1",
+ "date": "2026-12-20",
+ "createdAt": "2026-12-19T22:24:00Z",
+ "kind": "fix",
+ "title": "Mục Chất lượng số liệu gọn lại, không còn tràn ngang trên điện thoại",
+ "summary": "Từ khi FRED chặn máy GitHub (19/12), mỗi dòng sự cố số liệu chép theo cả trang HTML báo lỗi của FRED, làm Tổng quan và Nhật ký tràn ngang 7 px ở màn 360 px và CI đỏ. Giờ dòng sự cố chỉ giữ phần đọc được, ví dụ \"HTTP 403\".",
+ "story": "Giờ anh có thể đọc mục Chất lượng số liệu trên điện thoại mà không phải kéo ngang, mỗi dòng nói gọn nguồn nào lỗi gì thay vì một đoạn mã HTML.",
+ "changes": [
+  "Tổng quan và Nhật ký: dòng sự cố bỏ phần trang HTML lỗi máy chủ trả kèm; chữ dài tự xuống dòng trong thẻ.",
+  "Job số liệu: lỗi HTTP chỉ ghi tiêu đề trang lỗi (ví dụ \"Access Denied\") thay vì 160 ký tự HTML thô.",
+  "Kiểm thử cho phần rút gọn dòng sự cố."
+ ],
+ "why": "Mục chất lượng số liệu là chỗ anh xem nguồn nào đang hỏng; dòng gọn thì nhìn một lượt là biết.",
+ "where": [
+  {
+   "label": "Tổng quan, thẻ Chất lượng số liệu",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Nhật ký, Chất lượng số liệu",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Tràn ngang ở 360 px, Tổng quan và Nhật ký (CI)",
+   "before": "7 px",
+   "after": "0 px (E2E đạt)"
+  },
+  {
+   "label": "Dòng sự cố dài nhất (ký tự, số liệu 20/12)",
+   "before": "216",
+   "after": "95"
+  },
+  {
+   "label": "Dòng sự cố chứa mã HTML",
+   "before": "13/15",
+   "after": "0/15"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 20/12/2026; chỉ đổi cách hiển thị và chữ báo lỗi của job số liệu.",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

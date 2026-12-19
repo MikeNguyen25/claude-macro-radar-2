@@ -69,8 +69,17 @@ def get(url: str, params: dict | None = None, headers: dict | None = None,
         resp.close()
     resp._content = bytes(buf)
     if resp.status_code != 200:
-        raise RuntimeError(f"HTTP {resp.status_code}: {re.sub(r'\s+', ' ', resp.text[:160])}")
+        raise RuntimeError(f"HTTP {resp.status_code}: {short_body(resp.text)}")
     return resp
+
+
+def short_body(text: str) -> str:
+    """Tóm tắt thân phản hồi lỗi cho QA: trang HTML thì lấy tiêu đề, còn lại bỏ thẻ và cắt 160 ký tự."""
+    t = (text or "")[:4000]
+    m = re.search(r"<title>\s*(.*?)\s*</title>", t, re.I | re.S)
+    if m:
+        return re.sub(r"\s+", " ", m.group(1))[:120]
+    return re.sub(r"\s+", " ", re.sub(r"<[^>]+>", " ", t)).strip()[:160]
 
 
 def jget(url: str, params: dict | None = None, headers: dict | None = None, cap: float = CAP_S):
