@@ -102,7 +102,7 @@
    "title": "Giá sáng thứ Ba còn dùng giá thứ Sáu: Brent, Nasdaq, lợi suất 10 năm",
    "kind": "data",
    "priority": 2,
-   "status": "todo",
+   "status": "doing",
    "size": "M",
    "story": "Dự báo mỗi sáng dùng giá đóng cửa phiên gần nhất cho cả 14 tài sản; hôm 15/12 Brent, Nasdaq và lợi suất 10 năm Mỹ vẫn dùng giá ngày 11/12.",
    "accept": [
@@ -115,7 +115,8 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": null,
+   "notes": "20/12: chọn vì sự cố FRED 403 từ 19/12 làm Nasdaq và lợi suất 10 năm trễ 1 phiên; làm phần nối nguồn phụ (CNBC .IXIC, Treasury). Còn: QA báo tài sản trễ hơn cùng thị trường, release ghi ngày giá từng tài sản. | 2026-12-20 v2.5.0: đã làm phần đầu; còn lại: QA báo tài sản trễ hơn cùng thị trường; release ghi ngày giá từng tài sản"
   },
   {
    "id": "B-006",
@@ -447,6 +448,25 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
+   "done": null
+  },
+  {
+   "id": "B-023",
+   "title": "FRED chặn máy GitHub: nguồn thay cho 12 chuỗi vĩ mô Mỹ và Trung Quốc",
+   "kind": "data",
+   "priority": 2,
+   "status": "todo",
+   "size": "M",
+   "story": "Từ 19/12/2026 FRED trả 403 cho máy GitHub; 12 chuỗi vĩ mô (thất nghiệp, bảng lương, PCE lõi, lãi suất Fed, chênh 10 năm–3 tháng, BAA, USD rộng, USD/CNY…) đứng yên ở số cũ. Anh cần radar vĩ mô vẫn cập nhật khi một nguồn chặn.",
+   "accept": [
+    "Gọi thử qua workflow probe: FRED với User-Agent trình duyệt, ALFRED, nguồn gốc (BLS, BEA, Treasury, Fed H.15/H.10)",
+    "Mỗi chuỗi có nguồn phụ đã kiểm, chỉ nối phiên mới khi khớp nguồn chính trên các ngày chung (như jobs/splice.py), ghi data/revisions khi đổi",
+    "QA nêu số chuỗi đang dùng nguồn phụ"
+   ],
+   "hints": "data/qa/latest.json (issues HTTP 403 từ 19/12 00:41Z); jobs/update.py SERIES; jobs/splice.py; workflow probe.yml",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-20",
    "done": null
   }
  ]

@@ -32,6 +32,8 @@ from urllib.parse import quote
 
 import requests
 
+from splice import extend_tail
+
 UA_BROWSER = ("Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 "
               "(KHTML, like Gecko) Chrome/126.0 Safari/537.36")
 UA_BOT = "macro-radar-2/2.0 (+https://github.com/MikeNguyen25/claude-macro-radar-2)"
@@ -311,6 +313,7 @@ FETCHERS = {
 }
 
 # Tài sản: id, tên, nhóm, kind, đơn vị, nguồn chính (thử theo thứ tự), nguồn đối chiếu,
+# nguồn nối đuôi (extend: cùng công cụ, chỉ thêm phiên mới hơn khi khớp nguồn chính, xem jobs/splice.py),
 # cùng công cụ hay không, múi giờ sàn (giờ so với UTC) và giờ đóng cửa (để bỏ phiên đang chạy).
 ASSETS = [
     dict(id="btc", name="BTC", group="crypto", kind="price", unit="USD", primary=[("cm", "btc"), ("binance", "BTCUSDT")],
@@ -326,7 +329,7 @@ ASSETS = [
     dict(id="spx", name="S&P 500", group="us_eq", kind="price", unit="điểm", primary=[("cnbc", ".SPX")],
          check=("fred", "SP500"), same=True, tz=-5, close=16, forecast=True),
     dict(id="ndq", name="Nasdaq Composite", group="us_eq", kind="price", unit="điểm",
-         primary=[("fred", "NASDAQCOM")], check=("cnbc", ".IXIC"), same=True, tz=-5, close=16, forecast=True),
+         primary=[("fred", "NASDAQCOM")], extend=("cnbc", ".IXIC"), check=("cnbc", ".IXIC"), same=True, tz=-5, close=16, forecast=True),
     dict(id="sti", name="STI (Singapore)", group="sea", kind="price", unit="điểm", primary=[("cnbc", ".STI")],
          check=("tradingview", ("TVC:STI", "SGX:STI")), same=True, tz=8, close=17, forecast=True),
     dict(id="set", name="SET (Thái Lan)", group="sea", kind="price", unit="điểm", primary=[("cnbc", ".SETI")],
@@ -342,7 +345,7 @@ ASSETS = [
     dict(id="usdvnd", name="USD/VND", group="cmd_fx", kind="price", unit="VND", primary=[("cnbc", "VND=")],
          check=("currency_api", "vnd"), same=False, tol={"level_pct": 1.5}, tz=7, close=17, forecast=True),
     dict(id="ust10y", name="Lợi suất 10 năm Mỹ", group="cmd_fx", kind="yield", unit="%",
-         primary=[("fred", "DGS10")], check=("treasury10", None), same=True, tz=-5, close=18, forecast=True),
+         primary=[("fred", "DGS10")], extend=("treasury10", None), check=("treasury10", None), same=True, tz=-5, close=18, forecast=True),
     dict(id="vix", name="VIX", group="indicator", kind="level", unit="điểm", primary=[("cboe_vix", None)],
          check=("fred", "VIXCLS"), same=True, tz=-5, close=17, forecast=False),
     dict(id="dxy", name="DXY", group="indicator", kind="price", unit="điểm", primary=[("cnbc", ".DXY")],
@@ -606,6 +609,8 @@ def process_asset(a: dict, out_dir: str, rev_log: list) -> dict:
         source = old.get("source")
         qa["status"] = "giữ số cũ"
     dates, values, segments = merge(old, pairs, source, rev_log, a["id"])
+    if a.get("extend") and dates:
+        dates, values, segments = extend_asset(a, dates, values, segments, rev_log, qa)
     lo, hi = UNIT_RANGES.get(a["id"], (-1e18, 1e18))
     bad_units = [d for d, v in zip(dates[-60:], values[-60:]) if not (lo <= v <= hi)]
     check = {"status": "không có nguồn đối chiếu"}
@@ -632,6 +637,26 @@ def process_asset(a: dict, out_dir: str, rev_log: list) -> dict:
               first=dates[0] if dates else None, check=check, quarantine=jumps, bad_units=bad_units[-5:],
               source=source["name"] if source else None)
     return qa
+
+
+def extend_asset(a: dict, dates: list, values: list, segments: list, rev_log: list, qa: dict):
+    """Nối các phiên mới hơn từ nguồn phụ khi nguồn chính lỗi hoặc trễ; ghi kết quả vào qa["extend"]."""
+    try:
+        p, s = fetch(a["extend"])
+        p, _, _ = clean(p)
+        p = drop_partial(p, a["tz"], a["close"]) if a["close"] < 24 else p
+        new, info = extend_tail(dates, values, p, a["kind"])
+        info["source"] = s["name"]
+    except Exception as e:  # noqa: BLE001
+        qa["extend"] = {"added": 0, "status": "lỗi nguồn phụ", "error": f"{type(e).__name__}: {str(e)[:160]}"}
+        return dates, values, segments
+    qa["extend"] = info
+    if not new:
+        return dates, values, segments
+    if qa.get("status") == "giữ số cũ":
+        qa["status"] = "nối nguồn phụ"
+    cur = {"d": dates, "c": values, "segments": segments}
+    return merge(cur, new, s, rev_log, a["id"])
 
 
 def process_series(s: dict, out_dir: str, rev_log: list) -> dict:
@@ -709,8 +734,13 @@ def main() -> int:
           "revisions": len(rev_log)}
     issues = []
     for q in qa["assets"] + qa["series"]:
-        if q.get("status") in ("thiếu", "giữ số cũ") or q.get("errors"):
+        if q.get("status") in ("thiếu", "giữ số cũ", "nối nguồn phụ") or q.get("errors"):
             issues.append(f"{q['id']}: {q.get('status')} {'; '.join(q.get('errors', []))[:200]}")
+        ext = q.get("extend") or {}
+        if ext.get("added"):
+            issues.append(f"{q['id']}: nối {ext['added']} phiên từ {ext.get('source')} ({ext.get('from')} → {ext.get('to')})")
+        elif ext.get("status") in ("lệch", "lỗi nguồn phụ", "ít ngày chung"):
+            issues.append(f"{q['id']}: không nối được nguồn phụ ({ext['status']})")
         if q.get("stale"):
             issues.append(f"{q['id']}: số cũ {q.get('age_days')} ngày")
         if q.get("quarantine"):

@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "version": "2.5.0",
+ "date": "2026-12-20",
+ "createdAt": "2026-12-19T22:16:35Z",
+ "kind": "data",
+ "title": "Nasdaq và lợi suất 10 năm không còn trễ một phiên khi FRED lỗi",
+ "summary": "FRED chặn máy GitHub từ sáng 19/12, làm Nasdaq và lợi suất 10 năm Mỹ đứng ở phiên 17/12 trong khi 12 tài sản khác đã có phiên 18/12. Job giá giờ nối phiên mới từ nguồn phụ cùng công cụ (CNBC .IXIC, Bộ Tài chính Mỹ) khi hai nguồn khớp nhau.",
+ "story": "Giờ anh có thể tin dự báo sáng nay của Nasdaq và lợi suất 10 năm dùng giá đóng cửa cùng phiên với các tài sản khác, kể cả khi FRED chặn hay trễ.",
+ "changes": [
+  "Nasdaq lấy thêm phiên mới từ CNBC .IXIC, lợi suất 10 năm từ đường cong lợi suất ngày của Bộ Tài chính Mỹ, khi FRED lỗi hoặc chưa có phiên đó.",
+  "Chỉ nối khi hai nguồn khớp trên 20 ngày chung gần nhất (giá lệch ≤ 0,5%, lợi suất ≤ 5 điểm cơ bản), tối đa 10 phiên mỗi lần; không sửa điểm đã có nên chuỗi không có bước nhảy.",
+  "Mỗi điểm nối ghi đoạn nguồn riêng (segments); QA ghi \"nối N phiên từ …\" hoặc lý do không nối.",
+  "Kế hoạch thêm việc B-023: tìm nguồn thay cho 12 chuỗi vĩ mô cũng đang bị FRED chặn."
+ ],
+ "why": "Một tài sản dùng giá cũ hơn một phiên thì xác suất của nó lệch nhịp với các tài sản khác, nhất là sau phiên biến động mạnh.",
+ "where": [
+  {
+   "label": "Tài sản Nasdaq Composite và Lợi suất 10 năm Mỹ",
+   "route": "tai-san"
+  },
+  {
+   "label": "Nhật ký, chất lượng số liệu",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Tài sản dự báo trễ hơn phiên chung (QA 19/12 16:02Z)",
+   "before": "2/14 (Nasdaq, lợi suất 10 năm ở 17/12)",
+   "after": "0/14 khi nguồn phụ có phiên 18/12"
+  },
+  {
+   "label": "Lệch lớn nhất FRED và nguồn phụ trên 20 ngày chung (QA 19/12)",
+   "before": "–",
+   "after": "0 (cả hai cặp)"
+  },
+  {
+   "label": "Kiểm thử tình huống nối/không nối",
+   "before": "–",
+   "after": "4/4 đạt"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi mã dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 20/12/2026. Thay đổi nằm ở job số liệu (A/B không bắt được): từ lần lấy giá kế tiếp, Nasdaq và lợi suất 10 năm có thêm phiên mới nhất từ nguồn phụ đã khớp FRED.",
+ "backlog": "B-005",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

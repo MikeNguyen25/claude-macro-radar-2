@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-20",
+ "status": "released",
+ "version": "2.5.0",
+ "backlog": "B-005",
+ "title": "Nasdaq và lợi suất 10 năm không còn trễ một phiên khi FRED lỗi",
+ "reason": null,
+ "updatedAt": "2026-12-19T22:16:35Z",
+ "history": [
+  {
+   "at": "2026-12-19T22:16:35Z",
+   "status": "released",
+   "version": "2.5.0"
+  }
+ ]
+}
