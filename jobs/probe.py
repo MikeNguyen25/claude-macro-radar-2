@@ -874,6 +874,104 @@ def p_status(url: str) -> Callable[[], dict]:
     return run
 
 
+# ---------------------------------------------------------------- nguồn thay FRED (từ 19/12/2026 FRED trả 403)
+
+TREASURY_CSV = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+
+
+def alt_treasury(kind: str, col: str):
+    """Treasury CSV năm nay, một cột (kind: daily_treasury_yield_curve | daily_treasury_real_yield_curve)."""
+    def parse(text: str) -> list:
+        rows = list(csv.reader(io.StringIO(text)))
+        hdr = [h.strip().upper() for h in rows[0]]
+        i = hdr.index(col.upper())
+        return [(parse_date(r[0], "%m/%d/%Y"), r[i]) for r in rows[1:] if len(r) > i and r[i]]
+    return (TREASURY_CSV.format(y=TODAY.year), {"type": kind, "field_tdr_date_value": TODAY.year,
+                                                "page": "", "_format": "csv"}, None, parse)
+
+
+def parse_nyfed(text: str) -> list:
+    j = json.loads(text)
+    return [(x.get("effectiveDate"), x.get("percentRate")) for x in j.get("refRates", [])]
+
+
+def parse_bls(text: str) -> list:
+    j = json.loads(text)
+    out = []
+    for x in ((j.get("Results") or {}).get("series") or [{}])[0].get("data", []):
+        if str(x.get("period", "")).startswith("M") and x.get("period") != "M13":
+            out.append((f"{x['year']}-{x['period'][1:]}-01", x.get("value")))
+    return out
+
+
+def parse_csv_cols(date_col: str, val_col: str, fmt: str | None = None):
+    def parse(text: str) -> list:
+        out = []
+        for r in csv.DictReader(io.StringIO(text.lstrip("\ufeff"))):
+            k_d = find_key(r, date_col) or next(iter(r), None)  # không thấy cột ngày thì lấy cột đầu
+            k_v = next((k for k in r if k and k.strip().upper() == val_col.upper()), None) or find_key(r, val_col)
+            if not k_d or not k_v or not r.get(k_d):
+                continue
+            d = parse_date(r[k_d], fmt) if fmt else r[k_d][:10]
+            out.append((d, r.get(k_v)))
+        return out
+    return parse
+
+
+def parse_fred_txt(text: str) -> list:
+    return [(m.group(1), m.group(2)) for m in re.finditer(r"^(\d{4}-\d{2}-\d{2})\s+([-\d.]+)\s*$", text, re.M)]
+
+
+def p_alt(url: str, params: dict | None, headers: dict | None, parse: Callable[[str], list]) -> Callable[[], dict]:
+    """Gọi một nguồn thay FRED, đọc thành [(ngày, giá trị)] và tóm tắt."""
+    def run() -> dict:
+        resp, ms = http_get(url, params, headers=headers, cap=60)
+        if resp.status_code != 200:
+            return fail(resp, ms, "nguồn thay lỗi")
+        try:
+            pairs = parse(resp.text)
+        except Exception as e:  # noqa: BLE001
+            return fail(resp, ms, f"không đọc được: {type(e).__name__}: {str(e)[:100]}")
+        out = {"ok": bool(pairs), "status": resp.status_code, "ms": ms}
+        out.update(summarize(pairs))
+        return out
+    return run
+
+
+BLS_V1 = "https://api.bls.gov/publicAPI/v1/timeseries/data/{sid}"
+ALT_SOURCES = [
+    ("alt.treasury_2y", "Lợi suất 2 năm (thay DGS2)", "US Treasury CSV", alt_treasury("daily_treasury_yield_curve", "2 Yr")),
+    ("alt.treasury_3m", "Lợi suất 3 tháng (cho T10Y3M)", "US Treasury CSV", alt_treasury("daily_treasury_yield_curve", "3 Mo")),
+    ("alt.treasury_real5y", "Lợi suất thực 5 năm (cho T5YIE)", "US Treasury CSV",
+     alt_treasury("daily_treasury_real_yield_curve", "5 YR")),
+    ("alt.treasury_5y", "Lợi suất 5 năm (cho T5YIE)", "US Treasury CSV", alt_treasury("daily_treasury_yield_curve", "5 Yr")),
+    ("alt.nyfed_effr", "Lãi suất Fed hiệu dụng (thay DFF)", "NY Fed Markets API",
+     ("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/250.json", None, None, parse_nyfed)),
+    ("alt.bls_unrate", "Thất nghiệp (thay UNRATE)", "BLS API v1 LNS14000000",
+     (BLS_V1.format(sid="LNS14000000"), None, None, parse_bls)),
+    ("alt.bls_payems", "Việc làm phi nông nghiệp (thay PAYEMS)", "BLS API v1 CES0000000001",
+     (BLS_V1.format(sid="CES0000000001"), None, None, parse_bls)),
+    ("alt.bls_cpi", "CPI (thay CPIAUCSL)", "BLS API v1 CUSR0000SA0",
+     (BLS_V1.format(sid="CUSR0000SA0"), None, None, parse_bls)),
+    ("alt.chicago_nfci", "NFCI (thay FRED NFCI)", "Chicago Fed CSV",
+     ("https://www.chicagofed.org/-/media/publications/nfci/nfci-data-series-csv.csv", None, None,
+      parse_csv_cols("date", "NFCI", "%m/%d/%Y"))),
+    ("alt.chicago_cfnai", "CFNAI (thay FRED CFNAI)", "Chicago Fed CSV",
+     ("https://www.chicagofed.org/-/media/publications/cfnai/cfnai-data-series-csv.csv", None, None,
+      parse_csv_cols("date", "CFNAI"))),
+    ("alt.dol_icsa", "Đơn trợ cấp thất nghiệp (thay ICSA)", "DOL ar539.csv",
+     ("https://oui.doleta.gov/unemploy/csv/ar539.csv", None, None, parse_csv_cols("rptdate", "c3", "%m/%d/%Y"))),
+    ("alt.fred_txt", "UNRATE dạng .txt", "FRED /data/*.txt",
+     ("https://fred.stlouisfed.org/data/UNRATE.txt", None, {"User-Agent": "curl/8.5.0"}, parse_fred_txt)),
+    ("alt.alfred_csv", "UNRATE qua ALFRED", "ALFRED alfredgraph.csv",
+     ("https://alfred.stlouisfed.org/graph/alfredgraph.csv", {"id": "UNRATE"}, {"User-Agent": "curl/8.5.0"},
+      parse_csv_cols("observation_date", "UNRATE"))),
+    ("alt.fredgraph_curl", "DGS2 fredgraph UA curl", "FRED fredgraph.csv",
+     ("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": "DGS2"}, {"User-Agent": "curl/8.5.0"},
+      parse_csv_cols("observation_date", "DGS2"))),
+]
+
+
 # ---------------------------------------------------------------- thư viện (subprocess)
 
 AKSHARE_CODE = r'''
@@ -1102,6 +1200,8 @@ def build_probes() -> list[Probe]:
     for pid, url, desc in SITES:
         host = url.split("/")[2]
         ps.append(Probe(pid, desc, host, host, p_status(url)))
+    for pid, desc, source, (url, params, headers, parse) in ALT_SOURCES:
+        ps.append(Probe(pid, desc, source, url.split("/")[2], p_alt(url, params, headers, parse)))
     ps.append(Probe("lib.akshare", "Vĩ mô Trung Quốc qua thư viện akshare", "akshare (pip)", "lib:akshare",
                     p_lib(AKSHARE_CODE, "akshare")))
     return ps
