@@ -28,9 +28,19 @@
  ],
  "metrics": [
   {
-   "label": "Chuỗi vĩ mô đứng ở số cũ vì FRED 403 (QA 20/12 16:19Z, 8 luồng gọi dồn)",
+   "label": "Chuỗi vĩ mô đứng số cũ vì FRED (20/12 → chạy 21/12 05:25)",
    "before": "18/18",
-   "after": "xem Chất lượng số liệu sau lần chạy 06:37"
+   "after": "0/18"
+  },
+  {
+   "label": "Dòng sự cố trong Chất lượng số liệu",
+   "before": "22",
+   "after": "3"
+  },
+  {
+   "label": "Lệch nguồn phụ so với FRED, 20 kỳ chung",
+   "before": "–",
+   "after": "0"
   },
   {
    "label": "Lần gọi FRED bị 403 khi gọi lần lượt (probe 21/12 05:16)",
