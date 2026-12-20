@@ -29,7 +29,8 @@
    "2026-12-16",
    "2026-12-17",
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ],
   "3m": [
    "2026-11-22",
@@ -59,30 +60,31 @@
    "2026-12-16",
    "2026-12-17",
    "2026-12-18",
-   "2026-12-19"
+   "2026-12-19",
+   "2026-12-20"
   ]
  },
  "p7Pending": [
-  "2026-12-13",
   "2026-12-14",
   "2026-12-15",
   "2026-12-16",
   "2026-12-17",
   "2026-12-18",
-  "2026-12-19"
+  "2026-12-19",
+  "2026-12-20"
  ],
- "lastWeekly": "2026-12-13",
+ "lastWeekly": "2026-12-20",
  "lastMonthly": "2026-12",
- "version": "2.4.0",
+ "version": "2.5.1",
  "engineVersion": "2.0.0",
  "lastRun": {
-  "date": "2026-12-19",
-  "at": "2026-12-19T00:41:46Z",
-  "ms": 2389,
+  "date": "2026-12-20",
+  "at": "2026-12-20T00:41:48Z",
+  "ms": 2347,
   "scored": 0,
   "p7": 0,
   "waiting": 0,
-  "weekly": false,
+  "weekly": true,
   "monthly": false,
   "errors": [],
   "notes": []
@@ -255,25 +257,47 @@
    "hash": "846211db25a34c5b474e2bb64d2d2796e38f80ad99d179953e58d32989b78e09",
    "version": "2.4.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-20",
+   "hash": "8c3885c4e7e2d89381debb8f82cefef9b2515a1a4d6da729f562987fca024167",
+   "version": "2.5.1",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-17",
-  "btc": "2026-12-18",
-  "doge": "2026-12-18",
-  "eth": "2026-12-18",
-  "gold": "2026-12-18",
-  "ndq": "2026-12-17",
+  "brent": "2026-12-18",
+  "btc": "2026-12-19",
+  "doge": "2026-12-19",
+  "eth": "2026-12-19",
+  "gold": "2026-12-19",
+  "ndq": "2026-12-18",
   "set": "2026-12-18",
-  "sol": "2026-12-18",
-  "spx": "2026-12-17",
+  "sol": "2026-12-19",
+  "spx": "2026-12-18",
   "sti": "2026-12-18",
-  "trx": "2026-12-18",
-  "usdvnd": "2026-12-17",
-  "ust10y": "2026-12-17",
+  "trx": "2026-12-19",
+  "usdvnd": "2026-12-18",
+  "ust10y": "2026-12-18",
   "vni": "2026-12-18"
  },
  "qaIssues": [
-  "ndq: giữ số cũ ('fred', 'NASDAQCOM'): RuntimeError: HTTP 403: <HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stloui"
+  "us_gdp: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_unrate: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_payems: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_icsa: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_philly: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_cfnai: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_cpi: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_pce_core: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_be5y: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_ff: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_2y: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_10y2y: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_10y3m: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_nfci: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_baa10y: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "us_usd_broad: giữ số cũ RuntimeError: HTTP 403: Access Denied",
+  "w_brent_spot: giữ số cũ RuntimeError: HTTP 403: Access Denied"
  ]
 }
