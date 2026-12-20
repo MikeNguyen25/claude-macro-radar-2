@@ -28,6 +28,9 @@ function compositeTable(c) {
   </section>`;
 }
 
+/** Chuỗi có kỳ cuối lấy từ nguồn phụ khi nguồn chính lỗi (qa.backup, bundle cũ không có thì bỏ qua). */
+const backupOf = (c, id) => (c.qa?.backup || []).find((b) => b.id === id);
+
 function seriesTable(c, region) {
   const list = c.series.filter((s) => s.region === region);
   if (!list.length) return '';
@@ -36,6 +39,7 @@ function seriesTable(c, region) {
     <tbody>${list.map((s) => {
       const hist = seriesHist(s.id);
       const v = hist ? hist.v.slice(-24) : [];
+      const bk = backupOf(c, s.id);
       return h`<tr>
         <th scope="row">${s.name}<div class="small muted">${F.FACTOR[s.factor] || s.factor} · ${FREQ[s.freq] || s.freq} · ${TRANSFORM[s.transform] || s.transform}${s.stale ? h` · <b class="down">quá cũ, không dùng</b>` : ''}</div></th>
         <td class="num">${F.num(s.last.value, Math.abs(s.last.value) >= 1000 ? 0 : 2)} <span class="muted small">${s.unit}</span></td>
@@ -43,7 +47,7 @@ function seriesTable(c, region) {
         <td class="nowrap">${F.date(s.last.avail)}</td>
         <td class="num">${F.signed(s.z, 2)}</td>
         <td>${hist ? raw(sparkline(v)) : h`<span class="muted small">…</span>`}</td>
-        <td class="small">${sourceLink(s.source)}</td></tr>`;
+        <td class="small">${sourceLink(s.source)}${bk ? h`<div class="muted backup-src">Kỳ sau ${F.date(bk.from)} nối từ ${bk.source}</div>` : ''}</td></tr>`;
     })}</tbody></table></div></section>`;
 }
 

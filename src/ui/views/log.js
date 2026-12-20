@@ -67,12 +67,21 @@ function quietNote(qa) {
     ${st.length ? h`<p class="note">Nguồn đã ngừng cập nhật (không nêu lại mỗi ngày, xem <a href="#phuong-phap">Phương pháp</a>): ${st.map((x) => `${x.name}, số cuối ${F.date(x.last)}`).join('; ')}.</p>` : ''}`;
 }
 
+/** Chuỗi đang nối kỳ mới từ nguồn gốc vì nguồn chính lỗi hoặc trễ (bundle cũ không có thì ẩn). */
+function backupNote(c) {
+  const b = c.qa?.backup || [];
+  if (!b.length) return '';
+  const name = (id) => byId(id)?.name || (c.series || []).find((s) => s.id === id)?.name || id;
+  return h`<p class="note backup-note">Đang nối kỳ mới từ nguồn phụ vì nguồn chính lỗi hoặc trễ (${b.length} chuỗi, chỉ nối khi hai nguồn khớp trên các ngày chung): ${b.map((x) => `${name(x.id)} (${x.source}, kỳ sau ${F.date(x.from)})`).join('; ')}.</p>`;
+}
+
 function qaCard(c) {
   const qa = c.qa;
   if (!qa) return '';
   return h`<section class="card" aria-labelledby="t-qa"><header><h2 id="t-qa">Chất lượng số liệu</h2><span class="note">Lần cập nhật ${F.vnTime(qa.generated_at)}</span></header>
     ${qa.issues?.length ? h`<ul>${qa.issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố.</p>`}
     ${quietNote(qa)}
+    ${backupNote(c)}
     <div class="table-wrap"><table><thead><tr><th>Chuỗi giá</th><th>Phiên mới nhất</th><th>Đối chiếu</th><th class="num">Lệch tối đa</th></tr></thead>
     <tbody>${(qa.assets || []).map((a) => h`<tr><th scope="row">${byId(a.id)?.name || a.id}</th><td>${F.date(a.last)}${a.stale ? h` <b class="down">cũ</b>` : ''}</td>
       <td><span class="chip ${a.check?.status === 'khớp' ? 'strong' : a.check?.status === 'lệch' ? 'bad' : 'none'}">${a.check?.status || '1 nguồn'}</span></td>

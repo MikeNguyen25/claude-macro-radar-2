@@ -455,7 +455,7 @@
    "title": "FRED chặn máy GitHub: nguồn thay cho 12 chuỗi vĩ mô Mỹ và Trung Quốc",
    "kind": "data",
    "priority": 2,
-   "status": "todo",
+   "status": "doing",
    "size": "M",
    "story": "Từ 19/12/2026 FRED trả 403 cho máy GitHub; 12 chuỗi vĩ mô (thất nghiệp, bảng lương, PCE lõi, lãi suất Fed, chênh 10 năm–3 tháng, BAA, USD rộng, USD/CNY…) đứng yên ở số cũ. Anh cần radar vĩ mô vẫn cập nhật khi một nguồn chặn.",
    "accept": [
@@ -467,7 +467,8 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-20",
-   "done": null
+   "done": null,
+   "notes": "2026-12-21 v2.6.0: đã làm phần đầu; còn lại: nguồn gốc cho ICSA, Philly, CFNAI, NFCI, BAA, USD rộng, USD/CNY, Brent, GDP, PCE lõi khi cả ALFRED cũng chặn"
   }
  ]
 }

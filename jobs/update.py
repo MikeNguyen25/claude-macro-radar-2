@@ -26,6 +26,7 @@ import os
 import re
 import statistics
 import sys
+import threading
 import time
 from concurrent.futures import ThreadPoolExecutor
 from urllib.parse import quote
@@ -107,11 +108,33 @@ def fnum(v) -> float | None:
 
 # ======================================================================== nguồn
 
+FRED_LOCK = threading.Lock()   # gọi FRED lần lượt: từ 19/12/2026 FRED trả 403 ngẫu nhiên khi bị gọi dồn
+FRED_GAP_S = 0.8               # giây nghỉ giữa hai lần gọi FRED
+FRED_TRIES = (                 # (máy chủ, UA, giây chờ trước khi thử): ALFRED trả cùng số bản mới nhất
+    ("https://fred.stlouisfed.org/graph/fredgraph.csv", UA_BOT, 0),
+    ("https://alfred.stlouisfed.org/graph/alfredgraph.csv", "curl/8.5.0", 2),
+    ("https://fred.stlouisfed.org/graph/fredgraph.csv", "curl/8.5.0", 5),
+)
+
+
+def fred_text(sid: str) -> str:
+    """CSV một chuỗi FRED; 403 hoặc trang HTML thì thử ALFRED rồi FRED với UA khác. Hết cách thì ném lỗi đầu tiên."""
+    first = None
+    with FRED_LOCK:
+        for url, ua, wait in FRED_TRIES:
+            time.sleep(wait or FRED_GAP_S)
+            try:
+                r = get(url, {"id": sid}, {"User-Agent": ua})
+                if not r.text.lstrip().startswith("<"):
+                    return r.text
+                raise RuntimeError("FRED trả HTML")
+            except Exception as e:  # noqa: BLE001
+                first = first or e
+    raise first
+
+
 def f_fred(sid: str):
-    r = get("https://fred.stlouisfed.org/graph/fredgraph.csv", {"id": sid}, {"User-Agent": UA_BOT})
-    if r.text.lstrip().startswith("<"):
-        raise RuntimeError("FRED trả HTML")
-    rows = list(csv.reader(io.StringIO(r.text)))
+    rows = list(csv.reader(io.StringIO(fred_text(sid))))
     pairs = [(row[0][:10], fnum(row[1])) for row in rows[1:] if len(row) > 1 and row[1] not in ("", ".")]
     return pairs, src("fred", f"FRED {sid}", f"https://fred.stlouisfed.org/series/{sid}")
 
@@ -200,6 +223,70 @@ def f_treasury_10y():
                 pairs.append((dt.datetime.strptime(row[0], "%m/%d/%Y").date().isoformat(), fnum(row[i])))
     return pairs, src("treasury", "US Treasury, đường cong lợi suất ngày (10 năm)",
                       "https://home.treasury.gov/resource-center/data-chart-center/interest-rates")
+
+
+TREASURY_URL = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+TREASURY_PAGE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"
+
+
+def treasury_cols(kind: str, years: tuple) -> dict:
+    """{ngày ISO: {tên cột viết hoa: giá trị}} từ CSV ngày của Treasury (kind: yield | real)."""
+    typ = "daily_treasury_yield_curve" if kind == "yield" else "daily_treasury_real_yield_curve"
+    out: dict[str, dict] = {}
+    for year in years:
+        r = get(TREASURY_URL.format(y=year), {"type": typ, "field_tdr_date_value": year, "page": "", "_format": "csv"})
+        rows = list(csv.reader(io.StringIO(r.text)))
+        hdr = [h.strip().upper() for h in rows[0]]
+        for row in rows[1:]:
+            if row and row[0]:
+                d = dt.datetime.strptime(row[0], "%m/%d/%Y").date().isoformat()
+                out[d] = {h: fnum(v) for h, v in zip(hdr[1:], row[1:]) if v}
+    return out
+
+
+def f_treasury(arg: tuple):
+    """Chuỗi từ đường cong Treasury: arg = (cột A, cột B hoặc None); giá trị = A − B.
+
+    Tên cột có tiền tố "real:" lấy từ đường cong lợi suất thực (ví dụ T5YIE = "5 Yr" − "real:5 YR").
+    FRED DGS2, T10Y2Y, T10Y3M, T5YIE tính từ chính các số này (Fed H.15 lấy lợi suất CMT của Treasury).
+    """
+    years = (TODAY.year - 1, TODAY.year)
+    curves = {"yield": treasury_cols("yield", years)}
+    if any(c and c.startswith("real:") for c in arg):
+        curves["real"] = treasury_cols("real", years)
+
+    def col(d: str, c: str):
+        kind, name = ("real", c[5:]) if c.startswith("real:") else ("yield", c)
+        return (curves[kind].get(d) or {}).get(name.upper())
+
+    a, b = arg
+    pairs = []
+    for d in sorted(curves["yield"]):
+        va = col(d, a)
+        vb = col(d, b) if b else 0.0
+        if va is not None and vb is not None:
+            pairs.append((d, round(va - vb, 4)))
+    label = a if not b else f"{a} − {b}"
+    return pairs, src("treasury", f"US Treasury, đường cong lợi suất ngày ({label})", TREASURY_PAGE)
+
+
+def f_nyfed_effr(_=None):
+    """Lãi suất Fed hiệu dụng (EFFR) từ NY Fed: chính số FRED dùng cho DFF (ngày làm việc)."""
+    j = jget("https://markets.newyorkfed.org/api/rates/unsecured/effr/last/120.json")
+    pairs = [(x.get("effectiveDate"), fnum(x.get("percentRate"))) for x in j.get("refRates", [])]
+    return pairs, src("nyfed", "NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR)",
+                      "https://www.newyorkfed.org/markets/reference-rates/effr")
+
+
+def f_bls(sid: str):
+    """Chuỗi tháng từ BLS API v1 (không cần khóa, 3 năm gần nhất, giới hạn 25 lần gọi mỗi ngày mỗi IP)."""
+    j = jget(f"https://api.bls.gov/publicAPI/v1/timeseries/data/{sid}")
+    if j.get("status") != "REQUEST_SUCCEEDED":
+        raise RuntimeError(f"BLS: {j.get('status')} {' '.join(j.get('message') or [])[:120]}")
+    data = ((j.get("Results") or {}).get("series") or [{}])[0].get("data", [])
+    pairs = [(f"{x['year']}-{x['period'][1:]}-01", fnum(x.get("value"))) for x in data
+             if str(x.get("period", "")).startswith("M") and x.get("period") != "M13"]
+    return pairs, src("bls", f"BLS {sid}", f"https://data.bls.gov/timeseries/{sid}")
 
 
 def f_cboe_vix():
@@ -319,6 +406,7 @@ FETCHERS = {
     "currency_api": f_currency_api, "tradingview": f_tradingview, "bis": f_bis, "oecd_cli": f_oecd_cli,
     "ecb_dfr": lambda _: f_ecb_dfr(), "imf": lambda a: f_imf(*a),
     "eastmoney": lambda a: f_eastmoney(*a),
+    "treasury": f_treasury, "nyfed_effr": f_nyfed_effr, "bls": f_bls,
 }
 
 # Tài sản: id, tên, nhóm, kind, đơn vị, nguồn chính (thử theo thứ tự), nguồn đối chiếu,
@@ -363,15 +451,19 @@ ASSETS = [
 
 # Chuỗi vĩ mô: vùng, nhóm nhân tố, dấu (cùng chiều nhân tố = +1), biến đổi cho mô hình,
 # pubLagDays (ngày từ cuối kỳ tới khi công bố, làm tròn lên).
+# extend: nguồn gốc của cùng con số (Treasury, NY Fed, BLS), chỉ nối kỳ mới hơn khi FRED lỗi hoặc trễ
+# và hai nguồn khớp nhau trên các kỳ chung (jobs/splice.py); ext_kind: "yield" so lệch tuyệt đối, "price" so theo %.
 S = lambda **k: k  # noqa: E731
 SERIES = [
     # Mỹ
     S(id="us_gdp", name="GDP thực Mỹ", region="us", factor="growth", sign=1, transform="yoy", unit="tỷ USD (2017)",
       freq="Q", lag=32, fetch=("fred", "GDPC1")),
     S(id="us_unrate", name="Tỷ lệ thất nghiệp Mỹ", region="us", factor="growth", sign=-1, transform="chg6", unit="%",
-      freq="M", lag=9, fetch=("fred", "UNRATE")),
+      freq="M", lag=9, fetch=("fred", "UNRATE"),
+      extend=("bls", "LNS14000000"), ext_kind="yield"),
     S(id="us_payems", name="Việc làm phi nông nghiệp", region="us", factor="growth", sign=1, transform="yoy",
-      unit="nghìn người", freq="M", lag=9, fetch=("fred", "PAYEMS")),
+      unit="nghìn người", freq="M", lag=9, fetch=("fred", "PAYEMS"),
+      extend=("bls", "CES0000000001"), ext_kind="price"),
     S(id="us_icsa", name="Đơn trợ cấp thất nghiệp lần đầu", region="us", factor="growth", sign=-1,
       transform="yoy", unit="đơn", freq="W", lag=6, fetch=("fred", "ICSA")),
     S(id="us_philly", name="Khảo sát sản xuất Philadelphia Fed", region="us", factor="growth", sign=1,
@@ -381,19 +473,25 @@ SERIES = [
     S(id="us_cli", name="OECD CLI Mỹ", region="us", factor="growth", sign=1, transform="chg6", unit="chỉ số",
       freq="M", lag=40, fetch=("oecd_cli", "USA")),
     S(id="us_cpi", name="CPI Mỹ", region="us", factor="inflation", sign=1, transform="yoy", unit="chỉ số",
-      freq="M", lag=15, fetch=("fred", "CPIAUCSL")),
+      freq="M", lag=15, fetch=("fred", "CPIAUCSL"),
+      extend=("bls", "CUSR0000SA0"), ext_kind="price"),
     S(id="us_pce_core", name="PCE lõi Mỹ", region="us", factor="inflation", sign=1, transform="yoy",
       unit="chỉ số", freq="M", lag=32, fetch=("fred", "PCEPILFE")),
     S(id="us_be5y", name="Lạm phát kỳ vọng 5 năm", region="us", factor="inflation", sign=1, transform="level",
-      unit="%", freq="D", lag=1, fetch=("fred", "T5YIE")),
+      unit="%", freq="D", lag=1, fetch=("fred", "T5YIE"),
+      extend=("treasury", ("5 Yr", "real:5 YR")), ext_kind="yield"),
     S(id="us_ff", name="Lãi suất Fed (hiệu dụng)", region="us", factor="policy", sign=1, transform="chg6",
-      unit="%", freq="D", lag=1, fetch=("fred", "DFF")),
+      unit="%", freq="D", lag=1, fetch=("fred", "DFF"),
+      extend=("nyfed_effr", None), ext_kind="yield"),
     S(id="us_2y", name="Lợi suất 2 năm Mỹ", region="us", factor="policy", sign=1, transform="chg6", unit="%",
-      freq="D", lag=1, fetch=("fred", "DGS2")),
+      freq="D", lag=1, fetch=("fred", "DGS2"),
+      extend=("treasury", ("2 Yr", None)), ext_kind="yield"),
     S(id="us_10y2y", name="Độ dốc 10 năm − 2 năm", region="us", factor="curve", sign=1, transform="level",
-      unit="điểm %", freq="D", lag=1, fetch=("fred", "T10Y2Y")),
+      unit="điểm %", freq="D", lag=1, fetch=("fred", "T10Y2Y"),
+      extend=("treasury", ("10 Yr", "2 Yr")), ext_kind="yield"),
     S(id="us_10y3m", name="Độ dốc 10 năm − 3 tháng", region="us", factor="curve", sign=1, transform="level",
-      unit="điểm %", freq="D", lag=1, fetch=("fred", "T10Y3M")),
+      unit="điểm %", freq="D", lag=1, fetch=("fred", "T10Y3M"),
+      extend=("treasury", ("10 Yr", "3 Mo")), ext_kind="yield"),
     S(id="us_nfci", name="Chỉ số điều kiện tài chính NFCI", region="us", factor="fincond", sign=1,
       transform="level", unit="chỉ số", freq="W", lag=6, fetch=("fred", "NFCI")),
     S(id="us_baa10y", name="Chênh lệch Baa − lợi suất 10 năm", region="us", factor="credit", sign=1,
@@ -645,6 +743,8 @@ def process_asset(a: dict, out_dir: str, rev_log: list) -> dict:
               stale=age is not None and age > STALE_DAYS.get(a["group"], 6), n=len(dates),
               first=dates[0] if dates else None, check=check, quarantine=jumps, bad_units=bad_units[-5:],
               source=source["name"] if source else None)
+    if bt := backup_tail(segments, source, dates[-1] if dates else None):
+        qa["backup"] = bt
     return qa
 
 
@@ -689,6 +789,8 @@ def process_series(s: dict, out_dir: str, rev_log: list) -> dict:
         source = old.get("source")
         qa["status"] = "giữ số cũ"
     dates, values, segments = merge(old, pairs, source, rev_log, s["id"], key="v")
+    if s.get("extend") and dates:
+        dates, values, segments = extend_series(s, dates, values, segments, rev_log, qa)
     age = (TODAY - dt.date.fromisoformat(dates[-1])).days if dates else None
     meta = {k: s[k] for k in ("id", "name", "region", "factor", "sign", "transform", "unit", "freq")}
     if s.get("period_end"):
@@ -700,7 +802,39 @@ def process_series(s: dict, out_dir: str, rev_log: list) -> dict:
     qa.update(status=qa.get("status", "ok"), last=dates[-1] if dates else None, age_days=age,
               stale=age is not None and age > limit, n=len(dates), first=dates[0] if dates else None,
               source=source["name"] if source else None)
+    if bt := backup_tail(segments, source, dates[-1] if dates else None):
+        qa["backup"] = bt
     return qa
+
+
+def extend_series(s: dict, dates: list, values: list, segments: list, rev_log: list, qa: dict):
+    """Như extend_asset cho chuỗi vĩ mô: nối các kỳ mới hơn từ nguồn gốc khi FRED lỗi hoặc trễ."""
+    try:
+        p, src_ = fetch(s["extend"])
+        p, _, _ = clean(p)
+        new, info = extend_tail(dates, values, p, s.get("ext_kind", "price"))
+        info["source"] = src_["name"]
+    except Exception as e:  # noqa: BLE001
+        qa["extend"] = {"added": 0, "status": "lỗi nguồn phụ", "error": f"{type(e).__name__}: {str(e)[:160]}"}
+        return dates, values, segments
+    qa["extend"] = info
+    if not new:
+        return dates, values, segments
+    if qa.get("status") == "giữ số cũ":
+        qa["status"] = "nối nguồn phụ"
+    cur = {"d": dates, "v": values, "segments": segments}
+    return merge(cur, new, src_, rev_log, s["id"], key="v")
+
+
+def backup_tail(segments: list, source: dict | None, last: str | None) -> dict | None:
+    """Điểm cuối của chuỗi lấy từ nguồn phụ (nguồn chính chưa có kỳ đó) thì trả {source, from}; không thì None."""
+    if not last or not source:
+        return None
+    prim = next((g for g in segments if g["code"] == source.get("code")), None)
+    if prim and prim["to"] >= last:
+        return None
+    seg = next((g for g in segments if g["code"] != source.get("code") and g["from"] <= last <= g["to"]), None)
+    return {"source": seg["name"], "from": prim["to"] if prim else seg["from"]} if seg else None
 
 
 def write_if_changed(path: str, doc, keys_ignore=()) -> bool:
@@ -761,6 +895,9 @@ def main() -> int:
         if q.get("future") or q.get("dupes"):
             issues.append(f"{q['id']}: ngày tương lai hoặc trùng")
     qa["issues"] = issues
+    # Chuỗi có điểm cuối từ nguồn phụ (nguồn chính lỗi hoặc trễ): để trang và tin nhắn nêu rõ
+    qa["backup"] = [{"id": q["id"], "last": q.get("last"), **q["backup"]}
+                    for q in qa["assets"] + qa["series"] if q.get("backup")]
     write_if_changed(qa_path, qa, keys_ignore=("generated_at", "duration_s"))
     write_if_changed(os.path.join(args.out, "qa", f"{TODAY.isoformat()}.json"), qa,
                      keys_ignore=("generated_at", "duration_s"))

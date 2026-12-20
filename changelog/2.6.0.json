@@ -1,0 +1,60 @@
+{
+ "schemaVersion": 1,
+ "version": "2.6.0",
+ "date": "2026-12-21",
+ "createdAt": "2026-12-20T22:24:51Z",
+ "kind": "data",
+ "title": "Vĩ mô Mỹ cập nhật lại dù FRED chặn: ALFRED, Treasury, NY Fed, BLS",
+ "summary": "Từ 19/12 FRED trả 403 cho máy GitHub nên 18 chuỗi vĩ mô đứng ở số cũ. Job số liệu giờ gọi FRED lần lượt, thử ALFRED khi bị chặn, và nối kỳ mới từ chính nguồn gốc của con số (Treasury, NY Fed, BLS) khi hai nguồn khớp nhau.",
+ "story": "Giờ anh có thể thấy lợi suất 2 năm, độ dốc đường cong, lạm phát kỳ vọng 5 năm, lãi suất Fed, thất nghiệp, bảng lương và CPI Mỹ cập nhật kỳ mới trên trang Vĩ mô dù FRED chặn, và biết chuỗi nào đang lấy từ nguồn phụ.",
+ "changes": [
+  "Job số liệu gọi FRED lần lượt, cách nhau 0,8 giây thay vì 8 luồng dồn; bị 403 thì thử ALFRED (cùng số bản mới nhất) rồi FRED với UA khác.",
+  "8 chuỗi có nguồn gốc dự phòng: lợi suất 2 năm, độ dốc 10−2 năm và 10 năm−3 tháng, lạm phát kỳ vọng 5 năm (Treasury), lãi suất Fed (NY Fed), thất nghiệp, bảng lương, CPI (BLS).",
+  "Chỉ nối kỳ mới khi hai nguồn khớp trên ít nhất 5 kỳ chung; không bao giờ sửa điểm đã có.",
+  "Vĩ mô: cột Nguồn ghi \"Kỳ sau … nối từ …\" khi kỳ cuối lấy từ nguồn phụ.",
+  "Nhật ký, Chất lượng số liệu: dòng nêu số chuỗi đang nối từ nguồn phụ và nguồn nào.",
+  "Workflow probe gọi thử 14 nguồn thay FRED; kiểm thử cho phần nối và phần thử ALFRED."
+ ],
+ "why": "Mô hình và trang Vĩ mô dựa vào các chuỗi Mỹ này; khi một nguồn chặn, radar vẫn phải thấy số mới.",
+ "where": [
+  {
+   "label": "Vĩ mô, cột Nguồn của bảng Mỹ",
+   "route": "vi-mo"
+  },
+  {
+   "label": "Nhật ký, Chất lượng số liệu",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Chuỗi vĩ mô đứng ở số cũ vì FRED 403 (QA 20/12 16:19Z, 8 luồng gọi dồn)",
+   "before": "18/18",
+   "after": "xem Chất lượng số liệu sau lần chạy 06:37"
+  },
+  {
+   "label": "Lần gọi FRED bị 403 khi gọi lần lượt (probe 21/12 05:16)",
+   "before": "–",
+   "after": "13/31"
+  },
+  {
+   "label": "ALFRED trả số khi gọi thử (probe 21/12)",
+   "before": "chưa thử",
+   "after": "1/1"
+  },
+  {
+   "label": "Chuỗi có nguồn gốc dự phòng đã gọi thử được",
+   "before": "0",
+   "after": "8"
+  },
+  {
+   "label": "Lợi suất 2 năm: kỳ mới nhất",
+   "before": "17/12 (FRED)",
+   "after": "18/12 (Treasury có)"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "A/B 28/28 mục giống hệt trên số liệu 21/12/2026. Chỉ đổi job số liệu: từ lần chạy 06:37 chuỗi FRED có thể có kỳ mới (ALFRED hoặc nguồn gốc), nên dự báo sáng nay có thể dùng số mới hơn; A/B không bắt được loại này.",
+ "backlog": "B-023",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

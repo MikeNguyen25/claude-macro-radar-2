@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-21",
+ "status": "released",
+ "version": "2.6.0",
+ "backlog": "B-023",
+ "title": "Vĩ mô Mỹ cập nhật lại dù FRED chặn: ALFRED, Treasury, NY Fed, BLS",
+ "reason": null,
+ "updatedAt": "2026-12-20T22:24:51Z",
+ "history": [
+  {
+   "at": "2026-12-20T22:24:51Z",
+   "status": "released",
+   "version": "2.6.0"
+  }
+ ]
+}
