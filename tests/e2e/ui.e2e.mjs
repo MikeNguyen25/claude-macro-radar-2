@@ -75,6 +75,21 @@ try {
           else if (nDays < 5 && !(await page.locator('#prob-hist table').count())) fail(`${tag}: ít ngày mà không có bảng xác suất`);
         }
       }
+      if (r === 'kich-ban') {
+        // Tương quan 90 phiên: bảng n × n tài sản (n·(n−1) ô bấm được), bấm một ô thì chi tiết đổi theo cặp đó
+        await page.waitForSelector('#corr table.corr-table button.corr-cell', { timeout: 15000 }).catch(() => fail(`${tag}: bảng tương quan không hiện`));
+        const nCol = await page.locator('#corr thead th.corr-col').count();
+        const nCell = await page.locator('#corr button.corr-cell').count();
+        if (nCol < 14 || nCell !== nCol * (nCol - 1)) fail(`${tag}: bảng tương quan ${nCol} cột, ${nCell} ô`);
+        const cell = page.locator('#corr button.corr-cell[data-a="spx"][data-b="vix"]');
+        if (await cell.count()) {
+          await cell.click();
+          const txt = await page.locator('#corr-detail').innerText();
+          if (!/S&P 500 và VIX/.test(txt) || !/90 phiên trước đó/.test(txt) || !/Cùng kỳ năm trước/.test(txt)) fail(`${tag}: chi tiết tương quan không đổi theo ô bấm`);
+          if ((await cell.getAttribute('aria-pressed')) !== 'true') fail(`${tag}: ô tương quan đã bấm không được đánh dấu`);
+        }
+        if (!/không phải dự báo/.test(await page.locator('#corr').innerText())) fail(`${tag}: thẻ tương quan thiếu ghi chú thống kê mô tả`);
+      }
       const bad = await page.locator('main .callout.bad').count();
       if (bad) fail(`${tag}: trang ${r} có hộp lỗi`);
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);

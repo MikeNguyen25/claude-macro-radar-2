@@ -1,0 +1,44 @@
+{
+ "schemaVersion": 1,
+ "version": "2.7.0",
+ "date": "2026-12-22",
+ "createdAt": "2026-12-21T22:18:48Z",
+ "kind": "insight",
+ "title": "Tài sản nào đang đi cùng nhau: bảng tương quan 90 phiên",
+ "summary": "Trang Kịch bản có bảng tương quan lợi suất ngày 90 phiên giữa 16 tài sản; bấm một ô để so với 90 phiên trước đó và cùng kỳ năm trước.",
+ "story": "Giờ anh có thể mở Kịch bản là thấy BTC đang đi cùng Nasdaq tới đâu, cặp nào vừa đổi chiều, để biết danh mục có thật sự đa dạng không.",
+ "changes": [
+  "Thẻ \"Tài sản nào đang đi cùng nhau\" trên Kịch bản: bảng nhiệt 16 × 16 tài sản, xanh là đi cùng nhau, nâu là ngược chiều.",
+  "Ba dòng tóm tắt đầu thẻ: cặp đi cùng mạnh nhất, cặp ngược chiều mạnh nhất, cặp đổi nhiều nhất so với 90 phiên trước đó.",
+  "Bấm một ô: tương quan 90 phiên gần nhất, 90 phiên trước đó và cùng kỳ năm trước, kèm khoảng ngày và số phiên.",
+  "Chỉ tính ngày cả hai tài sản cùng có giá; lợi suất 10 năm dùng thay đổi theo ngày. Trên điện thoại bảng cuộn ngang trong khung, cột tên tài sản đứng yên."
+ ],
+ "why": "Hai tài sản cùng tăng cùng giảm thì giữ cả hai không giảm rủi ro; thẻ này cho thấy điều đó bằng số, không cần tự tính.",
+ "where": [
+  {
+   "label": "Kịch bản, thẻ Tài sản nào đang đi cùng nhau",
+   "route": "kich-ban"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Cặp tài sản có tương quan 90 phiên",
+   "before": "0",
+   "after": "120/120"
+  },
+  {
+   "label": "Cặp so được với cùng kỳ năm trước",
+   "before": "–",
+   "after": "45/120"
+  },
+  {
+   "label": "Cặp có |tương quan| ≥ 0,5 (số liệu 21/12)",
+   "before": "–",
+   "after": "13/120"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 22/12/2026. Tương quan chỉ tính trong trình duyệt để hiển thị, không vào mô hình.",
+ "backlog": "B-008",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

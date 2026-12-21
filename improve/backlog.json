@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-19",
+ "updated": "2026-12-22",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -163,7 +163,7 @@
    "title": "Tương quan 90 ngày giữa các tài sản",
    "kind": "insight",
    "priority": 2,
-   "status": "todo",
+   "status": "done",
    "size": "M",
    "story": "Anh thấy tài sản nào đang đi cùng nhau (ví dụ BTC và Nasdaq) và tương quan đổi thế nào so với 1 năm trước, để biết danh mục có thật sự đa dạng không.",
    "accept": [
@@ -176,7 +176,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.7.0",
+    "date": "2026-12-22"
+   },
+   "notes": "22/12: chọn thay ứng viên đầu của pick (B-005, loại data) vì 3 bản gần nhất đều là số liệu hoặc sửa lỗi; phần còn lại của B-005 chỉ là cảnh báo QA, không đổi gì Mike thấy hằng ngày. Đặt ở Kịch bản, đủ 16 tài sản."
   },
   {
    "id": "B-009",
