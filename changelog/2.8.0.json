@@ -1,0 +1,39 @@
+{
+ "schemaVersion": 1,
+ "version": "2.8.0",
+ "date": "2026-12-23",
+ "createdAt": "2026-12-22T22:19:06Z",
+ "kind": "insight",
+ "title": "Sổ dự báo trên Tổng quan: dự báo thật đúng được bao nhiêu",
+ "summary": "Tổng quan có thẻ mới đếm các dự báo thật đã tới hạn: đúng hướng bao nhiêu, Brier so với M1, bao nhiêu lần giá nằm trong vùng 80%; chưa chấm thì nêu ngày chấm đầu tiên.",
+ "story": "Giờ anh có thể mở Tổng quan là biết dự báo thật của app đã đúng hướng bao nhiêu lần và có hơn tần suất lịch sử không, thay vì phải vào bảng chi tiết ở Độ tin cậy.",
+ "changes": [
+  "Thẻ \"Sổ dự báo: thành tích thật\" trên Tổng quan: đúng hướng, Brier của mô hình dẫn so với M1, số lần trong vùng 80%, cho kỳ 1 và 3 tháng, cộng dồn từ mọi lần chấm.",
+  "Chưa dự báo nào được chấm thì thẻ nêu ngày chấm đầu tiên (đã tới hạn và đang chờ giá, hoặc ngày tới hạn).",
+  "Dưới 6 khoảng 1 tháng không trùng nhau thì ghi \"Chỉ ghi nhận, chưa kết luận\", như trang Độ tin cậy.",
+  "Tin nhắn sáng: ngày có dự báo tới hạn thêm số cộng dồn; ngày không có thì nêu cộng dồn hoặc ngày chấm đầu tiên."
+ ],
+ "why": "Dự báo 1 tháng đầu tiên (ngày 22/11) vừa tới hạn; từ nay anh theo dõi được app có thật sự dự báo tốt hơn tần suất lịch sử hay không.",
+ "where": [
+  {
+   "label": "Tổng quan, thẻ Sổ dự báo",
+   "route": "tong-quan"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Dự báo 1 tháng đã tới hạn, đang chờ giá để chấm (chạy thử 23/12)",
+   "before": "–",
+   "after": "28"
+  },
+  {
+   "label": "Dự báo 1 tháng đã chấm tính tới 23/12",
+   "before": "–",
+   "after": "0/28"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 23/12/2026. Thẻ chỉ đọc kết quả đã chấm, không vào mô hình.",
+ "backlog": "B-009",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

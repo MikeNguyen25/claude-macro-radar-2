@@ -136,6 +136,34 @@ function tailCard(c) {
     <p class="note">"Thường lệ" là tần suất giảm quá ngưỡng trong lịch sử của chính tài sản; ngưỡng mỗi nhóm chọn để giảm sâu xảy ra khoảng 1/8 số tháng. Đây là chỉ báo rủi ro, không phải khuyến nghị mua bán.</p></section>`;
 }
 
+/** Thẻ Sổ dự báo: dự báo thật đã chấm (cộng dồn), đúng hướng, Brier so với M1, trong vùng 80%. Bundle cũ thiếu ledgerTally thì ẩn. */
+function ledgerCard(c) {
+  const lt = c.ledgerTally;
+  if (!lt) return '';
+  const iv = c.summaryInfo?.intervals?.['1m']?.length || 0;
+  const rows = ['1m', '3m'].map((hz) => {
+    const x = lt[hz];
+    if (!x) return '';
+    if (!x.n) {
+      return h`<tr class="ledger-row"><th scope="row"><span class="nowrap">${F.HZ[hz]}</span></th><td colspan="3" class="muted">${!x.nextDue ? 'Chưa có dự báo tới hạn' : x.nextDue <= c.date ? `Đã tới hạn, đang chờ giá ngày ${F.date(x.nextDue)} để chấm lần đầu` : `Chưa tới hạn: dự báo đầu tiên chấm khi có giá ngày ${F.date(x.nextDue)}`}</td></tr>`;
+    }
+    return h`<tr class="ledger-row"><th scope="row"><span class="nowrap">${F.HZ[hz]}</span><br><span class="small muted">${x.n} dự báo</span></th>
+      <td class="num"><b>${x.hit}/${x.n}</b><br><span class="small muted">${F.pct(x.hit / x.n)}</span></td>
+      <td class="num"><b class="${x.brier <= x.brierM1 ? 'up' : 'down'}">${F.num(x.brier, 3)}</b><br><span class="small muted">M1 ${F.num(x.brierM1, 3)}</span></td>
+      <td class="num">${x.inBand}/${x.n}<br><span class="small muted">${F.pct(x.inBand / x.n)}</span></td></tr>`;
+  });
+  const any = ['1m', '3m'].some((hz) => lt[hz]?.n);
+  const span = lt['1m']?.n ? `Dự báo ngày ${F.date(lt['1m'].firstFd)}${lt['1m'].lastFd !== lt['1m'].firstFd ? ` – ${F.date(lt['1m'].lastFd)}` : ''}, chấm tới ${F.date(lt['1m'].lastScored)}` : 'Dự báo thật ghi mỗi ngày, chấm khi tới hạn';
+  return h`<section class="card" id="ledger" aria-labelledby="t-ledger">
+    <header><h2 id="t-ledger">Sổ dự báo: thành tích thật</h2><span class="note">${span}</span></header>
+    <div class="table-wrap"><table>
+      <thead><tr><th>Kỳ hạn</th><th class="num">Đúng hướng</th><th class="num">Brier</th><th class="num">Vùng 80%</th></tr></thead>
+      <tbody>${rows}</tbody></table></div>
+    ${any ? h`<p class="note">${iv < 6 ? h`<b>Chỉ ghi nhận, chưa kết luận:</b> mới ${iv} khoảng 1 tháng không trùng nhau (cần từ 6). ` : ''}Dự báo các ngày liền nhau dùng chung thông tin nên đúng hướng nhiều lần liền chưa phải bằng chứng. Brier là sai số bình phương của xác suất, thấp là tốt; màu xanh là mô hình dẫn tốt hơn tần suất lịch sử (M1). Vùng 80% đúng chuẩn thì khoảng 8/10 lần giá nằm trong vùng. <a href="#do-tin-cay">Xem Độ tin cậy</a>.</p>`
+      : h`<p class="note">Mỗi ngày ghi một dự báo bất biến (có hash); khi tới hạn, thẻ này đếm số lần đúng hướng và so với tần suất lịch sử (M1). <a href="#do-tin-cay">Xem Độ tin cậy</a>.</p>`}
+  </section>`;
+}
+
 /** Số báo động "số cũ" đã lọc vì chưa tới kỳ công bố hoặc nguồn đã ngừng (bundle cũ: ẩn). */
 function quietLine(qa) {
   const q = qa?.quieted?.length || 0, st = qa?.stopped?.length || 0;
@@ -158,5 +186,5 @@ function dataCard(c) {
 
 export function render() {
   const c = S.core;
-  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${tailCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
+  return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${tailCard(c)}${ledgerCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
 }

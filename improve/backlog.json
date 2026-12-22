@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-22",
+ "updated": "2026-12-23",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -187,7 +187,7 @@
    "title": "Thành tích sổ dự báo trên Tổng quan",
    "kind": "insight",
    "priority": 2,
-   "status": "todo",
+   "status": "done",
    "size": "S",
    "story": "Từ 22/12 (dự báo 1 tháng đầu tiên tới hạn), Tổng quan cho anh biết đã chấm bao nhiêu dự báo thật, đúng hướng bao nhiêu, Brier so với M1, bao nhiêu lần giá nằm trong vùng 80%.",
    "accept": [
@@ -199,7 +199,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.8.0",
+    "date": "2026-12-23"
+   },
+   "notes": "23/12: chọn thay ứng viên đầu của pick (B-005, B-023 cùng loại data với bản 2.6.0) vì đúng lúc: dự báo 1 tháng đầu tiên (22/11) tới hạn 22/12 và đang chờ giá để chấm."
   },
   {
    "id": "B-010",

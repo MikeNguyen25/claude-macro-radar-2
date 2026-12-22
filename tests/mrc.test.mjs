@@ -180,3 +180,29 @@ test('Bớt báo động giả: "số cũ" theo nhịp công bố thực, nguồ
   assert.deepEqual(qaNotice({ ...qa, issues: ['lpr: số cũ 49 ngày'] }, series).issues, ['lpr: số cũ 49 ngày'], 'quá ngưỡng nhịp công bố thì vẫn báo');
   assert.equal(qaNotice(null, series), null);
 });
+
+test('Sổ dự báo cộng dồn: đúng hướng, Brier so với M1, vùng 80%, không đếm trùng, ngày chấm kế tiếp', async () => {
+  const { ledgerTally, ledgerIdleLine } = await import('../tools/mrc.mjs');
+  const mk = (fd, a, h, pc, p1, y, inBand) => ({ fd, a, g: 'x', h, champ: 'M2', y, inBand, models: { M1: { p: p1 }, M2: { p: pc } } });
+  const S = {
+    'scores/summary': { updated: '2026-12-24', cum: {} },
+    'scores/2026-12-23': { date: '2026-12-23', matured: [mk('2026-11-22', 'gold', '1m', 0.7, 0.5, 1, true), mk('2026-11-22', 'btc', '1m', 0.6, 0.5, 0, false)] },
+    'scores/2026-12-24': { date: '2026-12-24', matured: [mk('2026-11-23', 'gold', '1m', 0.4, 0.5, 0, true), mk('2026-11-22', 'gold', '1m', 0.7, 0.5, 1, true)] },
+  };
+  const t = ledgerTally(S, { pending: { '1m': ['2026-11-25', '2026-11-24'], '3m': ['2026-11-22'] } });
+  assert.equal(t['1m'].n, 3, 'gold 22/11 chấm hai lần chỉ đếm một');
+  assert.equal(t['1m'].hit, 2, '0,6 mà giảm là sai hướng; 0,4 mà giảm là đúng');
+  assert.equal(t['1m'].brier, 0.2033); // (0,09 + 0,36 + 0,16) / 3
+  assert.equal(t['1m'].brierM1, 0.25);
+  assert.equal(t['1m'].inBand, 2);
+  assert.equal(t['1m'].firstFd, '2026-11-22');
+  assert.equal(t['1m'].lastFd, '2026-11-23');
+  assert.equal(t['1m'].lastScored, '2026-12-24');
+  assert.equal(t['1m'].nextDue, '2026-12-24', 'ngày chờ sớm nhất 24/11 + 30 ngày');
+  assert.equal(t['3m'].n, 0);
+  assert.equal(t['3m'].nextDue, '2027-02-21');
+  assert.match(ledgerIdleLine(t['1m']), /đúng hướng 2\/3, Brier 0,203 so với M1 0,250/);
+  assert.match(ledgerIdleLine(t['3m']), /chấm khi có giá ngày 21\/02/);
+  assert.match(ledgerIdleLine(undefined), /Chưa có dự báo trực tiếp nào tới hạn/, 'bundle cũ');
+  assert.deepEqual(ledgerTally({}, null)['1m'], { n: 0, hit: 0, brier: null, brierM1: null, inBand: 0, firstFd: null, lastFd: null, lastScored: null, nextDue: null });
+});

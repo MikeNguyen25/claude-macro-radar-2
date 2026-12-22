@@ -534,6 +534,45 @@ export function liveStats(summary, groups, registry) {
   return out;
 }
 
+/**
+ * Thành tích sổ dự báo cộng dồn theo kỳ hạn, từ mọi doc scores/<ngày> (dự báo thật đã tới hạn):
+ * số đã chấm, số đúng hướng (xác suất của mô hình dẫn > 50% và giá tăng, hoặc ≤ 50% và giá không tăng),
+ * Brier trung bình của mô hình dẫn so với M1, số lần giá nằm trong vùng 80%, và ngày tới hạn kế tiếp
+ * (ngày dự báo còn chờ sớm nhất + kỳ hạn). Chỉ để hiển thị, không vào mô hình.
+ * @param {Record<string, object>} S @param {{pending?: Record<string,string[]>}|null} status
+ * @returns {Record<string, {n:number, hit:number, brier:number|null, brierM1:number|null, inBand:number, firstFd:string|null, lastFd:string|null, lastScored:string|null, nextDue:string|null}>}
+ */
+export function ledgerTally(S, status) {
+  const out = {};
+  const docs = Object.entries(S).filter(([k, v]) => k.startsWith('scores/') && v?.date && Array.isArray(v.matured)).map(([, v]) => v)
+    .sort((a, b) => a.date.localeCompare(b.date));
+  for (const H of E.HORIZONS) {
+    const t = { n: 0, hit: 0, bSum: 0, b1Sum: 0, b1N: 0, inBand: 0, firstFd: null, lastFd: null, lastScored: null };
+    const seen = new Set();
+    for (const d of docs) for (const m of d.matured) {
+      if (m.h !== H.id) continue;
+      const key = `${m.fd}|${m.a}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      const p = m.models?.[m.champ]?.p ?? m.models?.M1?.p;
+      if (!Number.isFinite(p)) continue;
+      t.n += 1;
+      if ((p > 0.5) === (m.y === 1)) t.hit += 1;
+      t.bSum += (p - m.y) ** 2;
+      if (Number.isFinite(m.models?.M1?.p)) { t.b1Sum += (m.models.M1.p - m.y) ** 2; t.b1N += 1; }
+      if (m.inBand) t.inBand += 1;
+      if (!t.firstFd || m.fd < t.firstFd) t.firstFd = m.fd;
+      if (!t.lastFd || m.fd > t.lastFd) t.lastFd = m.fd;
+      t.lastScored = d.date;
+    }
+    const pend = (status?.pending?.[H.id] || []).slice().sort();
+    const nextDue = pend.length ? E.fromDay(E.toDay(pend[0]) + H.days) : null;
+    out[H.id] = { n: t.n, hit: t.hit, brier: t.n ? r4(t.bSum / t.n) : null, brierM1: t.b1N ? r4(t.b1Sum / t.b1N) : null,
+      inBand: t.inBand, firstFd: t.firstFd, lastFd: t.lastFd, lastScored: t.lastScored, nextDue };
+  }
+  return out;
+}
+
 /** Dựng bundle (lõi), history (lịch sử nặng), latest (hợp đồng) và ngữ cảnh AI. */
 export function buildSite(run, ctx) {
   const { S, qa, catalog, version, today, createdAt } = ctx;
@@ -567,6 +606,7 @@ export function buildSite(run, ctx) {
   core.reviews = list('reviews/').sort((a, b) => b.month.localeCompare(a.month)).slice(0, 6);
   core.recentScores = list('scores/').filter((x) => x.date && x.matured).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 10)
     .map((x) => ({ date: x.date, matured: x.matured.map((m) => ({ fd: m.fd, a: m.a, g: m.g, h: m.h, champ: m.champ, p: m.models[m.champ]?.p ?? m.models.M1?.p, m1: m.models.M1?.p, y: m.y, ret: m.ret, inBand: m.inBand, tail: m.tail })) }));
+  core.ledgerTally = ledgerTally(S, status);
   core.moves = topMoves(run);
   core.changes = forecastChanges(run.live.items, S, today, Object.fromEntries(run.data.forecastAssets.map((A) => [A.id, A.kind])));
   core.probHist = probHistory(run.live.items, S, today);
@@ -830,6 +870,13 @@ export function changesLine(ch, names) {
   return `So với dự báo ${viDate(ch.prevDate)}: ${big.map((x) => `${names[x.a] || x.a} ${x.h === '1m' ? '1 tháng' : '3 tháng'} ${pp(x.d)} (${WHY_SHORT[x.why]})`).join('; ')}.`;
 }
 
+/** Dòng tin nhắn khi hôm nay không có dự báo 1 tháng nào tới hạn: cộng dồn nếu đã có, không thì ngày chấm đầu tiên. */
+export function ledgerIdleLine(lt) {
+  if (lt?.n) return `Hôm nay không dự báo 1 tháng nào tới hạn. Sổ cộng dồn: đúng hướng ${lt.hit}/${lt.n}, Brier ${fmtNum(lt.brier)} so với M1 ${fmtNum(lt.brierM1)}.`;
+  if (lt?.nextDue) return `Chưa có dự báo trực tiếp nào được chấm; dự báo 1 tháng đầu tiên chấm khi có giá ngày ${viDate(lt.nextDue)}.`;
+  return 'Chưa có dự báo trực tiếp nào tới hạn (kỳ 1 tháng tới hạn 30 ngày sau lần chạy đầu).';
+}
+
 /** Tin nhắn hằng ngày cho Mike, tối đa 12 dòng. */
 export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, changelog = null }) {
   const L = [];
@@ -854,8 +901,10 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
     const right = m1.filter((x) => ((x.models[x.champ]?.p ?? 0.5) > 0.5) === (x.y === 1)).length;
     const bc = m1.reduce((s, x) => s + (x.models[x.champ]?.b ?? 0), 0) / m1.length;
     const b1 = m1.reduce((s, x) => s + (x.models.M1?.b ?? 0), 0) / m1.length;
-    L.push(`Tới hạn 1 tháng (dự báo ${viDate(m1[0].fd)}): đúng hướng ${right}/${m1.length}; Brier ${fmtNum(bc)} so với M1 ${fmtNum(b1)}.`);
-  } else L.push('Chưa có dự báo trực tiếp nào tới hạn (kỳ 1 tháng tới hạn 30 ngày sau lần chạy đầu).');
+    const lt = core.ledgerTally?.['1m'];
+    const cum = lt && lt.n > m1.length ? ` Cộng dồn: đúng hướng ${lt.hit}/${lt.n}, Brier ${fmtNum(lt.brier)} so với ${fmtNum(lt.brierM1)}.` : '';
+    L.push(`Tới hạn 1 tháng (dự báo ${viDate(m1[0].fd)}): đúng hướng ${right}/${m1.length}; Brier ${fmtNum(bc)} so với M1 ${fmtNum(b1)}.${cum}`);
+  } else L.push(ledgerIdleLine(core.ledgerTally?.['1m']));
   if (aiScored.length) L.push(`AI tới hạn: ${aiScored.length} tài sản; tích lũy ${aiLive.all.intervals} khoảng, ${aiLive.all.badge.label.toLowerCase()}.`);
   const ev = core.runNotes?.versionEvents || [];
   if (ev.length) L.push(`Thay đổi: ${ev.map((e) => e.text).join('; ')} → v${core.version}.`);

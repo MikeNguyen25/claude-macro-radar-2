@@ -142,6 +142,7 @@ th, td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--line
 th { color: var(--muted); font-weight: 550; white-space: nowrap; }
 td.num, th.num { text-align: right; white-space: nowrap; }
 .chg-row th { white-space: normal; color: var(--ink); font-weight: 450; }
+.ledger-row th { white-space: normal; }
 tbody tr:hover { background: var(--sunken); }
 tr.group-row td { background: var(--sunken); font-weight: 600; color: var(--ink); }
 

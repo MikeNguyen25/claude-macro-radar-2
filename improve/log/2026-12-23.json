@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-23",
+ "status": "released",
+ "version": "2.8.0",
+ "backlog": "B-009",
+ "title": "Sổ dự báo trên Tổng quan: dự báo thật đúng được bao nhiêu",
+ "reason": null,
+ "updatedAt": "2026-12-22T22:19:06Z",
+ "history": [
+  {
+   "at": "2026-12-22T22:19:06Z",
+   "status": "released",
+   "version": "2.8.0"
+  }
+ ]
+}

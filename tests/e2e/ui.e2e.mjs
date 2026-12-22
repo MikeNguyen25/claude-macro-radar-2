@@ -58,6 +58,17 @@ try {
       else if ((await page.locator('#tail-risk .tail-row').count()) !== nTail) fail(`${tag}: thẻ Rủi ro giảm sâu không đủ ${nTail} dòng`);
       else if (!nTail && !/Không tài sản nào/.test(await page.locator('#tail-risk').innerText())) fail(`${tag}: thẻ Rủi ro giảm sâu thiếu dòng trống`);
     }
+    // Sổ dự báo: bundle có ledgerTally thì thẻ phải hiện, 2 dòng kỳ hạn, con số đúng hướng khớp bundle
+    const lt = await page.evaluate(async () => { try { return (await (await fetch('data/bundle.json')).json()).ledgerTally || null; } catch { return null; } });
+    if (lt) {
+      if (!(await page.locator('#ledger h2').count())) fail(`${tag}: thiếu thẻ Sổ dự báo`);
+      else {
+        const txt = await page.locator('#ledger').innerText();
+        if ((await page.locator('#ledger .ledger-row').count()) !== 2) fail(`${tag}: thẻ Sổ dự báo không đủ 2 dòng kỳ hạn`);
+        if (lt['1m'].n && !txt.includes(`${lt['1m'].hit}/${lt['1m'].n}`)) fail(`${tag}: thẻ Sổ dự báo sai số đúng hướng`);
+        if (!lt['1m'].n && lt['1m'].nextDue && !/tới hạn/.test(txt)) fail(`${tag}: thẻ Sổ dự báo thiếu ngày tới hạn`);
+      }
+    }
     const rows = await page.locator('.prob-row').count();
     if (rows < 14) fail(`${tag}: tổng quan chỉ có ${rows} dòng tài sản`);
     if (loadMs > 2000) fail(`${tag}: tổng quan hiện sau ${loadMs} ms (mục tiêu < 2000)`);
