@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-24",
+ "status": "released",
+ "version": "2.9.0",
+ "backlog": "B-005",
+ "title": "Báo ngay tài sản nào còn dùng giá cũ hơn các tài sản cùng thị trường",
+ "reason": null,
+ "updatedAt": "2026-12-23T22:18:27Z",
+ "history": [
+  {
+   "at": "2026-12-23T22:18:27Z",
+   "status": "released",
+   "version": "2.9.0"
+  }
+ ]
+}

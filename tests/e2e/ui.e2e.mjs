@@ -115,6 +115,12 @@ try {
       const txt = await page.locator('.ledger-result').first().textContent();
       if (!/khớp/.test(txt) || /không/.test(txt)) fail(`${tag}: kiểm hash sổ dự báo: ${txt}`);
     } else fail(`${tag}: không có nút kiểm sổ dự báo`);
+    // Tài sản trễ phiên so với tài sản cùng lịch: nhãn "trễ N phiên" trong bảng Chất lượng số liệu
+    const qaLag = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.lagging || []).catch(() => []));
+    if (qaLag.length) {
+      const n = await page.locator('section[aria-labelledby="t-qa"] .lag-chip').count();
+      if (n !== qaLag.length) fail(`${tag}: ${qaLag.length} tài sản trễ phiên nhưng bảng có ${n} nhãn "trễ"`);
+    }
     // Bớt báo động giả: nguồn đã ngừng không nằm trong danh sách sự cố, được gắn nhãn ở Phương pháp
     const qaStopped = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.stopped || []).catch(() => []));
     if (qaStopped.length) {

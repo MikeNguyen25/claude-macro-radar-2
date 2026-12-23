@@ -75,6 +75,12 @@ function backupNote(c) {
   return h`<p class="note backup-note">Đang nối kỳ mới từ nguồn phụ vì nguồn chính lỗi hoặc trễ (${b.length} chuỗi, chỉ nối khi hai nguồn khớp trên các ngày chung): ${b.map((x) => `${name(x.id)} (${x.source}, kỳ sau ${F.date(x.from)})`).join('; ')}.</p>`;
 }
 
+/** Nhãn "trễ N phiên" khi tài sản có giá cũ hơn tài sản cùng lịch giao dịch (qa.lagging; bundle cũ không có thì ẩn). */
+function lagChip(qa, id) {
+  const x = (qa.lagging || []).find((l) => l.id === id);
+  return x ? h` <b class="down lag-chip" title="${x.peerName} đã có giá ${F.date(x.peerLast)}">trễ ${x.sessions} phiên</b>` : '';
+}
+
 function qaCard(c) {
   const qa = c.qa;
   if (!qa) return '';
@@ -83,7 +89,7 @@ function qaCard(c) {
     ${quietNote(qa)}
     ${backupNote(c)}
     <div class="table-wrap"><table><thead><tr><th>Chuỗi giá</th><th>Phiên mới nhất</th><th>Đối chiếu</th><th class="num">Lệch tối đa</th></tr></thead>
-    <tbody>${(qa.assets || []).map((a) => h`<tr><th scope="row">${byId(a.id)?.name || a.id}</th><td>${F.date(a.last)}${a.stale ? h` <b class="down">cũ</b>` : ''}</td>
+    <tbody>${(qa.assets || []).map((a) => h`<tr><th scope="row">${byId(a.id)?.name || a.id}</th><td>${F.date(a.last)}${a.stale ? h` <b class="down">cũ</b>` : ''}${lagChip(qa, a.id)}</td>
       <td><span class="chip ${a.check?.status === 'khớp' ? 'strong' : a.check?.status === 'lệch' ? 'bad' : 'none'}">${a.check?.status || '1 nguồn'}</span></td>
       <td class="num">${F.ok(a.check?.max_diff) ? F.num(a.check.max_diff, 2) : '–'}</td></tr>`)}</tbody></table></div></section>`;
 }

@@ -116,7 +116,7 @@
    "source": "Claude",
    "created": "2026-12-15",
    "done": null,
-   "notes": "20/12: chọn vì sự cố FRED 403 từ 19/12 làm Nasdaq và lợi suất 10 năm trễ 1 phiên; làm phần nối nguồn phụ (CNBC .IXIC, Treasury). Còn: QA báo tài sản trễ hơn cùng thị trường, release ghi ngày giá từng tài sản. | 2026-12-20 v2.5.0: đã làm phần đầu; còn lại: QA báo tài sản trễ hơn cùng thị trường; release ghi ngày giá từng tài sản"
+   "notes": "20/12: chọn vì sự cố FRED 403 từ 19/12 làm Nasdaq và lợi suất 10 năm trễ 1 phiên; làm phần nối nguồn phụ (CNBC .IXIC, Treasury). Còn: QA báo tài sản trễ hơn cùng thị trường, release ghi ngày giá từng tài sản. | 2026-12-20 v2.5.0: đã làm phần đầu; còn lại: QA báo tài sản trễ hơn cùng thị trường; release ghi ngày giá từng tài sản | 24/12: chọn vì là ứng viên đầu của pick; làm phần QA báo tài sản trễ hơn tài sản cùng lịch giao dịch. | 2026-12-24 v2.9.0: đã làm phần đầu; còn lại: còn lại: release ghi ngày giá từng tài sản trước và sau"
   },
   {
    "id": "B-006",
@@ -477,6 +477,25 @@
    "created": "2026-12-20",
    "done": null,
    "notes": "2026-12-21 v2.6.0: đã làm phần đầu; còn lại: nguồn gốc cho ICSA, Philly, CFNAI, NFCI, BAA, USD rộng, USD/CNY, Brent, GDP, PCE lõi khi cả ALFRED cũng chặn"
+  },
+  {
+   "id": "B-024",
+   "title": "Sự cố số liệu còn lẫn mã CSS của trang lỗi 503",
+   "kind": "fix",
+   "priority": 3,
+   "status": "todo",
+   "size": "S",
+   "story": "Khi nguồn trả trang lỗi 503, mục Chất lượng số liệu trên Tổng quan và Nhật ký hiện cả đoạn CSS (font-family, line-height…) thay vì một câu ngắn như \"nguồn tạm lỗi (HTTP 503)\".",
+   "accept": [
+    "issueText (web) và câu sự cố trong tin nhắn sáng cắt phần thân trang lỗi sau mã HTTP, kể cả khi không có thẻ <html>",
+    "Kiểm thử với chuỗi lỗi thật của cn_policy, w_boj ngày 24/12/2026",
+    "Ảnh 360 px không còn dòng CSS"
+   ],
+   "hints": "src/ui/lib/fmt.js issueText; tools/mrc.mjs dòng Sự cố số liệu; jobs/update.py chỗ ghi lỗi (chỉ thêm, không đổi cấu trúc)",
+   "deps": [],
+   "source": "Claude",
+   "created": "2026-12-24",
+   "done": null
   }
  ]
 }

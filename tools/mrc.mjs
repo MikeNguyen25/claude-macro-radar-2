@@ -165,8 +165,9 @@ export function typicalGap(dates, n = 12) {
  * không thấp hơn ngưỡng gốc của job); chuỗi không có số mới quá QA_STOPPED_DAYS ngày là "nguồn đã ngừng".
  * Trả bản sao qa: issues đã lọc, thêm issuesAll (nguyên bản), quieted và stopped.
  */
-export function qaNotice(qa, series = []) {
+export function qaNotice(qa, series = [], assets = null) {
   if (!qa?.issues) return qa || null;
+  const lagging = assets ? lagCheck(assets) : null;
   const byId = Object.fromEntries((series || []).map((s) => [s.id, s]));
   const qaById = Object.fromEntries((qa.series || []).map((s) => [s.id, s]));
   const issues = [], quieted = [], stopped = [];
@@ -186,8 +187,65 @@ export function qaNotice(qa, series = []) {
     if (age <= limit) quieted.push({ id: s.id, name: s.name, last, ageDays: age, gapDays: gap, limitDays: limit });
     else issues.push(text);
   }
-  return { ...qa, issues, issuesAll: qa.issues, quieted, stopped };
+  if (!lagging) return { ...qa, issues, issuesAll: qa.issues, quieted, stopped };
+  const lagIssues = lagging.map(lagText);
+  return { ...qa, issues: [...lagIssues, ...issues], issuesAll: [...lagIssues, ...qa.issues], quieted, stopped, lagging };
 }
+
+/**
+ * Nhóm tài sản cùng lịch giao dịch: trong một nhóm, tài sản nào có phiên cuối cũ hơn tài sản mới nhất của nhóm
+ * là đang dùng giá cũ (ví dụ 15/12/2026: Brent, Nasdaq, lợi suất 10 năm còn giá 11/12 khi S&P 500, vàng đã có 12/12).
+ * `refs`: chỉ dùng làm mốc so, không bị báo. `weekdays`: bỏ giá cuối tuần (CNBC đôi khi có giá thứ Bảy, Chủ nhật). Bỏ STI/SET/VN-Index/USD/VND vì mỗi thị trường một lịch nghỉ riêng.
+ */
+export const LAG_PEERS = [
+  { name: 'tiền mã hóa', ids: ['btc', 'eth', 'sol', 'doge', 'trx'] },
+  { name: 'chứng khoán Mỹ', ids: ['spx', 'ndq', 'vix'], weekdays: true },
+  { name: 'trái phiếu Mỹ', ids: ['ust10y'], refs: ['spx', 'ndq'], weekdays: true, bondHolidays: true },
+  { name: 'hàng hóa và đô la', ids: ['gold', 'brent', 'dxy'], weekdays: true },
+];
+
+const isWeekday = (iso) => { const wd = new Date(`${iso}T00:00:00Z`).getUTCDay(); return wd >= 1 && wd <= 5; };
+
+/** Ngày thị trường trái phiếu Mỹ nghỉ mà chứng khoán vẫn mở (SIFMA): Columbus Day, Veterans Day. */
+export function usBondOnlyHoliday(iso) {
+  const d = new Date(`${iso}T00:00:00Z`), m = d.getUTCMonth() + 1, day = d.getUTCDate(), wd = d.getUTCDay();
+  if (m === 10 && wd === 1 && day >= 8 && day <= 14) return true;            // thứ Hai thứ hai của tháng 10
+  if (m === 11 && ((day === 11 && wd >= 1 && wd <= 5) || (day === 12 && wd === 1))) return true; // 11/11 (CN thì bù thứ Hai)
+  return false;
+}
+
+/**
+ * Tài sản có giá cũ hơn tài sản cùng nhóm lịch từ 1 phiên trở lên. Số phiên trễ = số phiên của tài sản mới nhất
+ * trong nhóm nằm sau phiên cuối của tài sản đó (không cần lịch nghỉ). Chỉ là lớp thông báo, không đổi số liệu.
+ * @param {Array<{id:string,name?:string,d:string[]}>} assets
+ * @returns {Array<{id,name,last,peer,peerName,peerLast,sessions,group}>}
+ */
+export function lagCheck(assets = [], peers = LAG_PEERS) {
+  const byId = Object.fromEntries((assets || []).filter((a) => a?.d?.length).map((a) => [a.id, a]));
+  const out = [];
+  for (const g of peers) {
+    const pool = [...g.ids, ...(g.refs || [])].map((id) => byId[id]).filter(Boolean);
+    if (pool.length < 2) continue;
+    const lead = pool.reduce((b, a) => (a.d[a.d.length - 1] > b.d[b.d.length - 1] ? a : b));
+    const leadLast = lead.d[lead.d.length - 1];
+    for (const id of g.ids) {
+      const a = byId[id];
+      if (!a || a === lead) continue;
+      const last = a.d[a.d.length - 1];
+      if (last >= leadLast) continue;
+      let after = lead.d.filter((x) => x > last);
+      if (g.weekdays) after = after.filter(isWeekday);
+      if (g.bondHolidays) after = after.filter((x) => !usBondOnlyHoliday(x));
+      if (!after.length) continue;
+      out.push({ id, name: a.name || id, last, peer: lead.id, peerName: lead.name || lead.id, peerLast: leadLast, sessions: after.length, group: g.name });
+    }
+  }
+  return out;
+}
+
+/** Câu thông báo cho một tài sản trễ phiên (đưa vào qa.issues, hiện trên Tổng quan, Nhật ký và tin nhắn sáng). */
+const dmy = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
+export const lagText = (x) => `${x.name}: giá cũ hơn ${x.peerName} ${x.sessions} phiên (còn giá ${dmy(x.last)}, ${x.peerName} đã có ${dmy(x.peerLast)})`;
 
 const champObj = (registry) => (registry?.champion
   ? Object.fromEntries(Object.entries(registry.champion).map(([g, hs]) => [g, Object.fromEntries(Object.entries(hs).map(([h, m]) => [h, { model: m }]))]))
@@ -209,7 +267,7 @@ export function daily(o) {
   if (S[`forecasts/${today}`] && !o.force) return { ok: true, today, skipped: 'đã có dự báo hôm nay (sổ dự báo ghi một lần mỗi ngày)' };
 
   const { raw, qa: qaRaw, catalog } = loadData(o.data || 'data');
-  const qa = qaNotice(qaRaw, raw.series); // chỉ lớp thông báo; assets (qaFlags) giữ nguyên
+  const qa = qaNotice(qaRaw, raw.series, raw.assets); // chỉ lớp thông báo; assets (qaFlags) giữ nguyên
   const status = clone(S['meta/status']) || { schemaVersion: E.SCHEMA_VERSION };
   const first = !S['config/current'];
   let version = runningVersion(status.version, o.root || ROOT);

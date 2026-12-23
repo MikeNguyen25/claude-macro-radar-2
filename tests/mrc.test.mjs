@@ -206,3 +206,34 @@ test('Sổ dự báo cộng dồn: đúng hướng, Brier so với M1, vùng 80%
   assert.match(ledgerIdleLine(undefined), /Chưa có dự báo trực tiếp nào tới hạn/, 'bundle cũ');
   assert.deepEqual(ledgerTally({}, null)['1m'], { n: 0, hit: 0, brier: null, brierM1: null, inBand: 0, firstFd: null, lastFd: null, lastScored: null, nextDue: null });
 });
+
+test('Tài sản trễ phiên so với tài sản cùng lịch giao dịch: báo trong qa.issues và qa.lagging', async () => {
+  const { qaNotice, lagCheck, usBondOnlyHoliday } = await import('../tools/mrc.mjs');
+  const A = (id, name, d) => ({ id, name, d });
+  // 15/12/2026 (thứ Ba): S&P 500 có 14/12, Nasdaq còn 11/12; Brent 11/12, vàng có giá thứ Bảy 12/12 và thứ Hai 14/12
+  const assets = [
+    A('spx', 'S&P 500', ['2026-12-10', '2026-12-11', '2026-12-14']),
+    A('ndq', 'Nasdaq Composite', ['2026-12-10', '2026-12-11']),
+    A('vix', 'VIX', ['2026-12-11', '2026-12-14']),
+    A('gold', 'Vàng', ['2026-12-11', '2026-12-12', '2026-12-14']),
+    A('brent', 'Dầu Brent', ['2026-12-10', '2026-12-11']),
+    A('dxy', 'DXY', ['2026-12-11', '2026-12-12']),
+    A('btc', 'BTC', ['2026-12-13', '2026-12-14']),
+    A('eth', 'ETH', ['2026-12-13', '2026-12-14']),
+  ];
+  const lag = lagCheck(assets);
+  assert.deepEqual(lag.map((x) => [x.id, x.peer, x.sessions]), [['ndq', 'spx', 1], ['brent', 'gold', 1], ['dxy', 'gold', 1]]);
+  assert.equal(lagCheck([A('gold', 'Vàng', ['2026-12-18', '2026-12-19', '2026-12-20']), A('brent', 'Dầu Brent', ['2026-12-18'])]).length, 0, 'giá cuối tuần không tính là phiên');
+  // Veterans Day 11/11/2026 (thứ Tư): trái phiếu nghỉ, chứng khoán mở → lợi suất 10 năm không bị báo
+  assert.equal(usBondOnlyHoliday('2026-11-11'), true);
+  assert.equal(usBondOnlyHoliday('2026-10-12'), true);
+  assert.equal(usBondOnlyHoliday('2026-12-14'), false);
+  const bond = [A('spx', 'S&P 500', ['2026-11-10', '2026-11-11']), A('ust10y', 'Lợi suất 10 năm Mỹ', ['2026-11-10'])];
+  assert.equal(lagCheck(bond).length, 0);
+  assert.equal(lagCheck([A('spx', 'S&P 500', ['2026-11-10', '2026-11-11', '2026-11-12']), A('ust10y', 'Lợi suất 10 năm Mỹ', ['2026-11-10'])])[0].sessions, 1);
+  const n = qaNotice({ issues: ['x: lỗi'], series: [] }, [], assets);
+  assert.equal(n.issues[0], 'Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 11/12, S&P 500 đã có 14/12)');
+  assert.equal(n.issues.at(-1), 'x: lỗi');
+  assert.equal(n.lagging.length, 3);
+  assert.equal(qaNotice({ issues: [] }, []).lagging, undefined, 'không truyền giá thì giữ hành vi cũ');
+});

@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "version": "2.9.0",
+ "date": "2026-12-24",
+ "createdAt": "2026-12-23T22:18:27Z",
+ "kind": "data",
+ "title": "Báo ngay tài sản nào còn dùng giá cũ hơn các tài sản cùng thị trường",
+ "summary": "Mỗi sáng app so phiên cuối của từng tài sản với các tài sản cùng lịch giao dịch; tài sản nào trễ từ 1 phiên trở lên được nêu trong Chất lượng số liệu, Nhật ký và tin nhắn sáng.",
+ "story": "Giờ anh có thể biết ngay sáng đó dự báo Brent, Nasdaq hay lợi suất 10 năm có đang dựa trên giá của phiên trước nữa không, thay vì phải tự so ngày trong bảng.",
+ "changes": [
+  "Bốn nhóm cùng lịch: tiền mã hóa; chứng khoán Mỹ (S&P 500, Nasdaq, VIX); lợi suất 10 năm Mỹ so với chứng khoán Mỹ; vàng, Brent, DXY.",
+  "Tài sản trễ có một dòng trong Chất lượng số liệu (Tổng quan, Nhật ký) và trong tin nhắn sáng, ví dụ \"Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 21/12, Vàng đã có 22/12)\".",
+  "Bảng chuỗi giá ở Nhật ký gắn nhãn \"trễ N phiên\" cạnh ngày phiên mới nhất.",
+  "Không báo giả: bỏ giá thứ Bảy, Chủ nhật của CNBC và ngày trái phiếu Mỹ nghỉ riêng (Columbus Day, Veterans Day)."
+ ],
+ "why": "Dự báo dùng giá đóng cửa gần nhất; khi một nguồn trễ, xác suất của tài sản đó dựa trên giá cũ mà trước đây không ai nói.",
+ "where": [
+  {
+   "label": "Tổng quan, thẻ Chất lượng số liệu",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Nhật ký, bảng chuỗi giá",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Sáng 14–23/12 có tài sản trễ phiên (số liệu lúc 07:41)",
+   "before": "không báo",
+   "after": "8/10 sáng"
+  },
+  {
+   "label": "Lượt trễ: Brent 7, lợi suất 10 năm 3, Nasdaq 2, VIX 2",
+   "before": "0 được báo",
+   "after": "14"
+  },
+  {
+   "label": "Tài sản trễ phiên trên số liệu sáng 24/12",
+   "before": "–",
+   "after": "0"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: chỉ thêm lớp thông báo; so A/B 28/28 mục giống hệt trên số liệu ngày 24/12/2026.",
+ "backlog": "B-005",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}
