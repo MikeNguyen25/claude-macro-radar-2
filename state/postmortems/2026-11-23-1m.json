@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "2026-11-23-1m",
+ "fd": "2026-11-23",
+ "h": "1m",
+ "end": "2026-12-23",
+ "cause": "regime",
+ "causeLabel": "Đổi chế độ thị trường",
+ "assets": [
+  "btc"
+ ],
+ "evidence": [
+  {
+   "a": "btc",
+   "p": 0.547,
+   "y": 0,
+   "ret": -0.262451,
+   "band": [
+    -0.22,
+    -0.0021,
+    0.2158
+   ],
+   "outside": true
+  }
+ ],
+ "lesson": null,
+ "createdAt": "2026-12-24"
+}

@@ -2,7 +2,6 @@
  "schemaVersion": 1,
  "pending": {
   "1m": [
-   "2026-11-22",
    "2026-11-23",
    "2026-11-24",
    "2026-11-25",
@@ -33,7 +32,8 @@
    "2026-12-20",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ],
   "3m": [
    "2026-11-22",
@@ -67,27 +67,28 @@
    "2026-12-20",
    "2026-12-21",
    "2026-12-22",
-   "2026-12-23"
+   "2026-12-23",
+   "2026-12-24"
   ]
  },
  "p7Pending": [
-  "2026-12-17",
   "2026-12-18",
   "2026-12-19",
   "2026-12-20",
   "2026-12-21",
   "2026-12-22",
-  "2026-12-23"
+  "2026-12-23",
+  "2026-12-24"
  ],
  "lastWeekly": "2026-12-20",
  "lastMonthly": "2026-12",
- "version": "2.8.0",
+ "version": "2.9.0",
  "engineVersion": "2.0.0",
  "lastRun": {
-  "date": "2026-12-23",
-  "at": "2026-12-23T00:42:34Z",
-  "ms": 2518,
-  "scored": 11,
+  "date": "2026-12-24",
+  "at": "2026-12-24T00:41:36Z",
+  "ms": 1291,
+  "scored": 25,
   "p7": 0,
   "waiting": 17,
   "weekly": false,
@@ -287,26 +288,36 @@
    "hash": "ea439ac1bc0eb794a474ad148efa29481a42e07782819d70c6ef2fdfcdb89b61",
    "version": "2.8.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-24",
+   "hash": "793504302cc546a58efc6dead56254f0b03a6ba1a2b5f1cde3da640c75d6d7db",
+   "version": "2.9.0",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-21",
-  "btc": "2026-12-22",
-  "doge": "2026-12-22",
-  "eth": "2026-12-22",
-  "gold": "2026-12-22",
-  "ndq": "2026-12-21",
-  "set": "2026-12-22",
-  "sol": "2026-12-22",
-  "spx": "2026-12-21",
-  "sti": "2026-12-22",
-  "trx": "2026-12-22",
-  "usdvnd": "2026-12-22",
-  "ust10y": "2026-12-22",
-  "vni": "2026-12-22"
+  "brent": "2026-12-22",
+  "btc": "2026-12-23",
+  "doge": "2026-12-23",
+  "eth": "2026-12-23",
+  "gold": "2026-12-23",
+  "ndq": "2026-12-22",
+  "set": "2026-12-23",
+  "sol": "2026-12-23",
+  "spx": "2026-12-22",
+  "sti": "2026-12-23",
+  "trx": "2026-12-23",
+  "usdvnd": "2026-12-23",
+  "ust10y": "2026-12-23",
+  "vni": "2026-12-23"
  },
  "qaIssues": [
-  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-22 → 2026-12-22)",
-  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-21 → 2026-12-21)"
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 22/12, Vàng đã có 23/12)",
+  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-23 → 2026-12-23)",
+  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-22 → 2026-12-22)",
+  "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
+  "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
+  "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
  ]
 }
