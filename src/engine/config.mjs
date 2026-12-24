@@ -1,7 +1,7 @@
 // Cấu hình mặc định, hằng số và giới hạn tham số của engine. Mọi hằng số có tên và đơn vị.
 
 /** Version engine (theo version app). */
-export const ENGINE_VERSION = '2.0.0';
+export const ENGINE_VERSION = '2.10.0';
 /** Version schema của doc DB và file dữ liệu. */
 export const SCHEMA_VERSION = 1;
 

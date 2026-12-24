@@ -1,0 +1,54 @@
+{
+ "schemaVersion": 1,
+ "version": "2.10.0",
+ "date": "2026-12-25",
+ "createdAt": "2026-12-24T22:17:17Z",
+ "kind": "model",
+ "title": "Phép thử mới: xu hướng đo theo độ biến động của chính kỳ đó",
+ "summary": "Mô hình có thêm hai thước đo xu hướng 3 và 12 tháng chia cho độ biến động thực của cùng kỳ. Mặc định chưa dùng; phép thử exp-u20261225-1 sẽ được kiểm định ở lần chạy Chủ nhật 27/12.",
+ "story": "Giờ anh có thể xem ở Nhật ký, mục Phép thử, giả thuyết exp-u20261225-1 đang chờ kiểm định: sau Chủ nhật 27/12 anh biết xu hướng đo theo độ biến động cùng kỳ có giúp M2 dự báo tốt hơn không.",
+ "changes": [
+  "Đặc trưng mới r3v, r12v: lợi suất 3 và 12 tháng chia độ biến động thực trong chính 3, 12 tháng đó (bản cũ chia độ biến động 252 phiên cuối).",
+  "Phép thử exp-u20261225-1 đã ghi ở trạng thái Chờ kiểm định: M2 dùng r1, r3v, r12v và khoảng cách tới trung bình 200 phiên.",
+  "Chạy thử cục bộ trên số liệu hiện có: BSS 1 tháng của M2 nhích lên ở 4/5 nhóm (giảm ở chứng khoán Mỹ); mức chênh rất nhỏ nên chưa chắc qua cửa.",
+  "Kiểm thử mới: công thức tính tay, mặc định tắt, cắt giá sau ngày D không đổi đặc trưng."
+ ],
+ "why": "Trong giai đoạn sóng gió, cùng một mức tăng có ý nghĩa khác giai đoạn êm; kiểm định cho biết cách đo này có đáng thay cách cũ hay không, thay vì đoán.",
+ "where": [
+  {
+   "label": "Nhật ký, mục Phép thử",
+   "route": "nhat-ky"
+  },
+  {
+   "label": "Phương pháp",
+   "route": "phuong-phap"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "BSS 1 tháng của M2, nhóm hàng hóa và tỷ giá (chạy thử cục bộ)",
+   "before": "0,01943",
+   "after": "0,01985"
+  },
+  {
+   "label": "BSS 1 tháng của M2, nhóm Việt Nam (chạy thử cục bộ)",
+   "before": "0,03525",
+   "after": "0,03546"
+  },
+  {
+   "label": "BSS 1 tháng của M2, nhóm chứng khoán Mỹ (chạy thử cục bộ)",
+   "before": "−0,00380",
+   "after": "−0,00469"
+  },
+  {
+   "label": "Chạy thử runExperiment cục bộ (cấu hình mặc định)",
+   "before": "–",
+   "after": "trượt cửa"
+  }
+ ],
+ "forecastImpact": "experiment",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 25/12/2026. Đặc trưng mới chỉ được dùng nếu phép thử qua cửa kiểm định, chạy song song rồi lên ngôi ở quyết định đầu tháng.",
+ "experiment": "exp-u20261225-1",
+ "backlog": "B-007",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

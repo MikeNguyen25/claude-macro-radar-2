@@ -39,8 +39,8 @@ export function idxAt(A, day) {
 /**
  * Đặc trưng giá của tài sản tại ngày D. Biến động chuẩn hóa theo độ biến động mỗi quan sát.
  * @param {import('./data.mjs').Asset} A @param {number} day
- * @returns {null|{i:number, px:number, pxDate:string, r1:number, r3:number, r12:number, dsma:number,
- *   volRatio:number, sObs:number, muObs:number, obsPerDay:number}}
+ * @returns {null|{i:number, px:number, pxDate:string, r1:number, r3:number, r12:number, r3v:number, r12v:number,
+ *   dsma:number, volRatio:number, sObs:number, muObs:number, obsPerDay:number}}
  */
 export function assetFeatures(A, day) {
   const i = idxAt(A, day);
@@ -56,6 +56,14 @@ export function assetFeatures(A, day) {
     const j = idxAt(A, day - k);
     if (j < 0 || j >= i) return 0;
     return chg(j) / (sObs * Math.sqrt(Math.max(i - j, 1)));
+  };
+  // biến thể r3v, r12v: chia cho độ biến động thực của chính kỳ đó (không phải của 252 quan sát cuối);
+  // mặc định không mô hình nào dùng, chỉ để kiểm định qua phép thử
+  const scaledOwn = (k) => {
+    const j = idxAt(A, day - k);
+    if (j < 0 || j >= i) return 0;
+    const s = rangeStd(A.ret, j + 1, i);
+    return s > 0 ? chg(j) / (s * Math.sqrt(i - j)) : 0;
   };
   // giá so với trung bình 10 điểm cuối tháng gần nhất đã khép (tháng hiện tại chưa hết thì không tính,
   // kể cả khi số liệu dừng giữa tháng: như vậy kết quả không phụ thuộc số liệu sau ngày D)
@@ -74,7 +82,7 @@ export function assetFeatures(A, day) {
   const s756 = rangeStd(A.ret, i - 755, i);
   return {
     i, px, pxDate: A.dates[i],
-    r1: scaled(30), r3: scaled(91), r12: scaled(365), dsma,
+    r1: scaled(30), r3: scaled(91), r12: scaled(365), r3v: scaledOwn(91), r12v: scaledOwn(365), dsma,
     volRatio: s63 > 0 && s756 > 0 ? Math.log(s63 / s756) : 0,
     sObs, muObs: isPrice ? rangeMean(A.ret, i - 755, i) : 0, obsPerDay,
   };

@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-25",
+ "status": "released",
+ "version": "2.10.0",
+ "backlog": "B-007",
+ "title": "Phép thử mới: xu hướng đo theo độ biến động của chính kỳ đó",
+ "reason": null,
+ "updatedAt": "2026-12-24T22:17:17Z",
+ "history": [
+  {
+   "at": "2026-12-24T22:17:17Z",
+   "status": "released",
+   "version": "2.10.0"
+  }
+ ]
+}

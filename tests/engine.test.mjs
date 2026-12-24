@@ -62,3 +62,29 @@ test('tất định: hai lần chạy cùng số liệu cho cùng dự báo', ()
   assert.deepEqual(a.live.items, b.live.items);
   assert.deepEqual(a.cfg.tail, b.cfg.tail);
 });
+
+test('r3v, r12v: chia độ biến động thực cùng kỳ, mặc định tắt, chống nhìn trước', () => {
+  const raw = synthRaw({ phi: 0.2, seed: 5 });
+  const data = prepare(raw);
+  const A = data.forecastAssets[0];
+  const D = toDay('2015-06-30');
+  const f = assetFeatures(A, D);
+  // tính tay: lợi suất log 365 ngày chia (độ lệch chuẩn biến động trong kỳ × căn số quan sát)
+  const idx = (d) => { let k = -1; for (let t = 0; t < A.days.length && A.days[t] <= d; t++) k = t; return k; };
+  const i = idx(D); const j = idx(D - 365);
+  const rs = []; for (let t = j + 1; t <= i; t++) rs.push(A.ret[t]);
+  const m = rs.reduce((a, b) => a + b, 0) / rs.length;
+  const sd = Math.sqrt(Math.max(rs.reduce((a, b) => a + b * b, 0) / rs.length - m * m, 0));
+  const want = Math.log(A.vals[i] / A.vals[j]) / (sd * Math.sqrt(i - j));
+  assert.ok(Math.abs(f.r12v - want) < 1e-9, `r12v ${f.r12v} ≠ ${want}`);
+  assert.ok(Number.isFinite(f.r3v) && f.r3v !== 0);
+  // mặc định không mô hình nào dùng đặc trưng mới
+  for (const [M, names] of Object.entries(DEFAULT_CONFIG.features)) {
+    const flat = Array.isArray(names) ? names : Object.values(names).flat();
+    assert.ok(!flat.includes('r3v') && !flat.includes('r12v'), `${M} dùng đặc trưng mới khi mặc định`);
+  }
+  // cắt giá sau D không đổi r3v, r12v
+  const cut = prepare({ ...raw, assets: raw.assets.map((doc) => { const k = doc.d.filter((d) => d <= '2015-06-30').length; return { ...doc, d: doc.d.slice(0, k), c: doc.c.slice(0, k) }; }) });
+  const g = assetFeatures(cut.forecastAssets.find((x) => x.id === A.id), D);
+  assert.equal(g.r3v, f.r3v); assert.equal(g.r12v, f.r12v);
+});

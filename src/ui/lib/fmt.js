@@ -60,7 +60,7 @@ export const FACTOR = {
   usd: 'đô la Mỹ', curve: 'độ dốc lợi suất', money: 'cung tiền', rates: 'lợi suất trái phiếu', fx: 'tỷ giá',
 };
 const FEAT = {
-  r1: 'Biến động 1 tháng', r3: 'Biến động 3 tháng', r12: 'Biến động 12 tháng', dsma: 'Cách đường trung bình 200 phiên', volRatio: 'Biến động ngắn so với dài',
+  r1: 'Biến động 1 tháng', r3: 'Biến động 3 tháng', r12: 'Biến động 12 tháng', r3v: 'Biến động 3 tháng / độ biến động cùng kỳ', r12v: 'Biến động 12 tháng / độ biến động cùng kỳ', dsma: 'Cách đường trung bình 200 phiên', volRatio: 'Biến động ngắn so với dài',
   'risk.vix': 'VIX (độ lo ngại)', 'risk.nfci': 'Điều kiện tài chính Mỹ', 'risk.credit': 'Chênh lệch tín dụng BAA', 'risk.curve': 'Độ dốc 10 năm − 3 tháng',
 };
 export function featLabel(k) {

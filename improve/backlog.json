@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-23",
+ "updated": "2026-12-25",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -143,7 +143,7 @@
    "title": "Phép thử: xu hướng điều chỉnh theo biến động",
    "kind": "model",
    "priority": 2,
-   "status": "todo",
+   "status": "done",
    "size": "M",
    "story": "Chủ nhật này hệ thống kiểm định thêm một giả thuyết mới về xu hướng (lợi suất chia độ biến động); anh xem kết quả ở Nhật ký, qua cửa thì tự chạy song song.",
    "accept": [
@@ -156,7 +156,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.10.0",
+    "date": "2026-12-25"
+   },
+   "notes": "25/12: chọn thay ứng viên đầu B-005/B-023 (đều loại data, trùng 2 bản gần nhất; phần còn lại của B-023 cần nhiều lượt gọi thử nguồn). Đề xuất dùng cả r3v và r12v vì chạy thử cục bộ thấy M2 nhích lên ở 4/5 nhóm, chỉ r12v thì 3/5 nhưng VN-Index giảm."
   },
   {
    "id": "B-008",
