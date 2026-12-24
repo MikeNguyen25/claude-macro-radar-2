@@ -1,0 +1,25 @@
+{
+ "schemaVersion": 1,
+ "id": "exp-u20261225-1",
+ "title": "Xu hướng chia độ biến động cùng kỳ",
+ "hypothesis": "Chia lợi suất 3 và 12 tháng cho độ biến động thực của chính kỳ đó (r3v, r12v) thay vì độ biến động 252 phiên cuối giúp M2 so sánh xu hướng công bằng hơn giữa giai đoạn êm và giai đoạn sóng gió.",
+ "override": {
+  "features": {
+   "M2": [
+    "r1",
+    "r3v",
+    "r12v",
+    "dsma"
+   ]
+  }
+ },
+ "status": "proposed",
+ "createdAt": "2026-12-25",
+ "source": "đề xuất từ trang",
+ "history": [
+  {
+   "date": "2026-12-25",
+   "status": "proposed"
+  }
+ ]
+}
