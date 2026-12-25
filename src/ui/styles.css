@@ -308,3 +308,10 @@ dialog.news::backdrop { background: rgba(8, 14, 12, 0.45); }
 .corr-win { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
 .corr-win li { display: grid; grid-template-columns: 3.6em 1fr; gap: 10px; align-items: baseline; padding-bottom: 8px; border-bottom: 1px solid var(--line); }
 .corr-v { font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+
+/* Thẻ Tuần này: cột nhãn hẹp; điện thoại thì nhãn nằm trên nội dung */
+.week-card th { width: 11em; vertical-align: top; font-weight: 500; }
+@media (max-width: 560px) {
+  .week-card tr, .week-card th, .week-card td { display: block; width: auto; }
+  .week-card th { padding-bottom: 0; border-bottom: 0; }
+}

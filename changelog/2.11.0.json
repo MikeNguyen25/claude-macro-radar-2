@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "version": "2.11.0",
+ "date": "2026-12-26",
+ "createdAt": "2026-12-25T22:21:14Z",
+ "kind": "insight",
+ "title": "Tóm tắt tuần: thẻ Tuần này và hai dòng tin nhắn sáng Chủ nhật",
+ "summary": "Nhật ký có thẻ Tuần này gom 7 ngày gần nhất: tài sản biến động mạnh nhất, xác suất đổi nhiều nhất, dự báo tới hạn đúng bao nhiêu, phép thử và các bản cập nhật. Sáng Chủ nhật tin nhắn có thêm hai dòng tóm tắt đó.",
+ "story": "Giờ anh có thể mở Nhật ký (hoặc đọc tin nhắn sáng Chủ nhật) là biết cả tuần qua tài sản nào chạy mạnh nhất so với độ biến động thường lệ, xác suất có đổi không, dự báo tới hạn đúng bao nhiêu và tuần này app có những bản cập nhật nào.",
+ "changes": [
+  "Thẻ \"Tuần này\" đầu trang Nhật ký, 5 dòng: biến động mạnh nhất (tính theo số lần độ lệch chuẩn tuần), xác suất đổi nhiều nhất so với dự báo đầu tuần, dự báo tới hạn đúng hướng, phép thử đã kiểm định, bản cập nhật trong tuần.",
+  "Sáng Chủ nhật tin nhắn thêm hai dòng \"Tuần qua\" và \"Trong tuần\" ngay sau dòng có gì mới (vẫn tối đa 12 dòng).",
+  "Khi xác suất gần như không đổi, thẻ và tin nhắn nói rõ \"gần như đứng yên\" kèm mức đổi lớn nhất thay vì để trống.",
+  "Mỗi dự báo tới hạn chỉ đếm một lần dù được chấm lại nhiều ngày, khớp với thẻ Sổ dự báo."
+ ],
+ "why": "Mỗi tuần nhìn lại một lần thay vì ghép 7 tin nhắn rời giúp anh thấy xu hướng của thị trường và của chính công cụ.",
+ "where": [
+  {
+   "label": "Nhật ký, thẻ Tuần này",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Dự báo 1 tháng tới hạn trong tuần 20–26/12, đúng hướng",
+   "before": "–",
+   "after": "20/42"
+  },
+  {
+   "label": "Biến động mạnh nhất tuần 20–26/12",
+   "before": "–",
+   "after": "VN-Index −4,4% (1,8 lần độ lệch chuẩn tuần)"
+  },
+  {
+   "label": "Xác suất đổi lớn nhất so với dự báo 19/12",
+   "before": "–",
+   "after": "0,1 điểm %"
+  },
+  {
+   "label": "bundle.json tăng thêm",
+   "before": "–",
+   "after": "khoảng 1,2 KB"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 26/12/2026. Tóm tắt tuần chỉ để hiển thị, không vào mô hình.",
+ "backlog": "B-010",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

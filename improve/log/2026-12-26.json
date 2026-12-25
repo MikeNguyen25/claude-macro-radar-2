@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-26",
+ "status": "released",
+ "version": "2.11.0",
+ "backlog": "B-010",
+ "title": "Tóm tắt tuần: thẻ Tuần này và hai dòng tin nhắn sáng Chủ nhật",
+ "reason": null,
+ "updatedAt": "2026-12-25T22:21:14Z",
+ "history": [
+  {
+   "at": "2026-12-25T22:21:14Z",
+   "status": "released",
+   "version": "2.11.0"
+  }
+ ]
+}

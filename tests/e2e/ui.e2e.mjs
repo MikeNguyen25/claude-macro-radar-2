@@ -115,6 +115,15 @@ try {
       const txt = await page.locator('.ledger-result').first().textContent();
       if (!/khớp/.test(txt) || /không/.test(txt)) fail(`${tag}: kiểm hash sổ dự báo: ${txt}`);
     } else fail(`${tag}: không có nút kiểm sổ dự báo`);
+    // Thẻ Tuần này: có khi bundle có week, đủ 5 dòng, không mục nào để trống
+    const week = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.week || null).catch(() => null));
+    if (week) {
+      const rows = await page.locator('#week tbody tr').count();
+      if (rows !== 5) fail(`${tag}: thẻ Tuần này có ${rows} dòng, cần 5`);
+      const wt = await page.locator('#week').innerText();
+      if (week.moves?.length && !wt.includes(week.moves[0].name.split(' ')[0])) fail(`${tag}: thẻ Tuần này thiếu tài sản biến động mạnh nhất`);
+      if (/undefined|NaN/.test(wt)) fail(`${tag}: thẻ Tuần này có undefined/NaN`);
+    }
     // Tài sản trễ phiên so với tài sản cùng lịch: nhãn "trễ N phiên" trong bảng Chất lượng số liệu
     const qaLag = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.lagging || []).catch(() => []));
     if (qaLag.length) {

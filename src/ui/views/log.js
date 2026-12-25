@@ -164,9 +164,28 @@ async function verify(date, rerender) {
   rerender();
 }
 
+/** Thẻ Tuần này: tóm tắt 7 ngày (c.week; bundle cũ không có thì ẩn). Bản cập nhật trong tuần lấy từ week.releases hoặc nhật ký. */
+function weekCard(c) {
+  const w = c.week;
+  if (!w) return '';
+  const start = F.dayIso(F.dayNum(w.from) + 1);
+  const rel = w.releases || releases().filter((r) => r.source === 'release' && r.date > w.from && r.date <= w.to);
+  const sc = Object.entries(w.scored || {}).filter(([, t]) => t.n);
+  return h`<section class="card week-card" id="week" aria-labelledby="t-week"><header><h2 id="t-week">Tuần này</h2><span class="note">${F.dshort(start)}–${F.date(w.to)}</span></header>
+    <div class="table-wrap"><table><tbody>
+      <tr><th scope="row">Biến động mạnh nhất</th><td>${w.moves?.length ? w.moves.map((m, i) => h`${i ? ', ' : ''}<b>${byId(m.id)?.name || m.name}</b> ${F.change(m.ch, m)} <span class="muted">(${F.num(m.z, 1)} lần độ lệch chuẩn tuần)</span>`) : h`<span class="muted">Chưa đủ số liệu.</span>`}</td></tr>
+      <tr><th scope="row">Xác suất đổi nhiều nhất</th><td>${w.probs?.length ? w.probs.map((x, i) => h`${i ? ', ' : ''}<b>${byId(x.a)?.name || x.a}</b> ${F.HZ[x.h]} ${F.pp(x.d)} <span class="muted">(còn ${F.pct(x.p, 1)})</span>`) : h`<span class="muted">${w.base ? 'Không mục nào đổi' : 'Chưa có dự báo trong tuần để so'}.</span>`}${w.probs?.length && Math.abs(w.probs[0].d) < 0.01 ? h` <span class="muted">· gần như đứng yên, chưa mục nào đổi tới 1 điểm %</span>` : ''}${w.base ? h` <span class="muted">(so với dự báo ${F.dshort(w.base)})</span>` : ''}</td></tr>
+      <tr><th scope="row">Dự báo tới hạn</th><td>${sc.length ? sc.map(([hz, t], i) => h`${i ? '; ' : ''}${F.HZ[hz]}: đúng hướng <b>${t.hit}/${t.n}</b>`) : h`<span class="muted">Chưa dự báo thật nào tới hạn trong tuần.</span>`}</td></tr>
+      <tr><th scope="row">Phép thử</th><td>${w.exps?.length ? w.exps.map((e, i) => h`${i ? '; ' : ''}${e.id} ${statusChip(e.status)}`) : h`<span class="muted">Không phép thử nào được kiểm định trong tuần.</span>`}</td></tr>
+      <tr><th scope="row">Bản cập nhật</th><td>${rel.length ? rel.map((r) => h`<div><span class="mono">v${r.version}</span> ${r.title}</div>`) : h`<span class="muted">Không có.</span>`}</td></tr>
+    </tbody></table></div>
+    <p class="note">Tóm tắt 7 ngày gần nhất, chỉ để xem lại; sáng Chủ nhật tin nhắn có hai dòng tóm tắt này. Không khuyến nghị mua bán.</p>
+  </section>`;
+}
+
 export function render() {
   const c = S.core;
-  return h`<div class="grid-2">${versionsCard(c)}${experimentsCard(c)}</div><div class="grid-2">${postmortemCard(c)}${reviewsCard(c) || qaCard(c)}</div>${reviewsCard(c) ? qaCard(c) : ''}${ledgerCard(c)}${downloadsCard()}
+  return h`${weekCard(c)}<div class="grid-2">${versionsCard(c)}${experimentsCard(c)}</div><div class="grid-2">${postmortemCard(c)}${reviewsCard(c) || qaCard(c)}</div>${reviewsCard(c) ? qaCard(c) : ''}${ledgerCard(c)}${downloadsCard()}
     <p class="note">Mô hình: ${['M1', 'M2', 'M3', 'M4', 'M5'].map((M) => `${M} ${modelName(M)}`).join(', ')}.</p>`;
 }
 

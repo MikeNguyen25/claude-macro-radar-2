@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-25",
+ "updated": "2026-12-26",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -214,7 +214,7 @@
    "title": "Tóm tắt tuần trong tin nhắn và Nhật ký ngày Chủ nhật",
    "kind": "insight",
    "priority": 3,
-   "status": "todo",
+   "status": "done",
    "size": "S",
    "story": "Sáng Chủ nhật anh nhận bản tóm tắt tuần: tài sản biến động mạnh nhất, xác suất đổi nhiều nhất, phép thử tuần này, dự báo tới hạn đúng sai, các bản cập nhật trong tuần.",
    "accept": [
@@ -228,7 +228,11 @@
    ],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.11.0",
+    "date": "2026-12-26"
+   },
+   "notes": "26/12: chọn thay ứng viên đầu của pick (B-005, loại số liệu như bản 24/12; phần còn lại chỉ là ghi ngày giá trong release) vì mai là Chủ nhật: Mike nhận tóm tắt tuần ngay sáng 27/12, và tránh lặp loại việc."
   },
   {
    "id": "B-011",

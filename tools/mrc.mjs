@@ -549,6 +549,93 @@ export function forecastChanges(items, S, today, kinds = {}) {
 }
 
 /**
+ * Tóm tắt 7 ngày gần nhất (từ ngày today−7 tới today), chỉ để hiển thị, không vào mô hình:
+ * - moves: 3 tài sản biến động mạnh nhất trong tuần, đo bằng tổng biến động các phiên trong tuần chia độ lệch chuẩn
+ *   ngày (252 phiên trước đó) nhân căn số phiên; ch là % (giá) hoặc hiệu số (lợi suất).
+ * - probs: 3 mục xác suất tăng của nhà vô địch đổi nhiều nhất so với dự báo cũ nhất trong tuần (bỏ mục đổi dưới 0,05 điểm %).
+ * - scored: dự báo thật tới hạn được chấm trong tuần, theo kỳ hạn (số mục, đúng hướng).
+ * - exps: phép thử được kiểm định trong tuần. releases do lệnh ai thêm (cần changelog).
+ * @param {{data:{forecastAssets:object[]}, live:{items:object[]}}} run @param {object} S các doc state @param {string} today
+ */
+export function weekSummary(run, S, today) {
+  const T = E.toDay(today);
+  const from = E.fromDay(T - 7);
+  const moves = [];
+  for (const A of run.data.forecastAssets || []) {
+    const k = A.vals.length;
+    let j = k - 1;
+    while (j > 0 && A.dates[j] > from) j--;
+    if (j >= k - 1 || j < 253) continue;
+    let s = 0; let m = 0; let w = 0;
+    for (let i = j - 252; i <= j; i++) if (Number.isFinite(A.ret[i])) { s += A.ret[i] ** 2; m++; }
+    for (let i = j + 1; i < k; i++) if (Number.isFinite(A.ret[i])) w += A.ret[i];
+    const sd = Math.sqrt(s / Math.max(m, 1)) * Math.sqrt(k - 1 - j);
+    const ch = A.kind === 'price' ? A.vals[k - 1] / A.vals[j] - 1 : A.vals[k - 1] - A.vals[j];
+    moves.push({ id: A.id, name: A.name, kind: A.kind, from: A.dates[j], to: A.dates[k - 1], ch: r4(ch), z: sd > 0 ? r4(Math.abs(w) / sd) : 0 });
+  }
+  moves.sort((a, b) => b.z - a.z || a.id.localeCompare(b.id));
+  const baseKey = Object.keys(S).filter((key) => key.startsWith('forecasts/') && key.slice(10) >= from && key.slice(10) < today).sort()[0];
+  const probs = [];
+  if (baseKey) {
+    const byKey = new Map((S[baseKey].items || []).map((it) => [`${it.a}|${it.h}`, it]));
+    for (const it of run.live.items || []) {
+      const o = byKey.get(`${it.a}|${it.h}`);
+      const p0 = o ? o.m?.[o.champ] : null;
+      if (Number.isFinite(p0) && Number.isFinite(it.pc) && Math.abs(it.pc - p0) >= 0.0005) probs.push({ a: it.a, h: it.h, p: r4(it.pc), p0: r4(p0), d: r4(it.pc - p0) });
+    }
+    probs.sort((x, y) => Math.abs(y.d) - Math.abs(x.d) || x.a.localeCompare(y.a) || x.h.localeCompare(y.h));
+  }
+  const scored = {};
+  const seen = new Set(); // một dự báo (ngày × tài sản × kỳ hạn) chỉ tính một lần, như ledgerTally
+  for (const [key, doc] of Object.entries(S).sort(([a], [b]) => a.localeCompare(b))) {
+    if (!key.startsWith('scores/') || !doc?.date || doc.date <= from || doc.date > today || !Array.isArray(doc.matured)) continue;
+    for (const x of doc.matured) {
+      const p = x.models?.[x.champ]?.p ?? x.models?.M1?.p;
+      const id = `${x.fd}|${x.a}|${x.h}`;
+      if (!Number.isFinite(p) || seen.has(id)) continue;
+      seen.add(id);
+      const t = (scored[x.h] ??= { n: 0, hit: 0 });
+      t.n += 1;
+      if ((p > 0.5) === (x.y === 1)) t.hit += 1;
+    }
+  }
+  const exps = Object.entries(S).filter(([key, e]) => key.startsWith('experiments/') && e?.testedAt && e.testedAt > from && e.testedAt <= today)
+    .map(([, e]) => ({ id: e.id, title: e.title, status: e.status })).sort((a, b) => a.id.localeCompare(b.id));
+  return { from, to: today, base: baseKey ? baseKey.slice(10) : null, moves: moves.slice(0, 3), probs: probs.slice(0, 3), scored, exps };
+}
+
+/** Bản cập nhật mã ra trong tuần của tóm tắt (ngày > from), mới nhất trước. */
+export function weekReleases(changelog, from, today) {
+  return (changelog?.releases || []).filter((r) => r.source === 'release' && r.date > from && r.date <= today)
+    .map((r) => ({ version: r.version, date: r.date, kind: r.kind, title: r.title }));
+}
+
+/** Hai dòng tóm tắt tuần cho tin nhắn Chủ nhật (null khi thiếu week). */
+export function weekLines(week, names) {
+  if (!week) return [];
+  const pp = (d) => `${d >= 0 ? '+' : '−'}${(Math.abs(d) * 100).toFixed(1).replace('.', ',')} điểm %`;
+  const mv = (m) => `${names[m.id] || m.name} ${m.ch >= 0 ? '+' : '−'}${m.kind === 'yield' ? `${Math.round(Math.abs(m.ch) * 100)} điểm cơ bản` : fmtPct(Math.abs(m.ch), 1)}`;
+  const parts = [];
+  if (week.moves?.length) parts.push(`biến động mạnh nhất ${week.moves.map(mv).join(', ')}`);
+  const pr = (x) => `${names[x.a] || x.a} ${x.h === '1m' ? '1 tháng' : '3 tháng'} ${pp(x.d)}`;
+  const big = (week.probs || []).filter((x) => Math.abs(x.d) >= 0.01);
+  if (big.length) parts.push(`xác suất đổi nhiều nhất ${big.map(pr).join(', ')}`);
+  else if (week.probs?.length) parts.push(`xác suất gần như đứng yên (đổi lớn nhất ${pr(week.probs[0])})`);
+  else if (week.base) parts.push('xác suất không đổi');
+  const L = [`Tuần qua (${viDate(E.fromDay(E.toDay(week.from) + 1))}–${viDate(week.to)}): ${parts.join('; ') || 'chưa đủ số liệu'}.`];
+  const sc = Object.entries(week.scored || {}).filter(([, t]) => t.n).map(([h, t]) => `${h === '1m' ? '1 tháng' : '3 tháng'} đúng hướng ${t.hit}/${t.n}`);
+  const ex = week.exps || [];
+  const rel = week.releases || [];
+  const b = [
+    sc.length ? `dự báo tới hạn ${sc.join(', ')}` : 'chưa dự báo thật nào tới hạn',
+    ex.length ? `${ex.length} phép thử (${ex.filter((e) => e.status === 'shadow').length} qua cửa)` : null,
+    rel.length ? `${rel.length} bản cập nhật (v${rel[rel.length - 1].version}–v${rel[0].version})` : null,
+  ].filter(Boolean);
+  L.push(`Trong tuần: ${b.join('; ')}.`);
+  return L;
+}
+
+/**
  * Chuỗi xác suất tăng của nhà vô địch theo ngày, lấy từ sổ dự báo (state/forecasts) và dự báo hôm nay.
  * Dạng gọn: d là danh sách ngày, p[tài sản][kỳ hạn] là xác suất theo phần nghìn (số nguyên), null khi ngày đó không có.
  * Giữ tối đa `keep` ngày gần nhất để bundle không phình (28 mục × 100 ngày ≈ 14 KB).
@@ -668,6 +755,7 @@ export function buildSite(run, ctx) {
   core.moves = topMoves(run);
   core.changes = forecastChanges(run.live.items, S, today, Object.fromEntries(run.data.forecastAssets.map((A) => [A.id, A.kind])));
   core.probHist = probHistory(run.live.items, S, today);
+  core.week = weekSummary(run, S, today);
   core.runNotes = { notes: ctx.notes || [], errors: ctx.errors || [], versionEvents: ctx.versionEvents || [] };
   core.ai = null;
   core.aiScores = null;
@@ -834,6 +922,7 @@ export function aiLayer(o) {
   const changelog = buildChangelog({ root: o.root || ROOT, stateDir: o.state || 'state', status: S['meta/status'] || null, today, generatedAt: createdAt });
   core.releases = releaseBrief(changelog);
   core.appVersion = changelog.current || core.version;
+  if (core.week) core.week.releases = weekReleases(changelog, core.week.from, today);
   latest.ai = ai ? { label: 'AI, chưa kiểm chứng', headline: ai.headline, regime: ai.regime, live: aiLive.all,
     assets: ai.assets.map((a) => ({ id: a.id, prob_up: a.prob_up, view: a.view, confidence: a.confidence })) } : null;
   latest.fields = { ...latest.fields, ai: 'Nhận định của Claude (M6): xác suất tăng 30 ngày, quan điểm, độ tự tin. Chỉ để tham khảo cho tới khi kỹ năng trực tiếp so với M1 đạt cửa kiểm chứng (live.badge).' };
@@ -942,6 +1031,7 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
   L.push(`macro-radar 2 · ${viDate(today)}/${today.slice(0, 4)} · v${maxVersion(core.version, changelog?.current || []) || core.version}`);
   const rl = releaseLine(changelog, today);
   if (rl) L.push(rl);
+  if (weekday(today) === 0) L.push(...weekLines(core.week, names));
   if (core.moves?.length) L.push(`Phiên gần nhất: ${core.moves.map((m) => `${m.name} ${m.ch >= 0 ? '+' : '−'}${m.kind === 'yield' ? `${Math.round(Math.abs(m.ch) * 100)} điểm cơ bản` : fmtPct(Math.abs(m.ch), 1)}`).join(', ')}.`);
   const us = core.regime.regions.us;
   L.push(`Kịch bản: Mỹ ${us.label.charAt(0).toLowerCase()}${us.label.slice(1)}; tâm lý thị trường ${core.regime.risk.label.toLowerCase()}.`);

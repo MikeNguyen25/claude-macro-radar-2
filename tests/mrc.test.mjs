@@ -237,3 +237,55 @@ test('Tài sản trễ phiên so với tài sản cùng lịch giao dịch: báo
   assert.equal(n.lagging.length, 3);
   assert.equal(qaNotice({ issues: [] }, []).lagging, undefined, 'không truyền giá thì giữ hành vi cũ');
 });
+
+test('Tóm tắt tuần: biến động tuần, xác suất đổi so với dự báo đầu tuần, chấm, phép thử, dòng tin nhắn', async () => {
+  const { weekSummary, weekLines, weekReleases } = await import('../tools/mrc.mjs');
+  // 300 phiên ngày làm việc tới 2026-12-25; biến động ngày ±1% xen kẽ, tuần cuối tăng đều 1%/phiên.
+  const dates = [];
+  for (let t = Date.parse('2026-12-25T00:00:00Z'); dates.length < 300; t -= 864e5) {
+    const wd = new Date(t).getUTCDay();
+    if (wd !== 0 && wd !== 6) dates.unshift(new Date(t).toISOString().slice(0, 10));
+  }
+  const mk = (id, kind, step) => {
+    const vals = [100];
+    for (let i = 1; i < dates.length; i++) vals.push(dates[i] > '2026-12-19' ? (kind === 'price' ? vals[i - 1] * (1 + step) : vals[i - 1] + step) : (kind === 'price' ? vals[i - 1] * (i % 2 ? 1.01 : 1 / 1.01) : vals[i - 1] + (i % 2 ? 0.01 : -0.01)));
+    const ret = vals.map((v, i) => (i ? (kind === 'price' ? Math.log(v / vals[i - 1]) : v - vals[i - 1]) : NaN));
+    return { id, name: id.toUpperCase(), kind, dates, vals, ret };
+  };
+  const run = { data: { forecastAssets: [mk('gold', 'price', 0.01), mk('btc', 'price', 0.001), mk('ust10y', 'yield', 0.05)] },
+    live: { items: [{ a: 'gold', h: '1m', pc: 0.6 }, { a: 'btc', h: '1m', pc: 0.505 }, { a: 'ust10y', h: '3m', pc: 0.4 }] } };
+  const S = {
+    'forecasts/2026-12-18': { date: '2026-12-18', items: [{ a: 'gold', h: '1m', m: { M1: 0.1 }, champ: 'M1' }] },
+    'forecasts/2026-12-19': { date: '2026-12-19', items: [{ a: 'gold', h: '1m', m: { M1: 0.5, M5: 0.52 }, champ: 'M5' }, { a: 'btc', h: '1m', m: { M1: 0.5 }, champ: 'M1' }, { a: 'ust10y', h: '3m', m: { M1: 0.45 }, champ: 'M1' }] },
+    'forecasts/2026-12-26': { date: '2026-12-26', items: [] },
+    'scores/2026-12-19': { date: '2026-12-19', matured: [{ h: '1m', champ: 'M1', y: 1, models: { M1: { p: 0.9 } } }] },
+    'scores/2026-12-22': { date: '2026-12-22', matured: [{ fd: '2026-11-22', a: 'gold', h: '1m', champ: 'M5', y: 1, models: { M5: { p: 0.6 } } }, { fd: '2026-11-22', a: 'btc', h: '1m', champ: 'M1', y: 1, models: { M1: { p: 0.4 } } }] },
+    'scores/2026-12-23': { date: '2026-12-23', matured: [{ fd: '2026-11-22', a: 'gold', h: '1m', champ: 'M5', y: 1, models: { M5: { p: 0.6 } } }] },
+    'experiments/exp-007': { id: 'exp-007', title: 'Thử', status: 'shadow', testedAt: '2026-12-20' },
+    'experiments/exp-001': { id: 'exp-001', title: 'Cũ', status: 'rejected', testedAt: '2026-11-22' },
+  };
+  const w = weekSummary(run, S, '2026-12-26');
+  assert.equal(w.from, '2026-12-19');
+  assert.equal(w.base, '2026-12-19', 'so với dự báo cũ nhất trong tuần, bỏ ngày trước tuần và chính hôm nay');
+  assert.equal(w.moves[0].id, 'ust10y');
+  assert.equal(w.moves[0].from, '2026-12-18', 'phiên cuối trước tuần (19/12 là thứ Bảy)');
+  assert.equal(w.moves[0].ch, 0.25, 'lợi suất: hiệu số 5 phiên × 0,05');
+  assert.equal(w.moves.find((m) => m.id === 'gold').ch, 0.051, 'giá: % thay đổi trong tuần');
+  assert.deepEqual(w.probs.map((x) => [x.a, x.d]), [['gold', 0.08], ['ust10y', -0.05], ['btc', 0.005]], 'xác suất nhà vô địch, xếp theo độ lớn');
+  assert.deepEqual(w.scored, { '1m': { n: 2, hit: 1 } }, 'chỉ doc chấm sau ngày bắt đầu tuần; chấm lại cùng dự báo không tính hai lần');
+  assert.deepEqual(w.exps.map((e) => e.id), ['exp-007']);
+  w.releases = weekReleases({ releases: [{ source: 'release', version: '2.11.0', date: '2026-12-26', title: 'a' }, { source: 'runner', version: '2.10.1', date: '2026-12-24' },
+    { source: 'release', version: '2.10.0', date: '2026-12-25', title: 'b' }, { source: 'release', version: '2.5.0', date: '2026-12-19', title: 'c' }] }, w.from, '2026-12-26');
+  assert.deepEqual(w.releases.map((r) => r.version), ['2.11.0', '2.10.0']);
+  const L = weekLines(w, { gold: 'Vàng', ust10y: 'Lợi suất 10 năm' });
+  assert.equal(L.length, 2);
+  assert.match(L[0], /^Tuần qua \(20\/12–26\/12\): biến động mạnh nhất Lợi suất 10 năm \+25 điểm cơ bản/);
+  assert.match(L[0], /xác suất đổi nhiều nhất Vàng 1 tháng \+8,0 điểm %, Lợi suất 10 năm 3 tháng −5,0 điểm %\.$/);
+  assert.equal(L[1], 'Trong tuần: dự báo tới hạn 1 tháng đúng hướng 1/2; 1 phép thử (1 qua cửa); 2 bản cập nhật (v2.10.0–v2.11.0).');
+  assert.deepEqual(weekLines(undefined, {}), [], 'bundle cũ: không có dòng');
+  const calm = weekLines({ ...w, probs: [{ a: 'btc', h: '1m', d: -0.0012 }] }, { btc: 'Bitcoin' });
+  assert.match(calm[0], /xác suất gần như đứng yên \(đổi lớn nhất Bitcoin 1 tháng −0,1 điểm %\)\.$/);
+  const empty = weekSummary({ data: { forecastAssets: [] }, live: { items: [] } }, {}, '2026-12-26');
+  assert.equal(empty.base, null);
+  assert.match(weekLines(empty, {})[1], /chưa dự báo thật nào tới hạn/);
+});
