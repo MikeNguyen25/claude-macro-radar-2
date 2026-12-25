@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "2026-11-24-1m",
+ "fd": "2026-11-24",
+ "h": "1m",
+ "end": "2026-12-24",
+ "cause": "regime",
+ "causeLabel": "Đổi chế độ thị trường",
+ "assets": [
+  "btc",
+  "vni"
+ ],
+ "evidence": [
+  {
+   "a": "btc",
+   "p": 0.547,
+   "y": 0,
+   "ret": -0.218826,
+   "band": [
+    -0.2139,
+    -0.0026,
+    0.2087
+   ],
+   "outside": true
+  },
+  {
+   "a": "vni",
+   "p": 0.536,
+   "y": 0,
+   "ret": -0.077162,
+   "band": [
+    -0.0683,
+    0.0061,
+    0.0805
+   ],
+   "outside": true
+  }
+ ],
+ "lesson": null,
+ "createdAt": "2026-12-25"
+}
