@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "2026-11-25-1m",
+ "fd": "2026-11-25",
+ "h": "1m",
+ "end": "2026-12-25",
+ "cause": "regime",
+ "causeLabel": "Đổi chế độ thị trường",
+ "assets": [
+  "vni"
+ ],
+ "evidence": [
+  {
+   "a": "vni",
+   "p": 0.536,
+   "y": 0,
+   "ret": -0.075871,
+   "band": [
+    -0.0682,
+    0.006,
+    0.0803
+   ],
+   "outside": true
+  }
+ ],
+ "lesson": null,
+ "createdAt": "2026-12-26"
+}

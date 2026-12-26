@@ -2,7 +2,6 @@
  "schemaVersion": 1,
  "pending": {
   "1m": [
-   "2026-11-24",
    "2026-11-25",
    "2026-11-26",
    "2026-11-27",
@@ -33,7 +32,8 @@
    "2026-12-22",
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ],
   "3m": [
    "2026-11-22",
@@ -69,29 +69,30 @@
    "2026-12-22",
    "2026-12-23",
    "2026-12-24",
-   "2026-12-25"
+   "2026-12-25",
+   "2026-12-26"
   ]
  },
  "p7Pending": [
-  "2026-12-19",
   "2026-12-20",
   "2026-12-21",
   "2026-12-22",
   "2026-12-23",
   "2026-12-24",
-  "2026-12-25"
+  "2026-12-25",
+  "2026-12-26"
  ],
  "lastWeekly": "2026-12-20",
  "lastMonthly": "2026-12",
- "version": "2.10.0",
+ "version": "2.11.0",
  "engineVersion": "2.10.0",
  "lastRun": {
-  "date": "2026-12-25",
-  "at": "2026-12-25T00:41:54Z",
-  "ms": 2312,
-  "scored": 26,
+  "date": "2026-12-26",
+  "at": "2026-12-26T00:41:52Z",
+  "ms": 1625,
+  "scored": 23,
   "p7": 0,
-  "waiting": 16,
+  "waiting": 19,
   "weekly": false,
   "monthly": false,
   "errors": [],
@@ -301,30 +302,33 @@
    "hash": "26186c6ee33412e0f18bfb6bd0822a412ca9557efb6833d4c4d1b76feac4e9c7",
    "version": "2.10.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-26",
+   "hash": "2f7664d489b118b58d76ede2cca745f61ba87328e6687fc0345b2c6d697e15f2",
+   "version": "2.11.0",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-23",
-  "btc": "2026-12-24",
-  "doge": "2026-12-24",
-  "eth": "2026-12-24",
-  "gold": "2026-12-24",
-  "ndq": "2026-12-23",
-  "set": "2026-12-24",
-  "sol": "2026-12-24",
+  "brent": "2026-12-24",
+  "btc": "2026-12-25",
+  "doge": "2026-12-25",
+  "eth": "2026-12-25",
+  "gold": "2026-12-25",
+  "ndq": "2026-12-24",
+  "set": "2026-12-25",
+  "sol": "2026-12-25",
   "spx": "2026-12-24",
   "sti": "2026-12-24",
-  "trx": "2026-12-24",
-  "usdvnd": "2026-12-24",
+  "trx": "2026-12-25",
+  "usdvnd": "2026-12-25",
   "ust10y": "2026-12-24",
-  "vni": "2026-12-24"
+  "vni": "2026-12-25"
  },
  "qaIssues": [
-  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 23/12, S&P 500 đã có 24/12)",
-  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 23/12, S&P 500 đã có 24/12)",
-  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 23/12, Vàng đã có 24/12)",
-  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-24 → 2026-12-24)",
-  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-23 → 2026-12-23)",
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 25/12)",
+  "DXY: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 25/12)",
   "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
