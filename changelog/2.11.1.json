@@ -1,0 +1,43 @@
+{
+ "schemaVersion": 1,
+ "version": "2.11.1",
+ "date": "2026-12-27",
+ "createdAt": "2026-12-26T22:16:08Z",
+ "kind": "fix",
+ "title": "Sự cố số liệu chỉ còn câu đọc được, hết đoạn CSS của trang lỗi",
+ "summary": "Khi nguồn trả trang lỗi (503, 403…), mục Chất lượng số liệu và tin nhắn sáng chỉ ghi \"HTTP 503\" thay vì cả đoạn mã CSS hay HTML.",
+ "story": "Giờ anh có thể đọc mục Chất lượng số liệu và dòng Sự cố số liệu trong tin nhắn sáng mà biết ngay nguồn nào lỗi mã gì, không phải lướt qua đoạn \"body { font-family: …\" như hôm qua.",
+ "changes": [
+  "Trang lỗi bị cắt mất thẻ <html> (chỉ còn CSS) giờ cũng được bỏ, cùng với thẻ HTML và ký tự mã hóa kiểu &#58;",
+  "Lời giải thích bằng chữ sau mã HTTP (vd. \"HTTP 404: Not Found\") vẫn được giữ",
+  "Tin nhắn sáng dùng chung hàm làm gọn với trang (trước đây tin nhắn in nguyên chuỗi lỗi)",
+  "Kiểm thử đầu-cuối báo lỗi nếu danh sách sự cố còn lẫn mã HTML/CSS"
+ ],
+ "why": "Cảnh báo số liệu chỉ có ích khi đọc lướt được: nguồn nào, lỗi gì.",
+ "where": [
+  {
+   "label": "Tổng quan, mục Chất lượng số liệu",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Nhật ký, Chất lượng số liệu",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Dòng sự cố còn lẫn mã HTML/CSS (QA 26/12/2026)",
+   "before": "3/4",
+   "after": "0/4"
+  },
+  {
+   "label": "Dòng sự cố dài nhất (ký tự)",
+   "before": "197",
+   "after": "45"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 27/12/2026.",
+ "backlog": "B-024",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

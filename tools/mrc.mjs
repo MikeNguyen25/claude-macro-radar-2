@@ -22,6 +22,7 @@ import { pathToFileURL, fileURLToPath } from 'node:url';
 import * as E from '../src/engine/index.mjs';
 import { validateAi, analysisDoc, verifyAnalysisDoc, aiBadge, AI_MAX_DEV } from '../src/engine/ai.mjs';
 import { MANUAL_SERIES, manualDue } from '../src/engine/manual.mjs';
+import { issueText } from '../src/ui/lib/issue.js';
 import { ROOT, loadReleases, maxVersion, buildChangelog, releaseBrief } from './changelog.mjs';
 
 export { validateAi, analysisDoc, verifyAnalysisDoc, aiBadge, MANUAL_SERIES, manualDue };
@@ -1066,7 +1067,7 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
     if (rest.length) L.push(rest.slice(0, 1).join(' '));
   }
   const qaIssues = [...(core.qa?.issues || []), ...(core.runNotes?.errors || [])];
-  if (qaIssues.length) L.push(`Sự cố số liệu: ${qaIssues.slice(0, 3).join('; ')}.`);
+  if (qaIssues.length) L.push(`Sự cố số liệu: ${qaIssues.slice(0, 3).map(issueText).join('; ')}.`);
   if (issues?.length && ai) L.push(`Runner điều chỉnh nhận định AI ở ${issues.length} chỗ cho đúng luật.`);
   L.push('Công cụ tham khảo, không khuyến nghị mua bán.');
   while (L.length > 12) L.splice(L.length - 2, 1);

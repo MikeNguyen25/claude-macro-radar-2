@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-27",
+ "status": "released",
+ "version": "2.11.1",
+ "backlog": "B-024",
+ "title": "Sự cố số liệu chỉ còn câu đọc được, hết đoạn CSS của trang lỗi",
+ "reason": null,
+ "updatedAt": "2026-12-26T22:16:08Z",
+ "history": [
+  {
+   "at": "2026-12-26T22:16:08Z",
+   "status": "released",
+   "version": "2.11.1"
+  }
+ ]
+}

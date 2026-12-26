@@ -130,6 +130,9 @@ try {
       const n = await page.locator('section[aria-labelledby="t-qa"] .lag-chip').count();
       if (n !== qaLag.length) fail(`${tag}: ${qaLag.length} tài sản trễ phiên nhưng bảng có ${n} nhãn "trễ"`);
     }
+    // Sự cố số liệu chỉ còn câu đọc được: không lẫn HTML hay CSS của trang lỗi máy chủ nguồn
+    const qaTxt = await page.locator('section[aria-labelledby="t-qa"] ul').first().textContent().catch(() => '');
+    if (/[{}<>]|font-family/.test(qaTxt)) fail(`${tag}: danh sách sự cố còn lẫn mã HTML/CSS của trang lỗi`);
     // Bớt báo động giả: nguồn đã ngừng không nằm trong danh sách sự cố, được gắn nhãn ở Phương pháp
     const qaStopped = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.stopped || []).catch(() => []));
     if (qaStopped.length) {
