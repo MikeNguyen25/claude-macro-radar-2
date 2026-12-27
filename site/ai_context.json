@@ -9,8 +9,8 @@
    "Không bịa số. Không có dữ kiện mới thì giữ prob_up bằng champion_prob và nói rõ."
   ]
  },
- "date": "2026-12-26",
- "version": "2.11.0",
+ "date": "2026-12-27",
+ "version": "2.11.1",
  "groupsBadges": {
   "cmd_fx": {
    "1m": {
@@ -162,10 +162,10 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5621,
-    "M2": 0.5599,
+    "M2": 0.5619,
     "M3": 0.5257,
     "M4": 0.5554,
-    "M5": 0.5476
+    "M5": 0.5477
    },
    "band80_1m": [
     76.6676,
@@ -173,34 +173,34 @@
    ],
    "prob_tail_1m": 0.174,
    "tail_k": 0.095,
-   "prob_up_3m": 0.5661,
+   "prob_up_3m": 0.5662,
    "badge_1m": "none"
   },
   {
    "id": "btc",
    "name": "BTC",
    "group": "crypto",
-   "price": 49891.2868672297,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0137,
-   "chg_7d": 0.091,
-   "chg_30d": -0.1722,
+   "price": 49267.2603144535,
+   "priceDate": "2026-12-26",
+   "chg_1d": -0.0125,
+   "chg_7d": 0.0467,
+   "chg_30d": -0.1845,
    "champion": "M1",
    "champion_prob": 0.5444,
    "base_m1": 0.5444,
    "models": {
     "M0": 0.5,
     "M1": 0.5444,
-    "M2": 0.5288,
+    "M2": 0.5289,
     "M3": 0.494,
     "M4": 0.5404,
     "M5": 0.5267
    },
    "band80_1m": [
-    35126.6914,
-    69010.4411
+    35009.3374,
+    67512.6396
    ],
-   "prob_tail_1m": 0.1409,
+   "prob_tail_1m": 0.1379,
    "tail_k": 0.225,
    "prob_up_3m": 0.6181,
    "badge_1m": "none"
@@ -209,27 +209,27 @@
    "id": "doge",
    "name": "DOGE",
    "group": "crypto",
-   "price": 0.0502955707969354,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0027,
-   "chg_7d": 0.0501,
-   "chg_30d": -0.0995,
+   "price": 0.0488359191259559,
+   "priceDate": "2026-12-26",
+   "chg_1d": -0.029,
+   "chg_7d": -0.0257,
+   "chg_30d": -0.1332,
    "champion": "M1",
    "champion_prob": 0.4671,
    "base_m1": 0.4671,
    "models": {
     "M0": 0.5,
     "M1": 0.4671,
-    "M2": 0.5353,
+    "M2": 0.5372,
     "M3": 0.4722,
     "M4": 0.5431,
     "M5": 0.5175
    },
    "band80_1m": [
-    0.034,
-    0.0684
+    0.0332,
+    0.066
    ],
-   "prob_tail_1m": 0.2097,
+   "prob_tail_1m": 0.2083,
    "tail_k": 0.225,
    "prob_up_3m": 0.4436,
    "badge_1m": "none"
@@ -238,27 +238,27 @@
    "id": "eth",
    "name": "ETH",
    "group": "crypto",
-   "price": 1588.83312142607,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0179,
-   "chg_7d": 0.0478,
-   "chg_30d": -0.0598,
+   "price": 1576.7396361017,
+   "priceDate": "2026-12-26",
+   "chg_1d": -0.0076,
+   "chg_7d": 0.0087,
+   "chg_30d": -0.0645,
    "champion": "M1",
    "champion_prob": 0.5491,
    "base_m1": 0.5491,
    "models": {
     "M0": 0.5,
     "M1": 0.5491,
-    "M2": 0.5194,
+    "M2": 0.5191,
     "M3": 0.4953,
     "M4": 0.5361,
     "M5": 0.527
    },
    "band80_1m": [
-    1142.4735,
-    2139.3105
+    1143.3124,
+    2102.0065
    ],
-   "prob_tail_1m": 0.1703,
+   "prob_tail_1m": 0.1674,
    "tail_k": 0.225,
    "prob_up_3m": 0.5822,
    "badge_1m": "none"
@@ -268,28 +268,28 @@
    "name": "Vàng",
    "group": "cmd_fx",
    "price": 3639.45,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0008,
+   "priceDate": "2026-12-26",
+   "chg_1d": 0,
    "chg_7d": -0.0049,
-   "chg_30d": 0.0142,
+   "chg_30d": 0.0203,
    "champion": "M1",
    "champion_prob": 0.553,
    "base_m1": 0.553,
    "models": {
     "M0": 0.5,
     "M1": 0.553,
-    "M2": 0.5765,
+    "M2": 0.5756,
     "M3": 0.5378,
     "M4": 0.5513,
     "M5": 0.5457
    },
    "band80_1m": [
-    3362.4049,
-    4004.3217
+    3370.6022,
+    3992.7754
    ],
-   "prob_tail_1m": 0.1636,
+   "prob_tail_1m": 0.1607,
    "tail_k": 0.045,
-   "prob_up_3m": 0.5929,
+   "prob_up_3m": 0.593,
    "badge_1m": "none"
   },
   {
@@ -307,10 +307,10 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5999,
-    "M2": 0.6484,
+    "M2": 0.6465,
     "M3": 0.6185,
     "M4": 0.6345,
-    "M5": 0.6531
+    "M5": 0.653
    },
    "band80_1m": [
     22792.1476,
@@ -336,10 +336,10 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5563,
-    "M2": 0.5511,
+    "M2": 0.5526,
     "M3": 0.5627,
     "M4": 0.5597,
-    "M5": 0.5651
+    "M5": 0.5652
    },
    "band80_1m": [
     1385.3746,
@@ -354,27 +354,27 @@
    "id": "sol",
    "name": "SOL",
    "group": "crypto",
-   "price": 61.374147230673,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0029,
-   "chg_7d": 0.0634,
-   "chg_30d": -0.1276,
+   "price": 59.9355810361971,
+   "priceDate": "2026-12-26",
+   "chg_1d": -0.0234,
+   "chg_7d": -0.0058,
+   "chg_30d": -0.1546,
    "champion": "M1",
    "champion_prob": 0.522,
    "base_m1": 0.522,
    "models": {
     "M0": 0.5,
     "M1": 0.522,
-    "M2": 0.5257,
+    "M2": 0.5267,
     "M3": 0.4876,
     "M4": 0.5381,
-    "M5": 0.5238
+    "M5": 0.5239
    },
    "band80_1m": [
-    43.2436,
-    82.4799
+    42.4913,
+    80.0492
    ],
-   "prob_tail_1m": 0.1836,
+   "prob_tail_1m": 0.1815,
    "tail_k": 0.225,
    "prob_up_3m": 0.5526,
    "badge_1m": "none"
@@ -394,10 +394,10 @@
    "models": {
     "M0": 0.5,
     "M1": 0.6299,
-    "M2": 0.6546,
+    "M2": 0.6528,
     "M3": 0.6275,
     "M4": 0.6438,
-    "M5": 0.6664
+    "M5": 0.6663
    },
    "band80_1m": [
     6890.0656,
@@ -423,7 +423,7 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5792,
-    "M2": 0.5564,
+    "M2": 0.5572,
     "M3": 0.565,
     "M4": 0.5613,
     "M5": 0.5705
@@ -441,27 +441,27 @@
    "id": "trx",
    "name": "TRX",
    "group": "crypto",
-   "price": 0.286058327822039,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0,
-   "chg_7d": 0.0186,
-   "chg_30d": -0.0569,
+   "price": 0.285687611092011,
+   "priceDate": "2026-12-26",
+   "chg_1d": -0.0013,
+   "chg_7d": 0.009,
+   "chg_30d": -0.0589,
    "champion": "M1",
    "champion_prob": 0.5608,
    "base_m1": 0.5608,
    "models": {
     "M0": 0.5,
     "M1": 0.5608,
-    "M2": 0.529,
+    "M2": 0.5279,
     "M3": 0.4987,
     "M4": 0.5308,
     "M5": 0.5285
    },
    "band80_1m": [
-    0.2527,
-    0.3282
+    0.2533,
+    0.3264
    ],
-   "prob_tail_1m": 0.053,
+   "prob_tail_1m": 0.0519,
    "tail_k": 0.225,
    "prob_up_3m": 0.6251,
    "badge_1m": "none"
@@ -481,7 +481,7 @@
    "models": {
     "M0": 0.5,
     "M1": 0.6211,
-    "M2": 0.5278,
+    "M2": 0.5279,
     "M3": 0.5707,
     "M4": 0.5468,
     "M5": 0.5692
@@ -510,10 +510,10 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5124,
-    "M2": 0.5333,
+    "M2": 0.5283,
     "M3": 0.5559,
     "M4": 0.5461,
-    "M5": 0.5298
+    "M5": 0.5296
    },
    "band80_1m": [
     4.7258,
@@ -521,7 +521,7 @@
    ],
    "prob_tail_1m": 0.1135,
    "tail_k": 0.3,
-   "prob_up_3m": 0.5464,
+   "prob_up_3m": 0.546,
    "badge_1m": "none"
   },
   {
@@ -539,12 +539,12 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5342,
-    "M2": 0.5777,
+    "M2": 0.5635,
     "M3": 0.5564,
     "M4": 0.5704,
-    "M5": 0.5792,
-    "X:exp-005:M5": 0.5778,
-    "X:exp-006:M5": 0.5766
+    "M5": 0.5781,
+    "X:exp-005:M5": 0.5764,
+    "X:exp-006:M5": 0.5755
    },
    "band80_1m": [
     1450.7835,
@@ -821,11 +821,11 @@
    "id": "w_ecb",
    "name": "Lãi suất tiền gửi ECB",
    "unit": "%",
-   "period": "2026-12-25",
+   "period": "2026-12-26",
    "value": 2.75,
    "transformed": 0.5,
    "transform": "chg6",
-   "published": "2026-12-26",
+   "published": "2026-12-27",
    "usable": true,
    "source": "ECB lãi suất tiền gửi (DFR)",
    "url": "https://data.ecb.europa.eu/"
@@ -845,11 +845,13 @@
   }
  ],
  "qaIssues": [
-  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 25/12)",
-  "DXY: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 25/12)",
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 26/12)",
+  "DXY: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 26/12)",
   "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
  ],
- "notes": []
+ "notes": [
+  "Phép thử exp-u20261225-1 (Xu hướng chia độ biến động cùng kỳ): trượt."
+ ]
 }

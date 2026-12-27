@@ -13,13 +13,147 @@
    ]
   }
  },
- "status": "proposed",
+ "status": "rejected",
  "createdAt": "2026-12-25",
  "source": "đề xuất từ trang",
  "history": [
   {
    "date": "2026-12-25",
    "status": "proposed"
+  },
+  {
+   "date": "2026-12-27",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
   }
- ]
+ ],
+ "testedAt": "2026-12-27",
+ "result": {
+  "status": "rejected",
+  "threshold": 0.9,
+  "passed": [],
+  "details": {
+   "us_eq": {
+    "1m": {
+     "model": "M5",
+     "skill": 0.00889,
+     "pBetter": 0.7715,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.052,
+     "coverage": 0.8191,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": 0.0247,
+     "pBetter": 0.8825,
+     "improvesOverBase": true,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0779,
+     "coverage": 0.8177,
+     "ok": false
+    }
+   },
+   "sea": {
+    "1m": {
+     "model": "M5",
+     "skill": -0.00119,
+     "pBetter": 0.44,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0306,
+     "coverage": 0.7987,
+     "ok": false
+    },
+    "3m": {
+     "model": "M2",
+     "skill": 0.00725,
+     "pBetter": 0.6395,
+     "improvesOverBase": true,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0925,
+     "coverage": 0.8193,
+     "ok": false
+    }
+   },
+   "cmd_fx": {
+    "1m": {
+     "model": "M5",
+     "skill": 0.01989,
+     "pBetter": 1,
+     "improvesOverBase": true,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0222,
+     "coverage": 0.8007,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": 0.03368,
+     "pBetter": 0.994,
+     "improvesOverBase": false,
+     "champion": "M5",
+     "championSkill": 0.03379,
+     "ece": 0.0539,
+     "coverage": 0.7891,
+     "ok": false
+    }
+   },
+   "vn": {
+    "1m": {
+     "model": "M2",
+     "skill": 0.03546,
+     "pBetter": 0.9415,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0304,
+     "coverage": 0.7984,
+     "ok": false
+    },
+    "3m": {
+     "model": "M4",
+     "skill": 0.01641,
+     "pBetter": 0.6745,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0557,
+     "coverage": 0.7888,
+     "ok": false
+    }
+   },
+   "crypto": {
+    "1m": {
+     "model": "M3",
+     "skill": 0.00355,
+     "pBetter": 0.668,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0387,
+     "coverage": 0.8113,
+     "ok": false
+    },
+    "3m": {
+     "model": "M5",
+     "skill": -0.00428,
+     "pBetter": 0.3375,
+     "improvesOverBase": false,
+     "champion": "M1",
+     "championSkill": 0,
+     "ece": 0.0377,
+     "coverage": 0.8237,
+     "ok": false
+    }
+   }
+  },
+  "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+ }
 }
