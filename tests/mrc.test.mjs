@@ -289,3 +289,43 @@ test('Tóm tắt tuần: biến động tuần, xác suất đổi so với dự
   assert.equal(empty.base, null);
   assert.match(weekLines(empty, {})[1], /chưa dự báo thật nào tới hạn/);
 });
+
+test('Sức khỏe nguồn: nguồn hỏng từ ngày nào, mấy ngày liền; nguồn đã hồi phục; dòng tin nhắn sáng', async () => {
+  const { sourceHealth, healthLine, loadQaHistory, provider } = await import('../tools/mrc.mjs');
+  assert.equal(provider('BIS lãi suất điều hành JP'), 'BIS');
+  assert.equal(provider(null), 'khác');
+  const ok = (id, source) => ({ id, status: 'ok', errors: [], source });
+  const bad = (id, source, err = 'RuntimeError: HTTP 503: body { font-family: x }') => ({ id, status: 'giữ số cũ', errors: [err], source });
+  const day = (date, series) => ({ date, series });
+  const hist = [
+    day('2026-12-18', [ok('a', 'BIS A'), ok('b', 'BIS B'), bad('f', 'FRED F', 'HTTP 403'), ok('e', 'ECB E')]),
+    day('2026-12-19', [ok('a', 'BIS A'), ok('b', 'BIS B'), ok('f', 'FRED F'), bad('e', 'ECB E')]),
+    day('2026-12-21', [bad('a', 'BIS A'), ok('b', 'BIS B'), ok('f', 'FRED F'), ok('e', 'ECB E')]),
+    day('2026-12-22', [bad('a', 'BIS A'), bad('b', 'BIS B'), ok('f', 'FRED F'), ok('e', 'ECB E')]),
+    day('2026-12-23', [bad('a', 'BIS A'), bad('b', 'BIS B'), { id: 'f', status: 'nối nguồn phụ', errors: ['HTTP 403'], source: 'FRED F' }, ok('e', 'ECB E')]),
+  ];
+  const H = sourceHealth(hist, { a: 'Chuỗi A' });
+  assert.equal(H.asOf, '2026-12-23');
+  assert.equal(H.down.length, 1, 'nối nguồn phụ không tính là hỏng');
+  assert.deepEqual(H.down[0], { source: 'BIS', ids: ['a', 'b'], names: ['Chuỗi A', 'b'], since: '2026-12-21', runs: 3, error: 'HTTP 503', days: 3 });
+  assert.deepEqual(H.recovered, [{ source: 'ECB', days: 1, last: '2026-12-19' }, { source: 'FRED', days: 1, last: '2026-12-18' }]);
+  assert.equal(healthLine(H), 'Nguồn hỏng kéo dài: BIS từ 21/12 (3 ngày, 2 chuỗi giữ số cũ, HTTP 503).');
+  const one = sourceHealth(hist.slice(0, 1));
+  assert.equal(one.down[0].runs, 1);
+  assert.equal(healthLine(one), null, 'hỏng 1 lần thì chưa nêu trong tin nhắn');
+  assert.equal(sourceHealth([]), null);
+  assert.equal(healthLine(null), null);
+  assert.equal(sourceHealth(hist, {}, 3).recovered.length, 0, 'ngoài cửa sổ thì không nêu');
+
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'qa-'));
+  fs.mkdirSync(path.join(dir, 'qa'));
+  const qaDoc = (at, series) => ({ generated_at: at, series, issues: [] });
+  fs.writeFileSync(path.join(dir, 'qa', '2026-12-21.json'), JSON.stringify(qaDoc('2026-12-21T17:00:00Z', [bad('a', 'BIS A')])));
+  fs.writeFileSync(path.join(dir, 'qa', '2026-12-22.json'), JSON.stringify(qaDoc('2026-12-22T10:00:00Z', [ok('a', 'BIS A')])));
+  fs.writeFileSync(path.join(dir, 'qa', 'latest.json'), '{}');
+  const h2 = loadQaHistory(dir, qaDoc('2026-12-22T18:00:00Z', [bad('a', 'BIS A')]));
+  assert.deepEqual(h2.map((x) => x.date), ['2026-12-21', '2026-12-22'], 'bản mới nhất thay bản cùng ngày, bỏ latest.json');
+  assert.equal(h2[1].series[0].status, 'giữ số cũ');
+  assert.equal(sourceHealth(h2).down[0].since, '2026-12-21');
+  assert.deepEqual(loadQaHistory(path.join(dir, 'khong-co')), []);
+});

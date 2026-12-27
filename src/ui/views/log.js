@@ -81,11 +81,28 @@ function lagChip(qa, id) {
   return x ? h` <b class="down lag-chip" title="${x.peerName} đã có giá ${F.date(x.peerLast)}">trễ ${x.sessions} phiên</b>` : '';
 }
 
+/**
+ * Sức khỏe nguồn theo nhà cung cấp (qa.health, tính từ nhật ký QA từng ngày): nguồn đang hỏng từ bao giờ,
+ * mấy ngày liền, chuỗi nào giữ số cũ; nguồn đã hỏng rồi hồi phục trong cửa sổ gần đây. Bundle cũ không có thì ẩn.
+ */
+function healthBlock(qa) {
+  const hl = qa.health;
+  if (!hl) return '';
+  const down = hl.down || [], rec = hl.recovered || [];
+  return h`<div class="health" data-health>
+    <h3>Sức khỏe nguồn <span class="note">${hl.days} ngày gần nhất, tới ${F.date(hl.asOf)}</span></h3>
+    ${down.length ? h`<ul class="health-down">${down.map((g) => h`<li><b class="down">${g.source}</b> hỏng từ ${F.date(g.since)}, ${g.days} ngày liền${g.error ? ` (${g.error})` : ''}: ${g.names.join(', ')} đang giữ số cũ.</li>`)}</ul>`
+      : h`<p>Mọi nguồn chạy được trong lần cập nhật gần nhất.</p>`}
+    ${rec.length ? h`<p class="note">Đã hỏng rồi chạy lại: ${rec.map((r) => `${r.source} (${r.days} ngày lỗi, gần nhất ${F.date(r.last)})`).join('; ')}.</p>` : ''}
+  </div>`;
+}
+
 function qaCard(c) {
   const qa = c.qa;
   if (!qa) return '';
   return h`<section class="card" aria-labelledby="t-qa"><header><h2 id="t-qa">Chất lượng số liệu</h2><span class="note">Lần cập nhật ${F.vnTime(qa.generated_at)}</span></header>
     ${qa.issues?.length ? h`<ul>${qa.issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố.</p>`}
+    ${healthBlock(qa)}
     ${quietNote(qa)}
     ${backupNote(c)}
     <div class="table-wrap"><table><thead><tr><th>Chuỗi giá</th><th>Phiên mới nhất</th><th>Đối chiếu</th><th class="num">Lệch tối đa</th></tr></thead>

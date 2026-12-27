@@ -239,7 +239,7 @@
    "title": "Sức khỏe nguồn số liệu",
    "kind": "reliability",
    "priority": 3,
-   "status": "todo",
+   "status": "doing",
    "size": "S",
    "story": "Anh thấy nguồn nào đang hỏng hoặc chậm và từ bao giờ (theo lần gọi thử Chủ nhật), trước khi nó làm thiếu số liệu.",
    "accept": [
@@ -251,7 +251,8 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": null,
+   "notes": "28/12: chọn thay ứng viên đầu của pick (B-005, phần còn lại chỉ là ghi ngày giá vào ghi chú bản cập nhật, Mike không thấy trên trang; B-023 đang chờ nguồn gốc). BIS lỗi HTTP 503 liền 5 ngày từ 23/12 mà trang và tin nhắn không nói từ bao giờ. Làm phần tính từ nhật ký QA từng ngày; phần dùng lần gọi thử probe để sau. | 2026-12-28 v2.11.2: đã làm phần đầu; còn lại: trạng thái nguồn từ lần gọi thử Chủ nhật (data/probe.json), so với lần gọi thử trước"
   },
   {
    "id": "B-012",

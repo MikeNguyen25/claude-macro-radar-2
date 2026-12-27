@@ -133,6 +133,19 @@ try {
     // Sự cố số liệu chỉ còn câu đọc được: không lẫn HTML hay CSS của trang lỗi máy chủ nguồn
     const qaTxt = await page.locator('section[aria-labelledby="t-qa"] ul').first().textContent().catch(() => '');
     if (/[{}<>]|font-family/.test(qaTxt)) fail(`${tag}: danh sách sự cố còn lẫn mã HTML/CSS của trang lỗi`);
+    // Sức khỏe nguồn: mỗi nguồn đang hỏng một dòng, có ngày bắt đầu; không có undefined/NaN
+    const health = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.health || null).catch(() => null));
+    if (health) {
+      const hb = page.locator('section[aria-labelledby="t-qa"] [data-health]');
+      if (!(await hb.count())) fail(`${tag}: thẻ Chất lượng số liệu thiếu phần Sức khỏe nguồn`);
+      else {
+        const n = await hb.locator('.health-down li').count();
+        if (n !== (health.down || []).length) fail(`${tag}: ${(health.down || []).length} nguồn đang hỏng nhưng Sức khỏe nguồn có ${n} dòng`);
+        const ht = await hb.innerText();
+        if (/undefined|NaN/.test(ht)) fail(`${tag}: Sức khỏe nguồn có undefined/NaN`);
+        for (const g of health.down || []) if (!ht.includes(`${g.since.slice(8, 10)}/${g.since.slice(5, 7)}/${g.since.slice(0, 4)}`)) fail(`${tag}: Sức khỏe nguồn thiếu ngày bắt đầu hỏng của ${g.source}`);
+      }
+    }
     // Bớt báo động giả: nguồn đã ngừng không nằm trong danh sách sự cố, được gắn nhãn ở Phương pháp
     const qaStopped = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.stopped || []).catch(() => []));
     if (qaStopped.length) {

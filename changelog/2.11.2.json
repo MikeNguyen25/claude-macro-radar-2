@@ -1,0 +1,48 @@
+{
+ "schemaVersion": 1,
+ "version": "2.11.2",
+ "date": "2026-12-28",
+ "createdAt": "2026-12-27T22:18:18Z",
+ "kind": "reliability",
+ "title": "Sức khỏe nguồn: nguồn nào hỏng, từ ngày nào, mấy ngày liền",
+ "summary": "Nhật ký có phần Sức khỏe nguồn tính từ nhật ký kiểm số liệu từng ngày; Tổng quan và tin nhắn sáng nêu nguồn hỏng từ 2 ngày liền trở lên, gộp theo nhà cung cấp.",
+ "story": "Giờ anh có thể đọc một dòng \"Nguồn hỏng kéo dài: BIS từ 23/12 (5 ngày, 3 chuỗi giữ số cũ, HTTP 503)\" thay vì ba dòng \"giữ số cũ HTTP 503\" rời rạc không biết từ bao giờ, và tin nhắn sáng nêu đủ cả ba chuỗi.",
+ "changes": [
+  "Nhật ký, thẻ Chất lượng số liệu: phần Sức khỏe nguồn liệt kê từng nhà cung cấp đang hỏng (ngày bắt đầu, số ngày liền, mã lỗi, chuỗi đang giữ số cũ) và nguồn đã hỏng rồi chạy lại trong 30 ngày",
+  "Tổng quan, thẻ Chất lượng số liệu: dòng \"Nguồn hỏng kéo dài\" khi một nguồn hỏng từ 2 ngày liền",
+  "Tin nhắn sáng: gộp các chuỗi của cùng một nguồn hỏng kéo dài thành một dòng có ngày bắt đầu, nhường chỗ cho sự cố khác",
+  "Kiểm thử đơn vị cho phần tính và kiểm thử đầu-cuối cho phần hiển thị"
+ ],
+ "why": "Biết một nguồn đã hỏng bao lâu giúp anh phân biệt trục trặc thoáng qua với nguồn cần thay, và biết chuỗi nào trong radar vĩ mô đang đứng yên.",
+ "where": [
+  {
+   "label": "Nhật ký, Chất lượng số liệu, Sức khỏe nguồn",
+   "route": "nhat-ky"
+  },
+  {
+   "label": "Tổng quan, Chất lượng số liệu",
+   "route": "tong-quan"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Chuỗi BIS đang hỏng được nêu trong tin nhắn sáng (số liệu 28/12/2026)",
+   "before": "1/3",
+   "after": "3/3"
+  },
+  {
+   "label": "Nguồn hỏng có ngày bắt đầu trên trang và tin nhắn",
+   "before": "0/1",
+   "after": "1/1"
+  },
+  {
+   "label": "Nguồn đã hỏng rồi chạy lại trong 30 ngày được nêu",
+   "before": "0",
+   "after": "3 (FRED, ECB, Eastmoney)"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 28/12/2026. Chỉ thêm lớp thông báo qa.health (khoảng 440 byte trong bundle).",
+ "backlog": "B-011",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

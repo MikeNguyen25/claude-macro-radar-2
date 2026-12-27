@@ -172,12 +172,20 @@ function quietLine(qa) {
   return h`<p class="note">Không tính là sự cố: ${parts.join(', ')}. <a href="#nhat-ky">Xem chi tiết</a>.</p>`;
 }
 
+/** Nguồn đang hỏng từ 2 ngày liền trở lên, kèm ngày bắt đầu (qa.health; bundle cũ: ẩn). */
+function healthLine(qa) {
+  const long = (qa?.health?.down || []).filter((g) => g.runs >= 2);
+  if (!long.length) return '';
+  return h`<p class="note health-line"><b class="down">Nguồn hỏng kéo dài:</b> ${long.map((g) => `${g.source} từ ${F.date(g.since)} (${g.days} ngày, ${g.ids.length} chuỗi giữ số cũ)`).join('; ')}. <a href="#nhat-ky">Xem sức khỏe nguồn</a>.</p>`;
+}
+
 function dataCard(c) {
   const issues = [...(c.qa?.issues || []), ...(c.runNotes?.errors || [])];
   const stale = c.series.filter((s) => s.stale).map((s) => s.name);
   return h`<section class="card" aria-labelledby="t-data">
     <header><h2 id="t-data">Chất lượng số liệu</h2><a class="small" href="#nhat-ky">Nhật ký đầy đủ</a></header>
     ${issues.length ? h`<ul>${issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố trong lần cập nhật gần nhất.</p>`}
+    ${healthLine(c.qa)}
     ${quietLine(c.qa)}
     ${stale.length ? h`<p class="note">Chuỗi vĩ mô quá cũ nên không vào mô hình: ${stale.join(', ')}.</p>` : ''}
     <p class="note">Số liệu chạy lúc ${F.vnTime(c.status?.lastRun?.at || c.generatedAt)}${c.publishedAt ? h`, đăng lúc ${F.vnTime(c.publishedAt)}` : ''}.</p>

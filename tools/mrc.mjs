@@ -244,6 +244,81 @@ export function lagCheck(assets = [], peers = LAG_PEERS) {
   return out;
 }
 
+// ------------------------------------------------------------------ sức khỏe nguồn (từ nhật ký QA từng ngày)
+
+export const HEALTH_WINDOW_DAYS = 30;
+const DOWN_STATUS = new Set(['giữ số cũ', 'thiếu']);
+/** Chuỗi hỏng trong một lần QA: giữ số cũ, thiếu, hoặc job ghi lỗi (nối nguồn phụ không tính: đã có số mới). */
+const seriesDown = (q) => DOWN_STATUS.has(q?.status) || (q?.status !== 'nối nguồn phụ' && (q?.errors || []).length > 0);
+/** Nhà cung cấp số liệu: chữ đầu của tên nguồn ("BIS lãi suất điều hành JP" → "BIS", "FRED DGS10" → "FRED"). */
+export const provider = (source) => String(source || '').trim().split(/\s+/)[0] || 'khác';
+
+/**
+ * Đọc nhật ký QA từng ngày (data/qa/<ngày>.json), chỉ giữ phần cần cho sức khỏe nguồn. Bản QA mới nhất
+ * thay bản cùng ngày (job chạy nhiều lần mỗi ngày, file ngày giữ lần cuối).
+ * @returns {Array<{date:string, series:Array<{id,status,errors,source}>}>} theo ngày tăng dần
+ */
+export function loadQaHistory(dir, latest = null, days = 60) {
+  const d = path.join(dir, 'qa');
+  const slim = (q) => ({ date: String(q?.generated_at || '').slice(0, 10), series: (q?.series || []).map((s) => ({ id: s.id, status: s.status, errors: s.errors || [], source: s.source || null })) });
+  const out = new Map();
+  if (fs.existsSync(d)) {
+    for (const f of fs.readdirSync(d).filter((x) => /^\d{4}-\d{2}-\d{2}\.json$/.test(x)).sort().slice(-days)) {
+      try { const s = slim(readJson(path.join(d, f))); out.set(f.slice(0, 10), { ...s, date: f.slice(0, 10) }); } catch { /* file hỏng: bỏ qua */ }
+    }
+  }
+  if (latest?.generated_at) { const s = slim(latest); out.set(s.date, s); }
+  return [...out.values()].sort((a, b) => (a.date < b.date ? -1 : 1));
+}
+
+/**
+ * Sức khỏe nguồn theo nhà cung cấp, từ nhật ký QA: nguồn nào đang hỏng, từ ngày nào, mấy ngày liền, chuỗi nào
+ * giữ số cũ; và nguồn nào đã hỏng rồi hồi phục trong cửa sổ gần đây. Chỉ là lớp thông báo, không đổi số liệu.
+ * @param {ReturnType<typeof loadQaHistory>} history
+ * @param {Record<string,string>} names id chuỗi → tên đọc được
+ * @returns {{asOf, windowDays, days, down: Array<{source,ids,names,since,days,runs,error}>, recovered: Array<{source,days,last}>}|null}
+ */
+export function sourceHealth(history, names = {}, windowDays = HEALTH_WINDOW_DAYS) {
+  if (!history?.length) return null;
+  const now = history[history.length - 1];
+  const dayDiff = (a, b) => Math.round((Date.parse(b) - Date.parse(a)) / DAY_MS);
+  const win = history.filter((h) => dayDiff(h.date, now.date) < windowDays);
+  const downIds = (h) => new Set(h.series.filter(seriesDown).map((s) => s.id));
+  const sets = history.map(downIds);
+  const groups = new Map();
+  for (const s of now.series.filter(seriesDown)) {
+    let i = history.length - 1;                                   // lùi lại tới ngày gần nhất chuỗi còn chạy được
+    while (i > 0 && sets[i - 1].has(s.id)) i--;
+    const p = provider(s.source);
+    const g = groups.get(p) || { source: p, ids: [], names: [], since: history[i].date, runs: 0, error: null };
+    g.ids.push(s.id); g.names.push(names[s.id] || s.id);
+    if (history[i].date < g.since) g.since = history[i].date;
+    g.runs = Math.max(g.runs, history.length - i);
+    if (!g.error && s.errors?.length) g.error = issueText(`x: ${s.errors[0]}`).replace(/^x:\s*/, '').replace(/^RuntimeError:\s*/, '').slice(0, 80);
+    groups.set(p, g);
+  }
+  const down = [...groups.values()].map((g) => ({ ...g, days: dayDiff(g.since, now.date) + 1 })).sort((a, b) => b.days - a.days || b.ids.length - a.ids.length);
+  const rec = new Map();
+  for (const h of win.slice(0, -1)) {
+    for (const s of h.series.filter(seriesDown)) {
+      const p = provider(s.source);
+      if (groups.has(p)) continue;
+      const r = rec.get(p) || { source: p, dates: new Set(), last: h.date };
+      r.dates.add(h.date); if (h.date > r.last) r.last = h.date;
+      rec.set(p, r);
+    }
+  }
+  const recovered = [...rec.values()].map((r) => ({ source: r.source, days: r.dates.size, last: r.last })).sort((a, b) => (a.last < b.last ? 1 : -1));
+  return { asOf: now.date, windowDays, days: win.length, down, recovered };
+}
+
+/** Câu cảnh báo cho tin nhắn sáng: nguồn hỏng từ 2 ngày liền trở lên (null nếu không có). */
+export function healthLine(health, minDays = 2) {
+  const long = (health?.down || []).filter((g) => g.runs >= minDays);
+  if (!long.length) return null;
+  return `Nguồn hỏng kéo dài: ${long.map((g) => `${g.source} từ ${dmy(g.since)} (${g.days} ngày, ${g.ids.length} chuỗi giữ số cũ${g.error ? `, ${g.error}` : ''})`).join('; ')}.`;
+}
+
 /** Câu thông báo cho một tài sản trễ phiên (đưa vào qa.issues, hiện trên Tổng quan, Nhật ký và tin nhắn sáng). */
 const dmy = (iso) => `${iso.slice(8, 10)}/${iso.slice(5, 7)}`;
 export const lagText = (x) => `${x.name}: giá cũ hơn ${x.peerName} ${x.sessions} phiên (còn giá ${dmy(x.last)}, ${x.peerName} đã có ${dmy(x.peerLast)})`;
@@ -269,6 +344,7 @@ export function daily(o) {
 
   const { raw, qa: qaRaw, catalog } = loadData(o.data || 'data');
   const qa = qaNotice(qaRaw, raw.series, raw.assets); // chỉ lớp thông báo; assets (qaFlags) giữ nguyên
+  if (qa) qa.health = sourceHealth(loadQaHistory(o.data || 'data', qaRaw), Object.fromEntries(raw.series.map((s) => [s.id, s.name || s.id]))); // lớp thông báo
   const status = clone(S['meta/status']) || { schemaVersion: E.SCHEMA_VERSION };
   const first = !S['config/current'];
   let version = runningVersion(status.version, o.root || ROOT);
@@ -1066,7 +1142,10 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
     }
     if (rest.length) L.push(rest.slice(0, 1).join(' '));
   }
-  const qaIssues = [...(core.qa?.issues || []), ...(core.runNotes?.errors || [])];
+  const hl = healthLine(core.qa?.health);
+  if (hl) L.push(hl);
+  const longIds = new Set((core.qa?.health?.down || []).filter((g) => g.runs >= 2).flatMap((g) => g.ids)); // đã gộp ở dòng trên
+  const qaIssues = [...(core.qa?.issues || []).filter((x) => !longIds.has(String(x).split(':')[0])), ...(core.runNotes?.errors || [])];
   if (qaIssues.length) L.push(`Sự cố số liệu: ${qaIssues.slice(0, 3).map(issueText).join('; ')}.`);
   if (issues?.length && ai) L.push(`Runner điều chỉnh nhận định AI ở ${issues.length} chỗ cho đúng luật.`);
   L.push('Công cụ tham khảo, không khuyến nghị mua bán.');

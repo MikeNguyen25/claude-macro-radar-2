@@ -315,3 +315,8 @@ dialog.news::backdrop { background: rgba(8, 14, 12, 0.45); }
   .week-card tr, .week-card th, .week-card td { display: block; width: auto; }
   .week-card th { padding-bottom: 0; border-bottom: 0; }
 }
+
+/* Sức khỏe nguồn (Nhật ký, thẻ Chất lượng số liệu) */
+.health { margin: 0.75rem 0; padding-top: 0.5rem; border-top: 1px solid var(--line); }
+.health h3 { font-size: var(--step-0); display: flex; flex-wrap: wrap; gap: 0.5rem; align-items: baseline; }
+.health ul { margin: 0.25rem 0; }
