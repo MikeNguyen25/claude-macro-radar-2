@@ -1,17 +1,17 @@
 {
  "schema": "probe/1",
- "generated_at": "2026-12-21T01:18:06Z",
- "duration_s": 284,
+ "generated_at": "2026-12-28T02:11:36Z",
+ "duration_s": 94,
  "runner": {
   "python": "3.12.16",
-  "platform": "Linux-7.0.0-1024-azure-x86_64-with-glibc2.43",
-  "github_run_id": "50706508784",
+  "platform": "Linux-7.0.0-1021-aws-x86_64-with-glibc2.43",
+  "github_run_id": "52207564088",
   "runner_os": "Linux",
   "fred_api_key": false
  },
  "summary": {
   "total": 123,
-  "ok": 83
+  "ok": 106
  },
  "results": [
   {
@@ -22,7 +22,7 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 8162,
+   "ms": 3089,
    "ua": "curl",
    "n": 946,
    "first": "1948-01-01",
@@ -30,8 +30,8 @@
    "last_value": 4.0,
    "freq": "M",
    "span_years": 78.8,
-   "age_days": 50,
-   "ms_total": 8165
+   "age_days": 57,
+   "ms_total": 3091
   },
   {
    "id": "meta.fred_ua_bot",
@@ -41,7 +41,7 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 10061,
+   "ms": 49,
    "ua": "bot",
    "n": 946,
    "first": "1948-01-01",
@@ -49,8 +49,8 @@
    "last_value": 4.0,
    "freq": "M",
    "span_years": 78.8,
-   "age_days": 50,
-   "ms_total": 10063
+   "age_days": 57,
+   "ms_total": 50
   },
   {
    "id": "meta.fred_ua_browser",
@@ -60,7 +60,7 @@
    "host": "fred.stlouisfed.org",
    "ok": false,
    "error": "ReadTimeout: HTTPSConnectionPool(host='fred.stlouisfed.org', port=443): Read timed out. (read timeout=15)",
-   "ms_total": 15004
+   "ms_total": 15016
   },
   {
    "id": "us.gdp_real",
@@ -68,13 +68,18 @@
    "series": "GDP thực Mỹ",
    "source": "FRED GDPC1",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 10159,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 10160
+   "ok": true,
+   "status": 200,
+   "ms": 2173,
+   "header": "observation_date,GDPC1",
+   "n": 319,
+   "first": "1947-01-01",
+   "last": "2026-07-01",
+   "last_value": 24663.36,
+   "freq": "Q",
+   "span_years": 79.5,
+   "age_days": 180,
+   "ms_total": 2173
   },
   {
    "id": "us.unrate",
@@ -84,7 +89,7 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 10056,
+   "ms": 3037,
    "header": "observation_date,UNRATE",
    "n": 946,
    "first": "1948-01-01",
@@ -92,12 +97,12 @@
    "last_value": 4.0,
    "freq": "M",
    "span_years": 78.8,
-   "age_days": 50,
+   "age_days": 57,
    "missing_recent_count": 1,
    "missing_recent": [
     "2025-10-01"
    ],
-   "ms_total": 10059
+   "ms_total": 3039
   },
   {
    "id": "us.payems",
@@ -107,7 +112,7 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 9053,
+   "ms": 3036,
    "header": "observation_date,PAYEMS",
    "n": 1055,
    "first": "1939-01-01",
@@ -115,8 +120,8 @@
    "last_value": 159209.0,
    "freq": "M",
    "span_years": 87.8,
-   "age_days": 50,
-   "ms_total": 9054
+   "age_days": 57,
+   "ms_total": 3038
   },
   {
    "id": "us.icsa",
@@ -126,16 +131,16 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 10056,
+   "ms": 1041,
    "header": "observation_date,ICSA",
-   "n": 3128,
+   "n": 3129,
    "first": "1967-01-07",
-   "last": "2026-12-12",
+   "last": "2026-12-19",
    "last_value": 181000.0,
    "freq": "W",
    "span_years": 59.9,
    "age_days": 9,
-   "ms_total": 10061
+   "ms_total": 1044
   },
   {
    "id": "us.cpi",
@@ -143,13 +148,22 @@
    "series": "CPI Mỹ",
    "source": "FRED CPIAUCSL",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8022,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8022
+   "ok": true,
+   "status": 200,
+   "ms": 3039,
+   "header": "observation_date,CPIAUCSL",
+   "n": 958,
+   "first": "1947-01-01",
+   "last": "2026-11-01",
+   "last_value": 337.196,
+   "freq": "M",
+   "span_years": 79.8,
+   "age_days": 57,
+   "missing_recent_count": 1,
+   "missing_recent": [
+    "2025-10-01"
+   ],
+   "ms_total": 3040
   },
   {
    "id": "us.core_pce",
@@ -157,13 +171,18 @@
    "series": "PCE lõi",
    "source": "FRED PCEPILFE",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 10137,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 10137
+   "ok": true,
+   "status": 200,
+   "ms": 2032,
+   "header": "observation_date,PCEPILFE",
+   "n": 815,
+   "first": "1959-01-01",
+   "last": "2026-11-01",
+   "last_value": 131.71,
+   "freq": "M",
+   "span_years": 67.8,
+   "age_days": 57,
+   "ms_total": 2033
   },
   {
    "id": "us.be5y",
@@ -171,13 +190,33 @@
    "series": "Lạm phát kỳ vọng 5 năm",
    "source": "FRED T5YIE",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 10179,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 10180
+   "ok": true,
+   "status": 200,
+   "ms": 2146,
+   "header": "observation_date,T5YIE",
+   "n": 5999,
+   "first": "2003-01-02",
+   "last": "2026-12-24",
+   "last_value": 2.16,
+   "freq": "D",
+   "span_years": 24.0,
+   "age_days": 4,
+   "missing_recent_count": 22,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 2152
   },
   {
    "id": "us.dff",
@@ -187,16 +226,16 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 9233,
+   "ms": 2045,
    "header": "observation_date,DFF",
-   "n": 26468,
+   "n": 26473,
    "first": "1954-07-01",
-   "last": "2026-12-17",
+   "last": "2026-12-22",
    "last_value": 4.14,
    "freq": "D",
    "span_years": 72.5,
-   "age_days": 4,
-   "ms_total": 9269
+   "age_days": 6,
+   "ms_total": 2070
   },
   {
    "id": "us.dgs2",
@@ -204,13 +243,33 @@
    "series": "Lợi suất 2 năm",
    "source": "FRED DGS2",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8044,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8045
+   "ok": true,
+   "status": 200,
+   "ms": 3028,
+   "header": "observation_date,DGS2",
+   "n": 12636,
+   "first": "1976-06-01",
+   "last": "2026-12-22",
+   "last_value": 4.85,
+   "freq": "D",
+   "span_years": 50.6,
+   "age_days": 6,
+   "missing_recent_count": 22,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 3040
   },
   {
    "id": "us.dgs10",
@@ -218,13 +277,33 @@
    "series": "Lợi suất 10 năm",
    "source": "FRED DGS10",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8202,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8203
+   "ok": true,
+   "status": 200,
+   "ms": 1071,
+   "header": "observation_date,DGS10",
+   "n": 16228,
+   "first": "1962-01-02",
+   "last": "2026-12-22",
+   "last_value": 5.02,
+   "freq": "D",
+   "span_years": 65.0,
+   "age_days": 6,
+   "missing_recent_count": 22,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 1099
   },
   {
    "id": "us.t10y2y",
@@ -232,13 +311,33 @@
    "series": "Độ dốc 10 năm − 2 năm",
    "source": "FRED T10Y2Y",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 10052,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 10053
+   "ok": true,
+   "status": 200,
+   "ms": 2045,
+   "header": "observation_date,T10Y2Y",
+   "n": 12638,
+   "first": "1976-06-01",
+   "last": "2026-12-24",
+   "last_value": 0.19,
+   "freq": "D",
+   "span_years": 50.6,
+   "age_days": 4,
+   "missing_recent_count": 22,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 2058
   },
   {
    "id": "us.t10y3m",
@@ -246,13 +345,33 @@
    "series": "Độ dốc 10 năm − 3 tháng",
    "source": "FRED T10Y3M",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 9574,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 9575
+   "ok": true,
+   "status": 200,
+   "ms": 3032,
+   "header": "observation_date,T10Y3M",
+   "n": 11247,
+   "first": "1982-01-04",
+   "last": "2026-12-24",
+   "last_value": 0.58,
+   "freq": "D",
+   "span_years": 45.0,
+   "age_days": 4,
+   "missing_recent_count": 22,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 3043
   },
   {
    "id": "us.nfci",
@@ -260,13 +379,18 @@
    "series": "Chỉ số điều kiện tài chính NFCI",
    "source": "FRED NFCI",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8076,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8077
+   "ok": true,
+   "status": 200,
+   "ms": 2023,
+   "header": "observation_date,NFCI",
+   "n": 2920,
+   "first": "1971-01-08",
+   "last": "2026-12-18",
+   "last_value": -0.438,
+   "freq": "W",
+   "span_years": 55.9,
+   "age_days": 10,
+   "ms_total": 2026
   },
   {
    "id": "us.hy_oas",
@@ -276,24 +400,23 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 10031,
+   "ms": 3026,
    "header": "observation_date,BAMLH0A0HYM2",
    "n": 786,
-   "first": "2023-12-19",
-   "last": "2026-12-17",
-   "last_value": 3.71,
+   "first": "2023-12-26",
+   "last": "2026-12-23",
+   "last_value": 3.55,
    "freq": "D",
    "span_years": 3.0,
-   "age_days": 4,
-   "missing_recent_count": 5,
+   "age_days": 5,
+   "missing_recent_count": 4,
    "missing_recent": [
-    "2024-12-25",
     "2025-01-01",
     "2025-04-18",
     "2025-12-25",
     "2026-01-01"
    ],
-   "ms_total": 10033
+   "ms_total": 3027
   },
   {
    "id": "us.baa10y",
@@ -301,13 +424,33 @@
    "series": "Chênh lệch Baa − 10 năm (Moody's)",
    "source": "FRED BAA10Y",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8044,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8045
+   "ok": true,
+   "status": 200,
+   "ms": 1059,
+   "header": "observation_date,BAA10Y",
+   "n": 10244,
+   "first": "1986-01-02",
+   "last": "2026-12-23",
+   "last_value": 1.58,
+   "freq": "D",
+   "span_years": 41.0,
+   "age_days": 5,
+   "missing_recent_count": 23,
+   "missing_recent": [
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-04-03",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 1069
   },
   {
    "id": "us.usd_broad",
@@ -315,13 +458,33 @@
    "series": "Chỉ số USD rộng (Fed)",
    "source": "FRED DTWEXBGS",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 9152,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 9153
+   "ok": true,
+   "status": 200,
+   "ms": 1072,
+   "header": "observation_date,DTWEXBGS",
+   "n": 5255,
+   "first": "2006-01-02",
+   "last": "2026-12-18",
+   "last_value": 125.8799,
+   "freq": "D",
+   "span_years": 21.0,
+   "age_days": 10,
+   "missing_recent_count": 21,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 1077
   },
   {
    "id": "us.pmi_philly",
@@ -329,13 +492,18 @@
    "series": "Khảo sát sản xuất Philadelphia Fed",
    "source": "FRED GACDFSA066MSFRBPHI",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8066,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8066
+   "ok": true,
+   "status": 200,
+   "ms": 2364,
+   "header": "observation_date,GACDFSA066MSFRBPHI",
+   "n": 704,
+   "first": "1968-05-01",
+   "last": "2026-12-01",
+   "last_value": 2.3,
+   "freq": "M",
+   "span_years": 58.6,
+   "age_days": 27,
+   "ms_total": 2365
   },
   {
    "id": "us.cfnai",
@@ -343,13 +511,18 @@
    "series": "Chỉ số hoạt động Chicago Fed",
    "source": "FRED CFNAI",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8046,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8047
+   "ok": true,
+   "status": 200,
+   "ms": 2518,
+   "header": "observation_date,CFNAI",
+   "n": 717,
+   "first": "1967-03-01",
+   "last": "2026-11-01",
+   "last_value": -0.15,
+   "freq": "M",
+   "span_years": 59.7,
+   "age_days": 57,
+   "ms_total": 2519
   },
   {
    "id": "us.bci_oecd",
@@ -357,13 +530,18 @@
    "series": "Niềm tin kinh doanh Mỹ (OECD)",
    "source": "FRED BSCICP03USM665S",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8066,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8066
+   "ok": true,
+   "status": 200,
+   "ms": 3204,
+   "header": "observation_date,BSCICP03USM665S",
+   "n": 889,
+   "first": "1950-01-01",
+   "last": "2024-01-01",
+   "last_value": 98.96989,
+   "freq": "M",
+   "span_years": 74.0,
+   "age_days": 1092,
+   "ms_total": 3206
   },
   {
    "id": "px.nasdaq_fred",
@@ -373,16 +551,16 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 9075,
+   "ms": 2029,
    "header": "observation_date,NASDAQCOM",
-   "n": 14087,
+   "n": 14091,
    "first": "1971-02-05",
-   "last": "2026-12-18",
-   "last_value": 24888.18,
+   "last": "2026-12-24",
+   "last_value": 25187.15,
    "freq": "D",
    "span_years": 55.9,
-   "age_days": 3,
-   "missing_recent_count": 19,
+   "age_days": 4,
+   "missing_recent_count": 18,
    "missing_recent": [
     "2025-06-19",
     "2025-07-04",
@@ -397,7 +575,7 @@
     "2026-06-19",
     "2026-07-03"
    ],
-   "ms_total": 9097
+   "ms_total": 2043
   },
   {
    "id": "px.spx_fred",
@@ -407,16 +585,16 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 8020,
+   "ms": 3067,
    "header": "observation_date,SP500",
-   "n": 2513,
-   "first": "2016-12-19",
-   "last": "2026-12-17",
-   "last_value": 7196.6,
+   "n": 2512,
+   "first": "2016-12-27",
+   "last": "2026-12-23",
+   "last_value": 7378.44,
    "freq": "D",
    "span_years": 10.0,
-   "age_days": 4,
-   "missing_recent_count": 21,
+   "age_days": 5,
+   "missing_recent_count": 20,
    "missing_recent": [
     "2025-09-01",
     "2025-11-27",
@@ -431,7 +609,7 @@
     "2026-09-07",
     "2026-11-26"
    ],
-   "ms_total": 8023
+   "ms_total": 3069
   },
   {
    "id": "px.brent_fred",
@@ -441,16 +619,16 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 9020,
+   "ms": 2097,
    "header": "observation_date,DCOILBRENTEU",
-   "n": 9152,
+   "n": 9157,
    "first": "1987-05-20",
-   "last": "2026-12-15",
-   "last_value": 83.33,
+   "last": "2026-12-22",
+   "last_value": 93.05,
    "freq": "D",
    "span_years": 39.6,
    "age_days": 6,
-   "missing_recent_count": 16,
+   "missing_recent_count": 14,
    "missing_recent": [
     "2025-04-21",
     "2025-05-05",
@@ -465,7 +643,7 @@
     "2026-05-25",
     "2026-08-31"
    ],
-   "ms_total": 9034
+   "ms_total": 2107
   },
   {
    "id": "cn.usdcny_fred",
@@ -473,13 +651,33 @@
    "series": "USD/CNY (Fed H.10)",
    "source": "FRED DEXCHUS",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8115,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8116
+   "ok": true,
+   "status": 200,
+   "ms": 2141,
+   "header": "observation_date,DEXCHUS",
+   "n": 11473,
+   "first": "1981-01-02",
+   "last": "2026-12-18",
+   "last_value": 6.703,
+   "freq": "D",
+   "span_years": 46.0,
+   "age_days": 10,
+   "missing_recent_count": 21,
+   "missing_recent": [
+    "2025-11-27",
+    "2025-12-25",
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-10-12",
+    "2026-11-11",
+    "2026-11-26"
+   ],
+   "ms_total": 2152
   },
   {
    "id": "cn.cpi_oecd_fred",
@@ -487,13 +685,18 @@
    "series": "CPI Trung Quốc (OECD qua FRED)",
    "source": "FRED CHNCPIALLMINMEI",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 9053,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 9054
+   "ok": true,
+   "status": 200,
+   "ms": 3320,
+   "header": "observation_date,CHNCPIALLMINMEI",
+   "n": 388,
+   "first": "1993-01-01",
+   "last": "2025-04-01",
+   "last_value": 115.0297,
+   "freq": "M",
+   "span_years": 32.2,
+   "age_days": 636,
+   "ms_total": 3321
   },
   {
    "id": "world.jp_call_fred",
@@ -501,13 +704,18 @@
    "series": "Lãi suất qua đêm Nhật (OECD)",
    "source": "FRED IRSTCI01JPM156N",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "FRED không trả CSV",
-   "status": 403,
-   "ms": 8051,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 8052
+   "ok": true,
+   "status": 200,
+   "ms": 1164,
+   "header": "observation_date,IRSTCI01JPM156N",
+   "n": 497,
+   "first": "1985-07-01",
+   "last": "2026-11-01",
+   "last_value": 1.228,
+   "freq": "M",
+   "span_years": 41.3,
+   "age_days": 57,
+   "ms_total": 1164
   },
   {
    "id": "us.fred_vintage",
@@ -515,13 +723,15 @@
    "series": "PAYEMS theo vintage 2020-02-10",
    "source": "FRED vintage",
    "host": "fred.stlouisfed.org",
-   "ok": false,
-   "error": "không lấy được vintage",
-   "status": 403,
-   "ms": 9056,
-   "content_type": "text/html",
-   "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;fred&#46;stlouisfed&#46;org&#47;graph&#47;fredgraph&#46;csv&#63;\" on this server.<P> Reference&#32;&#35;1",
-   "ms_total": 9057
+   "ok": true,
+   "status": 200,
+   "ms": 3506,
+   "vintage_date": "2020-02-10",
+   "vintage_last_obs": "2026-11-01",
+   "value_2019_12_vintage": "151794",
+   "value_2019_12_current": "151794",
+   "vintage_works": false,
+   "ms_total": 6880
   },
   {
    "id": "meta.fred_api_nokey",
@@ -531,10 +741,10 @@
    "host": "api.stlouisfed.org",
    "ok": true,
    "status": 400,
-   "ms": 282,
+   "ms": 227,
    "snippet": "{\"error_code\":400,\"error_message\":\"Bad Request. Variable api_key is not set. Read https:\\/\\/fred.stlouisfed.org\\/docs\\/api\\/api_key.html for more information.\"}",
    "note": "mã 400 = API trả lời, chỉ thiếu api_key",
-   "ms_total": 283
+   "ms_total": 228
   },
   {
    "id": "px.btc_binance",
@@ -544,16 +754,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 1313,
+   "ms": 819,
    "first": "2017-08-17",
-   "last": "2026-12-20",
-   "last_value": 46442.97,
-   "n": 3413,
+   "last": "2026-12-27",
+   "last_value": 49282.2,
+   "n": 3420,
    "freq": "D",
-   "span_years": 9.3,
+   "span_years": 9.4,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 1615
+   "ms_total": 1121
   },
   {
    "id": "px.eth_binance",
@@ -563,16 +773,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 319,
+   "ms": 203,
    "first": "2017-08-17",
-   "last": "2026-12-20",
-   "last_value": 1541.58,
-   "n": 3413,
+   "last": "2026-12-27",
+   "last_value": 1578.97,
+   "n": 3420,
    "freq": "D",
-   "span_years": 9.3,
+   "span_years": 9.4,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 620
+   "ms_total": 503
   },
   {
    "id": "px.sol_binance",
@@ -582,16 +792,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 320,
+   "ms": 202,
    "first": "2020-08-11",
-   "last": "2026-12-20",
-   "last_value": 59.5,
-   "n": 2323,
+   "last": "2026-12-27",
+   "last_value": 59.79,
+   "n": 2330,
    "freq": "D",
    "span_years": 6.4,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 620
+   "ms_total": 503
   },
   {
    "id": "px.doge_binance",
@@ -601,16 +811,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 319,
+   "ms": 202,
    "first": "2019-07-05",
-   "last": "2026-12-20",
-   "last_value": 0.04884,
-   "n": 2726,
+   "last": "2026-12-27",
+   "last_value": 0.04804,
+   "n": 2733,
    "freq": "D",
    "span_years": 7.5,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 621
+   "ms_total": 502
   },
   {
    "id": "px.trx_binance",
@@ -620,16 +830,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 319,
+   "ms": 202,
    "first": "2018-06-11",
-   "last": "2026-12-20",
-   "last_value": 0.2802,
-   "n": 3115,
+   "last": "2026-12-27",
+   "last_value": 0.2866,
+   "n": 3122,
    "freq": "D",
    "span_years": 8.5,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 620
+   "ms_total": 502
   },
   {
    "id": "px.paxg_binance",
@@ -639,16 +849,16 @@
    "host": "data-api.binance.vision",
    "ok": true,
    "status": 200,
-   "ms": 322,
+   "ms": 212,
    "first": "2020-08-28",
-   "last": "2026-12-20",
-   "last_value": 3652.92,
-   "n": 2306,
+   "last": "2026-12-27",
+   "last_value": 3598.69,
+   "n": 2313,
    "freq": "D",
    "span_years": 6.3,
    "age_days": 1,
    "note": "nến ngày UTC; n = số ngày",
-   "ms_total": 623
+   "ms_total": 512
   },
   {
    "id": "px.btc_cm",
@@ -658,16 +868,16 @@
    "host": "community-api.coinmetrics.io",
    "ok": true,
    "status": 200,
-   "ms": 156,
+   "ms": 720,
    "first": "2010-07-18",
-   "last": "2026-12-20",
-   "last_value": 46324.2614836236,
-   "n": 6000,
+   "last": "2026-12-27",
+   "last_value": 49161.3674623904,
+   "n": 6007,
    "freq": "D",
    "span_years": 16.4,
    "age_days": 1,
    "note": "n = số ngày từ đầu tới cuối",
-   "ms_total": 857
+   "ms_total": 1422
   },
   {
    "id": "px.sol_cm",
@@ -677,16 +887,16 @@
    "host": "community-api.coinmetrics.io",
    "ok": true,
    "status": 200,
-   "ms": 71,
+   "ms": 206,
    "first": "2020-04-10",
-   "last": "2026-12-20",
-   "last_value": 59.3179444427207,
-   "n": 2446,
+   "last": "2026-12-27",
+   "last_value": 59.6287442357329,
+   "n": 2453,
    "freq": "D",
    "span_years": 6.7,
    "age_days": 1,
    "note": "n = số ngày từ đầu tới cuối",
-   "ms_total": 773
+   "ms_total": 907
   },
   {
    "id": "px.trx_cm",
@@ -696,16 +906,16 @@
    "host": "community-api.coinmetrics.io",
    "ok": true,
    "status": 200,
-   "ms": 55,
+   "ms": 240,
    "first": "2018-06-25",
-   "last": "2026-12-20",
-   "last_value": 0.27982077173594,
-   "n": 3101,
+   "last": "2026-12-27",
+   "last_value": 0.286337707541477,
+   "n": 3108,
    "freq": "D",
    "span_years": 8.5,
    "age_days": 1,
    "note": "n = số ngày từ đầu tới cuối",
-   "ms_total": 756
+   "ms_total": 940
   },
   {
    "id": "px.btc_kraken",
@@ -715,17 +925,17 @@
    "host": "api.kraken.com",
    "ok": true,
    "status": 200,
-   "ms": 38,
+   "ms": 196,
    "pair_key": "XXBTZUSD",
    "note": "chỉ 720 nến gần nhất; nến cuối là ngày đang chạy",
    "n": 721,
-   "first": "2024-12-31",
-   "last": "2026-12-21",
-   "last_value": 45856.5,
+   "first": "2025-01-07",
+   "last": "2026-12-28",
+   "last_value": 48643.2,
    "freq": "D",
    "span_years": 2.0,
    "age_days": 0,
-   "ms_total": 40
+   "ms_total": 197
   },
   {
    "id": "px.crypto_cg_simple",
@@ -735,16 +945,16 @@
    "host": "api.coingecko.com",
    "ok": true,
    "status": 200,
-   "ms": 92,
+   "ms": 121,
    "values": {
-    "bitcoin": 45882,
-    "ethereum": 1515.73,
-    "solana": 58.67,
-    "dogecoin": 0.04801617,
-    "tron": 0.279129
+    "bitcoin": 48687,
+    "ethereum": 1563.16,
+    "solana": 59.44,
+    "dogecoin": 0.04784748,
+    "tron": 0.285869
    },
-   "last": "2026-12-21",
-   "ms_total": 92
+   "last": "2026-12-28",
+   "ms_total": 121
   },
   {
    "id": "px.spx_yahoo",
@@ -755,10 +965,10 @@
    "ok": false,
    "error": "Yahoo lỗi: Too Many Requests",
    "status": 429,
-   "ms": 77,
+   "ms": 40,
    "content_type": "text/html",
    "snippet": "Too Many Requests",
-   "ms_total": 77
+   "ms_total": 40
   },
   {
    "id": "px.spx_stooq",
@@ -767,12 +977,8 @@
    "source": "Stooq",
    "host": "stooq.com",
    "ok": false,
-   "error": "Stooq không trả CSV (cần apikey)",
-   "status": 200,
-   "ms": 449,
-   "content_type": "text/html; charset=utf-8",
-   "snippet": "<!DOCTYPE html><html><head><meta charset=\"utf-8\"><meta name=\"robots\" content=\"noindex,nofollow\"></head><body><noscript>This site requires JavaScript to verify your browser. Please enable JavaScript and reload.</noscript><script nonce=\"ULafI",
-   "ms_total": 452
+   "error": "ConnectTimeout: HTTPSConnectionPool(host='stooq.com', port=443): Max retries exceeded with url: /q/d/l/?s=%5Espx&i=m (Caused by ConnectTimeoutError(<HTTPSConnection(host='stooq.com', port=443) at 0x7f55640f8da0>, 'Connection to stooq.com timed out. (connect timeout=10)'))",
+   "ms_total": 20198
   },
   {
    "id": "px.cnbc_quote",
@@ -782,56 +988,56 @@
    "host": "quote.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 150,
+   "ms": 495,
    "quotes": {
     ".STI": {
-     "last": "4,719.99",
-     "time": "2026-12-21T09:03:00.000+0800",
+     "last": "4,811.50",
+     "time": "2026-12-28T09:56:00.000+0800",
      "name": "Straits Times Index"
     },
     ".SETI": {
-     "last": "1,441.21",
-     "time": "2026-12-18",
+     "last": "1,467.69",
+     "time": "2026-12-25",
      "name": "SET Composite Index"
     },
     ".SPX": {
-     "last": "7,301.33",
-     "time": "2026-12-18",
+     "last": "7,430.93",
+     "time": "2026-12-24",
      "name": "S&P 500 Index"
     },
     ".IXIC": {
-     "last": "24,888.179",
-     "time": "2026-12-18",
+     "last": "25,187.151",
+     "time": "2026-12-24",
      "name": "NASDAQ Composite"
     },
     ".DXY": {
-     "last": "106.271",
-     "time": "2026-12-20T20:18:06.000-0500",
+     "last": "106.253",
+     "time": "2026-12-27T21:11:36.000-0500",
      "name": "ICE U.S. Dollar Index"
     },
     "@LCO.1": {
-     "last": "90.31",
-     "time": "2026-12-21T02:08:04.000+0100",
+     "last": "90.54",
+     "time": "2026-12-28T03:01:33.000+0100",
      "name": "ICE Brent Crude (Feb'27)"
     },
     "@GC.1": {
-     "last": "3,693.10",
-     "time": "2026-12-20T20:08:03.000-0500",
+     "last": "3,627.60",
+     "time": "2026-12-27T21:01:35.000-0500",
      "name": "Gold COMEX (Feb'27)"
     },
     "VND=": {
-     "last": "26,045.00",
-     "time": "2026-12-18T04:40:00.000-0500",
+     "last": "25,890.00",
+     "time": "2026-12-24T23:36:00.000-0500",
      "name": "US Dollar/Vietnam Dong FX Spot Rate"
     },
     "US10Y": {
-     "last": "4.981%",
-     "time": "2026-12-20T20:15:38.000-0500",
+     "last": "5.007%",
+     "time": "2026-12-27T21:11:35.000-0500",
      "name": "U.S. 10 Year Treasury"
     }
    },
    "note": "chỉ có giá hiện tại",
-   "ms_total": 150
+   "ms_total": 496
   },
   {
    "id": "px.cnbc_bars_sti",
@@ -841,15 +1047,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 372,
-   "n": 6883,
+   "ms": 769,
+   "n": 6888,
    "first": "1999-08-31",
-   "last": "2026-12-18",
-   "last_value": 4705.43,
+   "last": "2026-12-24",
+   "last_value": 4825.7,
    "freq": "D",
    "span_years": 27.3,
-   "age_days": 3,
-   "ms_total": 390
+   "age_days": 4,
+   "ms_total": 793
   },
   {
    "id": "px.cnbc_bars_seti",
@@ -859,15 +1065,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 561,
-   "n": 9029,
+   "ms": 1211,
+   "n": 9034,
    "first": "1990-01-02",
-   "last": "2026-12-18",
-   "last_value": 1441.21,
+   "last": "2026-12-25",
+   "last_value": 1467.69,
    "freq": "D",
    "span_years": 37.0,
    "age_days": 3,
-   "ms_total": 583
+   "ms_total": 1226
   },
   {
    "id": "px.cnbc_bars_spx",
@@ -877,15 +1083,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 423,
-   "n": 9310,
+   "ms": 846,
+   "n": 9315,
    "first": "1990-01-02",
-   "last": "2026-12-18",
-   "last_value": 7301.33,
+   "last": "2026-12-24",
+   "last_value": 7430.93,
    "freq": "D",
    "span_years": 37.0,
-   "age_days": 3,
-   "ms_total": 444
+   "age_days": 4,
+   "ms_total": 860
   },
   {
    "id": "px.cnbc_bars_lco_1",
@@ -895,15 +1101,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 178,
-   "n": 9254,
+   "ms": 833,
+   "n": 9258,
    "first": "1990-10-09",
-   "last": "2026-12-18",
-   "last_value": 90.02,
+   "last": "2026-12-24",
+   "last_value": 90.8,
    "freq": "D",
    "span_years": 36.2,
-   "age_days": 3,
-   "ms_total": 200
+   "age_days": 4,
+   "ms_total": 849
   },
   {
    "id": "px.cnbc_bars_gc_1",
@@ -913,15 +1119,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 1335,
-   "n": 9322,
+   "ms": 795,
+   "n": 9326,
    "first": "1990-01-02",
-   "last": "2026-12-18",
-   "last_value": 3677.9,
+   "last": "2026-12-24",
+   "last_value": 3646.7,
    "freq": "D",
    "span_years": 37.0,
-   "age_days": 3,
-   "ms_total": 1359
+   "age_days": 4,
+   "ms_total": 810
   },
   {
    "id": "px.cnbc_bars_dxy",
@@ -931,15 +1137,15 @@
    "host": "ts-api.cnbc.com",
    "ok": true,
    "status": 200,
-   "ms": 739,
-   "n": 9716,
+   "ms": 1314,
+   "n": 9721,
    "first": "1990-01-01",
-   "last": "2026-12-20",
-   "last_value": 106.441,
+   "last": "2026-12-24",
+   "last_value": 106.064,
    "freq": "D",
    "span_years": 37.0,
-   "age_days": 1,
-   "ms_total": 762
+   "age_days": 4,
+   "ms_total": 1330
   },
   {
    "id": "px.vnindex_dnse",
@@ -949,15 +1155,15 @@
    "host": "services.entrade.com.vn",
    "ok": true,
    "status": 200,
-   "ms": 2107,
-   "n": 6388,
+   "ms": 2128,
+   "n": 6393,
    "first": "2000-07-28",
-   "last": "2026-12-18",
-   "last_value": 1643.33,
+   "last": "2026-12-25",
+   "last_value": 1573.14,
    "freq": "D",
    "span_years": 26.4,
    "age_days": 3,
-   "ms_total": 2120
+   "ms_total": 2139
   },
   {
    "id": "px.vnindex_vndirect",
@@ -967,15 +1173,15 @@
    "host": "dchart-api.vndirect.com.vn",
    "ok": true,
    "status": 200,
-   "ms": 2401,
-   "n": 2326,
+   "ms": 1919,
+   "n": 2332,
    "first": "2017-08-24",
-   "last": "2026-12-18",
-   "last_value": 1643.33,
+   "last": "2026-12-28",
+   "last_value": 1569.6,
    "freq": "D",
    "span_years": 9.3,
-   "age_days": 3,
-   "ms_total": 2407
+   "age_days": 0,
+   "ms_total": 1923
   },
   {
    "id": "vn.foreign_cafef",
@@ -985,8 +1191,8 @@
    "host": "s.cafef.vn",
    "ok": true,
    "status": 200,
-   "ms": 3995,
-   "n": 101206,
+   "ms": 1812,
+   "n": 175393,
    "fields": [
     "Symbol",
     "Ngay",
@@ -1000,11 +1206,11 @@
     "RoomConLai",
     "DangSoHuu"
    ],
-   "latest_row": "{\"Symbol\": \"AAA\", \"Ngay\": \"17/12/2026\", \"KLGDRong\": -161200, \"GTDGRong\": -1004348000, \"ThayDoi\": \"6,22 (+0,65%)\", \"KLMua\": 17600, \"GtMua\": 109446000, \"KLBan\": 178800, \"GtBan\": 1113794000, \"RoomConLai\": 386502563, \"DangSoHuu\": 1.84}",
-   "last": "2026-12-17",
-   "age_days": 4,
-   "first": "2026-12-17",
-   "ms_total": 8199
+   "latest_row": "{\"Symbol\": \"AAA\", \"Ngay\": \"25/12/2026\", \"KLGDRong\": 43000, \"GTDGRong\": 259465000, \"ThayDoi\": \"5,97 (-0,17%)\", \"KLMua\": 87100, \"GtMua\": 522702000, \"KLBan\": 44100, \"GtBan\": 263237000, \"RoomConLai\": 387189163, \"DangSoHuu\": 1.66}",
+   "last": "2026-12-25",
+   "age_days": 3,
+   "first": "2026-12-25",
+   "ms_total": 3399
   },
   {
    "id": "px.set_setweb",
@@ -1015,10 +1221,10 @@
    "ok": false,
    "error": "set.or.th API lỗi",
    "status": 403,
-   "ms": 353,
+   "ms": 131,
    "content_type": "text/html",
    "snippet": "<html style=\"height:100%\"><head><META NAME=\"ROBOTS\" CONTENT=\"NOINDEX, NOFOLLOW\"><meta name=\"format-detection\" content=\"telephone=no\"><meta name=\"viewport\" content=\"initial-scale=1.0\"><meta http-equiv=\"X-UA-Compatible\" content=\"IE=edge,chrom",
-   "ms_total": 353
+   "ms_total": 132
   },
   {
    "id": "px.commodity_pink",
@@ -1028,7 +1234,7 @@
    "host": "thedocs.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 84,
+   "ms": 92,
    "bytes": 765246,
    "brent": {
     "n": 780,
@@ -1037,7 +1243,7 @@
     "last_value": 73.833,
     "freq": "M",
     "span_years": 64.9,
-    "age_days": 750
+    "age_days": 757
    },
    "gold": {
     "n": 780,
@@ -1046,12 +1252,12 @@
     "last_value": 2648.01,
     "freq": "M",
     "span_years": 64.9,
-    "age_days": 750
+    "age_days": 757
    },
    "first": "1960-01-01",
    "last": "2024-12-01",
    "freq": "M",
-   "ms_total": 651
+   "ms_total": 438
   },
   {
    "id": "px.brent_eia",
@@ -1061,11 +1267,11 @@
    "host": "www.eia.gov",
    "ok": false,
    "status": 403,
-   "ms": 90,
+   "ms": 80,
    "bytes": 413,
    "content_type": "text/html",
    "note": "Brent ngày từ EIA (file .xls, cần xlrd để đọc)",
-   "ms_total": 91
+   "ms_total": 80
   },
   {
    "id": "px.gold_lbma_pm",
@@ -1076,10 +1282,10 @@
    "ok": false,
    "error": "LBMA không trả JSON",
    "status": 403,
-   "ms": 63,
+   "ms": 45,
    "content_type": "text/html; charset=UTF-8",
    "snippet": "<!DOCTYPE html> <!--[if lt IE 7]> <html class=\"no-js ie6 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 7]> <html class=\"no-js ie7 oldie\" lang=\"en-US\"> <![endif]--> <!--[if IE 8]> <html class=\"no-js ie8 oldie\" lang=\"en-US\"> <![endif]--> <!--[",
-   "ms_total": 63
+   "ms_total": 45
   },
   {
    "id": "px.gold_fawaz",
@@ -1089,11 +1295,11 @@
    "host": "cdn.jsdelivr.net",
    "ok": true,
    "status": 200,
-   "ms": 98,
-   "last": "2026-12-20",
-   "last_value": 0.0002736739,
+   "ms": 44,
+   "last": "2026-12-27",
+   "last_value": 0.0002747466,
    "note": "1 USD đổi ra ounce vàng",
-   "ms_total": 98
+   "ms_total": 45
   },
   {
    "id": "px.gold_fawaz_2024",
@@ -1103,11 +1309,11 @@
    "host": "cdn.jsdelivr.net",
    "ok": true,
    "status": 200,
-   "ms": 220,
+   "ms": 297,
    "last": "2024-03-06",
    "last_value": 0.0004700036,
    "note": "1 USD đổi ra ounce vàng",
-   "ms_total": 220
+   "ms_total": 297
   },
   {
    "id": "px.usdvnd_vcb",
@@ -1117,13 +1323,13 @@
    "host": "portal.vietcombank.com.vn",
    "ok": true,
    "status": 200,
-   "ms": 990,
-   "last": "12/21/2026 8:12:09 AM",
-   "last_value": "26,250.00",
-   "buy": "25,840.00",
-   "transfer": "25,870.00",
+   "ms": 299,
+   "last": "12/28/2026 9:04:38 AM",
+   "last_value": "26,090.00",
+   "buy": "25,680.00",
+   "transfer": "25,710.00",
    "note": "chỉ có tỷ giá hiện tại",
-   "ms_total": 992
+   "ms_total": 299
   },
   {
    "id": "px.usdvnd_erapi",
@@ -1133,11 +1339,11 @@
    "host": "open.er-api.com",
    "ok": true,
    "status": 200,
-   "ms": 305,
-   "last_value": 26056.814955,
-   "last": "Mon, 21 Dec 2026 00:02:31 +0000",
+   "ms": 530,
+   "last_value": 25920.443186,
+   "last": "Mon, 28 Dec 2026 00:02:31 +0000",
    "note": "chỉ có tỷ giá mới nhất",
-   "ms_total": 305
+   "ms_total": 530
   },
   {
    "id": "px.usdvnd_fawaz",
@@ -1147,11 +1353,11 @@
    "host": "cdn.jsdelivr.net",
    "ok": true,
    "status": 200,
-   "ms": 25,
-   "last": "2026-12-20",
-   "last_value": 26052.18009268,
+   "ms": 7,
+   "last": "2026-12-27",
+   "last_value": 25957.3261841,
    "note": "1 USD đổi ra VND",
-   "ms_total": 26
+   "ms_total": 8
   },
   {
    "id": "px.usdvnd_fawaz_2024",
@@ -1161,11 +1367,11 @@
    "host": "cdn.jsdelivr.net",
    "ok": true,
    "status": 200,
-   "ms": 17,
+   "ms": 11,
    "last": "2024-03-06",
    "last_value": 24803.92523426,
    "note": "1 USD đổi ra VND",
-   "ms_total": 17
+   "ms_total": 11
   },
   {
    "id": "px.ust10y_treasury",
@@ -1175,16 +1381,16 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 179,
+   "ms": 313,
    "note": "mỗi lần gọi một năm (2026)",
-   "n": 242,
+   "n": 246,
    "first": "2026-01-02",
-   "last": "2026-12-18",
-   "last_value": 4.98,
+   "last": "2026-12-24",
+   "last_value": 5.04,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 3,
-   "ms_total": 190
+   "age_days": 4,
+   "ms_total": 327
   },
   {
    "id": "px.ust10y_treasury_1990",
@@ -1194,7 +1400,7 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 81,
+   "ms": 245,
    "note": "mỗi lần gọi một năm (1990)",
    "n": 250,
    "first": "1990-01-02",
@@ -1202,8 +1408,8 @@
    "last_value": 8.08,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 13139,
-   "ms_total": 83
+   "age_days": 13146,
+   "ms_total": 246
   },
   {
    "id": "px.vix_cboe",
@@ -1213,15 +1419,15 @@
    "host": "cdn.cboe.com",
    "ok": true,
    "status": 200,
-   "ms": 129,
-   "n": 9341,
+   "ms": 126,
+   "n": 9345,
    "first": "1990-01-02",
-   "last": "2026-12-18",
-   "last_value": 17.39,
+   "last": "2026-12-24",
+   "last_value": 14.82,
    "freq": "D",
    "span_years": 37.0,
-   "age_days": 3,
-   "ms_total": 201
+   "age_days": 4,
+   "ms_total": 218
   },
   {
    "id": "px.dxy_ecb",
@@ -1231,70 +1437,70 @@
    "host": "data-api.ecb.europa.eu",
    "ok": true,
    "status": 200,
-   "ms": 6227,
+   "ms": 3625,
    "currencies": {
     "CAD": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 1.5453,
+     "last": "2026-12-24",
+     "last_value": 1.5362,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     },
     "CHF": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 0.9293,
+     "last": "2026-12-24",
+     "last_value": 0.9249,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     },
     "GBP": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 0.83648,
+     "last": "2026-12-24",
+     "last_value": 0.83718,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     },
     "JPY": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 172.87,
+     "last": "2026-12-24",
+     "last_value": 173.21,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     },
     "SEK": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 11.283,
+     "last": "2026-12-24",
+     "last_value": 11.238,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     },
     "USD": {
-     "n": 7161,
+     "n": 7165,
      "first": "1999-01-04",
-     "last": "2026-12-18",
-     "last_value": 1.0704,
+     "last": "2026-12-24",
+     "last_value": 1.0695,
      "freq": "D",
      "span_years": 28.0,
-     "age_days": 3
+     "age_days": 4
     }
    },
    "first": "1999-01-04",
-   "last": "2026-12-18",
-   "n": 7161,
+   "last": "2026-12-24",
+   "n": 7165,
    "freq": "D",
-   "age_days": 3,
+   "age_days": 4,
    "note": "đủ 6 đồng tiền thì tính được DXY tổng hợp",
-   "ms_total": 6504
+   "ms_total": 3812
   },
   {
    "id": "vn.stock_gem",
@@ -1304,7 +1510,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 110,
+   "ms": 10329,
    "params": {
     "frequency": "M"
    },
@@ -1315,8 +1521,8 @@
    "last_value": 359.48167783051,
    "freq": "A",
    "span_years": 26.0,
-   "age_days": 354,
-   "ms_total": 1088
+   "age_days": 361,
+   "ms_total": 16565
   },
   {
    "id": "vn.cpi_gem",
@@ -1326,7 +1532,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 63,
+   "ms": 5046,
    "params": {
     "frequency": "M"
    },
@@ -1337,8 +1543,8 @@
    "last_value": 3.74196773555,
    "freq": "A",
    "span_years": 30.0,
-   "age_days": 354,
-   "ms_total": 1027
+   "age_days": 361,
+   "ms_total": 6303
   },
   {
    "id": "vn.ip_gem",
@@ -1348,7 +1554,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 29,
+   "ms": 2691,
    "params": {
     "frequency": "M"
    },
@@ -1359,8 +1565,8 @@
    "last_value": 56668145314.796,
    "freq": "A",
    "span_years": 17.0,
-   "age_days": 719,
-   "ms_total": 997
+   "age_days": 726,
+   "ms_total": 4187
   },
   {
    "id": "vn.exports_gem",
@@ -1370,7 +1576,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 28,
+   "ms": 3404,
    "params": {
     "frequency": "M"
    },
@@ -1381,8 +1587,8 @@
    "last_value": 475164.347934016,
    "freq": "A",
    "span_years": 34.0,
-   "age_days": 719,
-   "ms_total": 1006
+   "age_days": 726,
+   "ms_total": 6075
   },
   {
    "id": "vn.fx_gem",
@@ -1392,7 +1598,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 32,
+   "ms": 497,
    "params": {
     "frequency": "M"
    },
@@ -1403,8 +1609,8 @@
    "last_value": 26245.552755623,
    "freq": "A",
    "span_years": 39.0,
-   "age_days": 354,
-   "ms_total": 1011
+   "age_days": 361,
+   "ms_total": 1919
   },
   {
    "id": "px.set_gem",
@@ -1414,7 +1620,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 27,
+   "ms": 289,
    "params": {
     "frequency": "M"
    },
@@ -1425,8 +1631,8 @@
    "last_value": 205.55698187209,
    "freq": "A",
    "span_years": 31.0,
-   "age_days": 354,
-   "ms_total": 994
+   "age_days": 361,
+   "ms_total": 1491
   },
   {
    "id": "px.sti_gem",
@@ -1436,7 +1642,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 35,
+   "ms": 284,
    "params": {
     "frequency": "M"
    },
@@ -1447,8 +1653,8 @@
    "last_value": 178.5871442498,
    "freq": "A",
    "span_years": 36.0,
-   "age_days": 354,
-   "ms_total": 1002
+   "age_days": 361,
+   "ms_total": 1656
   },
   {
    "id": "cn.ip_gem",
@@ -1458,7 +1664,7 @@
    "host": "api.worldbank.org",
    "ok": true,
    "status": 200,
-   "ms": 24,
+   "ms": 289,
    "params": {
     "frequency": "M"
    },
@@ -1469,8 +1675,8 @@
    "last_value": 8180264276618.95,
    "freq": "A",
    "span_years": 28.0,
-   "age_days": 719,
-   "ms_total": 1021
+   "age_days": 726,
+   "ms_total": 1710
   },
   {
    "id": "meta.dbn_providers",
@@ -1478,13 +1684,123 @@
    "series": "Danh sách nhà cung cấp",
    "source": "DBnomics",
    "host": "api.db.nomics.world",
-   "ok": false,
-   "error": "DBnomics providers lỗi",
-   "status": 500,
-   "ms": 475,
-   "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 475
+   "ok": true,
+   "status": 200,
+   "ms": 698,
+   "n": 94,
+   "present": {
+    "NBS": true,
+    "PBOC": false,
+    "IMF": true,
+    "BIS": true,
+    "OECD": true,
+    "WB": true,
+    "ECB": true,
+    "BOJ": true,
+    "ISM": true,
+    "Eurostat": true,
+    "FED": true,
+    "ADB": false,
+    "GSO": false,
+    "SBV": false
+   },
+   "codes": [
+    "ACOSS",
+    "AFDB",
+    "AIH",
+    "AMECO",
+    "AQICN",
+    "Apple",
+    "BCB",
+    "BCEAO",
+    "BDF",
+    "BEA",
+    "BI",
+    "BIS",
+    "BLS",
+    "BOC",
+    "BOE",
+    "BOJ",
+    "BUBA",
+    "CBO",
+    "CEPII",
+    "CEPREMAP",
+    "CSO",
+    "CWD",
+    "DARES",
+    "DESTATIS",
+    "DGDDI",
+    "DREES",
+    "EC",
+    "ECB",
+    "EIA",
+    "ELSTAT",
+    "ENEDIS",
+    "ENTSOE",
+    "ESRI",
+    "Eurostat",
+    "FAO",
+    "FED",
+    "FH",
+    "FHFA",
+    "Franc-zone",
+    "GGDC",
+    "Google",
+    "ICE",
+    "ILO",
+    "IMF",
+    "INDEC",
+    "INE-SPAIN",
+    "INEGI",
+    "INEPT",
+    "INSEE",
+    "IPP",
+    "ISM",
+    "ISTAT",
+    "JHU",
+    "JILPT",
+    "JRC",
+    "METI",
+    "MOSPI",
+    "NAR",
+    "NBB",
+    "NBS",
+    "ND_GAIN",
+    "OAG",
+    "OBR",
+    "OECD",
+    "ONS",
+    "OpenTable",
+    "RBA",
+    "ROSSTAT",
+    "RTE",
+    "SAFE",
+    "SAIS-CARI",
+    "SAMA",
+    "SARB",
+    "SCB",
+    "SCSMICH",
+    "SECO",
+    "STATCAN",
+    "STATJP",
+    "STATPOL",
+    "TCMB",
+    "TGB",
+    "UNCTAD",
+    "UNDATA",
+    "UNDP",
+    "UNESCO",
+    "UNIDO",
+    "WB",
+    "WHO",
+    "WTO",
+    "citymapper",
+    "meteofrance",
+    "openfisca-tunisia",
+    "oppins",
+    "pole-emploi"
+   ],
+   "ms_total": 698
   },
   {
    "id": "meta.dbn_cn_pmi",
@@ -1492,13 +1808,28 @@
    "series": "Tìm: China PMI",
    "source": "DBnomics search",
    "host": "api.db.nomics.world",
-   "ok": false,
-   "error": "DBnomics search không có kết quả",
-   "status": 500,
-   "ms": 360,
-   "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 360
+   "ok": true,
+   "status": 200,
+   "ms": 354,
+   "hits": [
+    {
+     "provider": "NBS",
+     "dataset": "M_A0B02",
+     "name": "Non-Manufacturing Purchasing Managers' Index",
+     "nb_series": 12,
+     "nb_matching": 2,
+     "indexed_at": "2026-03-08"
+    },
+    {
+     "provider": "NBS",
+     "dataset": "M_A0B03",
+     "name": "Comprehensive PMI output index",
+     "nb_series": 1,
+     "nb_matching": 1,
+     "indexed_at": "2026-03-08"
+    }
+   ],
+   "ms_total": 355
   },
   {
    "id": "meta.dbn_vn_ip",
@@ -1506,13 +1837,76 @@
    "series": "Tìm: Viet Nam industrial production",
    "source": "DBnomics search",
    "host": "api.db.nomics.world",
-   "ok": false,
-   "error": "DBnomics search không có kết quả",
-   "status": 500,
-   "ms": 148,
-   "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 148
+   "ok": true,
+   "status": 200,
+   "ms": 558,
+   "hits": [
+    {
+     "provider": "FAO",
+     "dataset": "FO",
+     "name": "Forestry: Forestry Production and Trade",
+     "nb_series": 76529,
+     "nb_matching": 87,
+     "indexed_at": "2024-05-09"
+    },
+    {
+     "provider": "UNIDO",
+     "dataset": "MONTHLY_IIP",
+     "name": "Monthly Index of Industrial Production (IIP) at the 2-digit level of I",
+     "nb_series": 3544,
+     "nb_matching": 41,
+     "indexed_at": "2022-04-07"
+    },
+    {
+     "provider": "IMF",
+     "dataset": "IFS",
+     "name": "International Financial Statistics (IFS)",
+     "nb_series": 193984,
+     "nb_matching": 36,
+     "indexed_at": "2025-08-26"
+    },
+    {
+     "provider": "FAO",
+     "dataset": "GPP",
+     "name": "Climate Change: Agrifood systems emissions: Emissions from pre and pos",
+     "nb_series": 16641,
+     "nb_matching": 9,
+     "indexed_at": "2024-05-09"
+    },
+    {
+     "provider": "NBB",
+     "dataset": "EXTTRADEBECOM",
+     "name": "Foreign trade - Belgium - Community concept",
+     "nb_series": 9430957,
+     "nb_matching": 6,
+     "indexed_at": "2026-01-16"
+    },
+    {
+     "provider": "NBB",
+     "dataset": "EXTTRADEBENAT",
+     "name": "Foreign trade - Belgium - National concept",
+     "nb_series": 9134387,
+     "nb_matching": 6,
+     "indexed_at": "2026-01-16"
+    },
+    {
+     "provider": "NBB",
+     "dataset": "EXTTRADEVLNAT",
+     "name": "Foreign trade - Flemish region - National concept",
+     "nb_series": 8710391,
+     "nb_matching": 6,
+     "indexed_at": "2026-01-19"
+    },
+    {
+     "provider": "NBB",
+     "dataset": "EXTTRADEBXNAT",
+     "name": "Foreign trade - Region of Brussels-Capital - National concept",
+     "nb_series": 3114633,
+     "nb_matching": 4,
+     "indexed_at": "2026-01-16"
+    }
+   ],
+   "ms_total": 559
   },
   {
    "id": "meta.dbn_vn_cpi",
@@ -1520,13 +1914,76 @@
    "series": "Tìm: Viet Nam consumer price index",
    "source": "DBnomics search",
    "host": "api.db.nomics.world",
-   "ok": false,
-   "error": "DBnomics search không có kết quả",
-   "status": 500,
-   "ms": 160,
-   "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 160
+   "ok": true,
+   "status": 200,
+   "ms": 467,
+   "hits": [
+    {
+     "provider": "IMF",
+     "dataset": "CPI",
+     "name": "Consumer Price Index (CPI)",
+     "nb_series": 29801,
+     "nb_matching": 133,
+     "indexed_at": "2025-08-31"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_NCYR_COI_RT",
+     "name": "National consumer price index (CPI) by COICOP, percentage change from ",
+     "nb_series": 6652,
+     "nb_matching": 36,
+     "indexed_at": "2023-11-07"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_XCPI_COI_RT",
+     "name": "National consumer price index (CPI) by COICOP (2017 = 100)",
+     "nb_series": 6171,
+     "nb_matching": 36,
+     "indexed_at": "2023-11-07"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_NCPD_COI_RT",
+     "name": "National consumer price index (CPI) by COICOP, percentage change from ",
+     "nb_series": 4423,
+     "nb_matching": 24,
+     "indexed_at": "2023-11-07"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_NWGT_COI_NB",
+     "name": "National consumer price index (CPI) by COICOP, country weights",
+     "nb_series": 2038,
+     "nb_matching": 11,
+     "indexed_at": "2023-01-16"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_NWGT_COI_RT",
+     "name": "National consumer price index (CPI) by COICOP, country weights (%)",
+     "nb_series": 2049,
+     "nb_matching": 11,
+     "indexed_at": "2023-11-07"
+    },
+    {
+     "provider": "IMF",
+     "dataset": "IFS",
+     "name": "International Financial Statistics (IFS)",
+     "nb_series": 193984,
+     "nb_matching": 9,
+     "indexed_at": "2025-08-26"
+    },
+    {
+     "provider": "ILO",
+     "dataset": "CPI_ACPI_COI_RT",
+     "name": "National consumer price index (CPI), annual rate of change - discontin",
+     "nb_series": 994,
+     "nb_matching": 4,
+     "indexed_at": "2024-01-01"
+    }
+   ],
+   "ms_total": 467
   },
   {
    "id": "meta.dbn_vn_rate",
@@ -1534,13 +1991,44 @@
    "series": "Tìm: Viet Nam interest rate",
    "source": "DBnomics search",
    "host": "api.db.nomics.world",
-   "ok": false,
-   "error": "DBnomics search không có kết quả",
-   "status": 500,
-   "ms": 147,
-   "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 147
+   "ok": true,
+   "status": 200,
+   "ms": 788,
+   "hits": [
+    {
+     "provider": "OECD",
+     "dataset": "DSD_ETR@DF_ETR_BASELINE",
+     "name": "Effective tax rates - Corporate tax statistics",
+     "nb_series": 3693,
+     "nb_matching": 20,
+     "indexed_at": "2025-12-18"
+    },
+    {
+     "provider": "IMF",
+     "dataset": "IFS",
+     "name": "International Financial Statistics (IFS)",
+     "nb_series": 193984,
+     "nb_matching": 6,
+     "indexed_at": "2025-08-26"
+    },
+    {
+     "provider": "IMF",
+     "dataset": "MFS",
+     "name": "Monetary and Financial Statistics (MFS)",
+     "nb_series": 88271,
+     "nb_matching": 6,
+     "indexed_at": "2025-08-26"
+    },
+    {
+     "provider": "WB",
+     "dataset": "WDI",
+     "name": "World Development Indicators",
+     "nb_series": 396872,
+     "nb_matching": 4,
+     "indexed_at": "2024-06-29"
+    }
+   ],
+   "ms_total": 788
   },
   {
    "id": "meta.dbn_vn_bond",
@@ -1550,11 +2038,11 @@
    "host": "api.db.nomics.world",
    "ok": false,
    "error": "DBnomics search không có kết quả",
-   "status": 500,
-   "ms": 148,
+   "status": 200,
+   "ms": 350,
    "content_type": "application/json",
-   "snippet": "{\"_meta\":{\"version\":\"22.1.17\"},\"message\":\"500 Internal Server Error: The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.\"}",
-   "ms_total": 148
+   "snippet": "{\"_meta\":{\"args\":{\"limit\":8,\"offset\":0,\"q\":\"Viet Nam government bond yield\"},\"version\":\"22.1.17\"},\"results\":{\"docs\":[],\"limit\":8,\"num_found\":0,\"offset\":0}}",
+   "ms_total": 350
   },
   {
    "id": "world.imf_weo",
@@ -1565,10 +2053,10 @@
    "ok": false,
    "error": "IMF DataMapper không trả số",
    "status": 403,
-   "ms": 130,
+   "ms": 103,
    "content_type": "text/html",
    "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;www&#46;imf&#46;org&#47;external&#47;datamapper&#47;api&#47;v1&#47;NGDP&#95;RPCH&#47;WEOWORLD\" on this se",
-   "ms_total": 131
+   "ms_total": 104
   },
   {
    "id": "meta.imf_sdmx",
@@ -1578,91 +2066,91 @@
    "host": "api.imf.org",
    "ok": true,
    "status": 200,
-   "ms": 192,
-   "n": 234,
+   "ms": 971,
+   "n": 235,
    "ids_sample": [
-    "QGDP_WCA_2026_FEB_VINTAGE",
-    "ANEA_2026_FEB_VINTAGE",
-    "PSBS",
-    "QGFS_2026_JAN_VINTAGE",
-    "AI_HUB_AI_JOBS",
-    "AEA",
-    "FM",
-    "AFRREO_2026_APR_VINTAGE",
-    "FA_2026_MAY_VINTAGE",
-    "GDD",
-    "ANEA_2026_APR_VINTAGE",
-    "MFS_FMP_2026_MAY_VINTAGE",
-    "CO2E",
-    "MFS_FMP",
-    "EER_INPUTS_2026_APR_VINTAGE",
-    "LS_2026_APR_VINTAGE",
-    "CPI_WCA_2026_JAN_VINTAGE",
-    "IIPCC_2026_APR_VINTAGE",
-    "ISORA_LATEST_DATA_PUB",
-    "MFS_ODC_2026_FEB_VINTAGE",
-    "NSDP",
-    "CRBRATE",
-    "MPFT",
-    "CPI_WCA_2026_MAY_VINTAGE",
-    "ITG_2026_MAY_VINTAGE",
-    "MFS_FMP_2026_JUNE_VINTAGE",
-    "MFS_FC_2026_JAN_VINTAGE",
-    "MFS_OFC_2026_APR_VINTAGE",
-    "SPE_2026_FEB_VINTAGE",
-    "ENVTX",
-    "AFRREO",
-    "MFS_MA_2026_MAY_VINTAGE",
-    "ANEA",
-    "MFS_FMP_2026_JULY_VINTAGE",
-    "WPCPER",
-    "PI_2026_MAY_VINTAGE",
-    "MFS_MA",
-    "AFRREO_2025_OCT_VINTAGE",
-    "GFS_SOEF",
-    "IIP_2026_JAN_VINTAGE",
-    "PPI_2026_FEB_VINTAGE",
-    "FD",
-    "BOP_2026_APR_VINTAGE",
-    "ER_2026_JAN_VINTAGE",
-    "IMTS_2026_APR_VINTAGE",
-    "EER_2026_APR_VINTAGE",
-    "MFS_OFC_2026_FEB_VINTAGE",
-    "GFS_COFOG",
-    "MFS_DC_2026_APR_VINTAGE",
-    "DIP_2025_DECEMBER_VINTAGE",
-    "RE",
-    "QGDP_WCA_2026_APR_VINTAGE",
-    "MFS_FMP_2026_JAN_VINTAGE",
-    "PI_WCA_2026_JAN_VINTAGE",
-    "WPAIAX",
-    "MFS_FC_2026_APR_VINTAGE",
     "EQ",
-    "IMTS_2025_DEC_VINTAGE",
-    "PI_WCA_2026_MAY_VINTAGE",
-    "ER_2026_APR_VINTAGE",
-    "SRD",
-    "CTOT",
-    "PI_WCA_2026_APR_VINTAGE",
-    "CPI_2026_APR_VINTAGE",
-    "ITG",
-    "IL_2026_APR_VINTAGE",
-    "MFS_FC_2026_MAY_VINTAGE",
-    "QGDP_WCA",
+    "MFS_FC_2026_APR_VINTAGE",
+    "BOP_2026_MAY_VINTAGE",
     "EER_2026_MAY_VINTAGE",
     "INFORMRISK",
-    "IIP_2026_MAY_VINTAGE",
-    "CPI_2026_JAN_VINTAGE",
-    "MFS_FMP_2026_MAR_VINTAGE",
-    "IL_2026_MAY_VINTAGE",
-    "BOP_2026_FEB_VINTAGE",
-    "CCI",
-    "FSIBSIS",
+    "AI_HUB_AI_ADOPTION",
+    "IMTS_2026_MAY_VINTAGE",
+    "DIP_2025_DECEMBER_VINTAGE",
+    "CPI_WCA",
+    "PI_WCA_2026_APR_VINTAGE",
     "WEO_2026_APR_VINTAGE",
-    "MFS_CBS_2026_FEB_VINTAGE",
-    "IIP_2026_APR_VINTAGE"
+    "FSIBSIS",
+    "IIP_2026_APR_VINTAGE",
+    "AI_HUB_AI_INVESTMENT",
+    "ECFIE",
+    "IIP_2026_FEB_VINTAGE",
+    "WPFXI",
+    "ER_2026_APR_VINTAGE",
+    "MFS_FMP_2026_MAR_VINTAGE",
+    "MFS_IR_2026_APR_VINTAGE",
+    "IIP",
+    "MFS_DC_2026_FEB_VINTAGE",
+    "QNEA",
+    "PI_2026_JAN_VINTAGE",
+    "ITG_2026_JAN_VINTAGE",
+    "BOP_AGG_2025_NOVEMBER_VINTAGE",
+    "CPI_2026_APR_VINTAGE",
+    "ITG",
+    "PI_WCA_2026_FEB_VINTAGE",
+    "MFS_OFC_2026_APR_VINTAGE",
+    "PI_WCA",
+    "ER",
+    "NSDP",
+    "ITS",
+    "ITG_2026_MAY_VINTAGE",
+    "MPFT",
+    "FD",
+    "PPI_2026_FEB_VINTAGE",
+    "MFS_OFC",
+    "EER_2026_JAN_VINTAGE",
+    "SDG",
+    "IL_2026_MAY_VINTAGE",
+    "WPCPER",
+    "ENVTX",
+    "PI_2026_MAY_VINTAGE",
+    "GFS_SSUC",
+    "MFS_MA_2026_MAY_VINTAGE",
+    "IL_2026_JAN_VINTAGE",
+    "CPI_WCA_2026_FEB_VINTAGE",
+    "QGDP_WCA_2026_MAY_VINTAGE",
+    "FSICDM",
+    "MFS_FMP_2026_JAN_VINTAGE",
+    "RE",
+    "MFS_MA_2026_JAN_VINTAGE",
+    "MFS_DC_2026_APR_VINTAGE",
+    "FM",
+    "ANEA",
+    "AEA",
+    "GENENVPROEXP",
+    "GFS_COFOG",
+    "MFS_OFC_2026_FEB_VINTAGE",
+    "GS_LEPM",
+    "QNEA_2026_JAN_VINTAGE",
+    "ANEA_2026_APR_VINTAGE",
+    "LS_2026_MAY_VINTAGE",
+    "CPI_WCA_2026_JAN_VINTAGE",
+    "MFS_FMP_2026_SEPTEMBER_VINTAGE",
+    "GDD",
+    "QGDP_WCA_2026_FEB_VINTAGE",
+    "EER",
+    "MFS_CBS",
+    "CSR",
+    "MFS_ODC",
+    "MFS_FMP_2026_MAY_VINTAGE",
+    "CPI_WCA_2026_APR_VINTAGE",
+    "MFS_ODC_2026_FEB_VINTAGE",
+    "GS_LI",
+    "APDREO",
+    "BOP_2026_JAN_VINTAGE",
+    "LS_2026_APR_VINTAGE"
    ],
-   "ms_total": 195
+   "ms_total": 973
   },
   {
    "id": "vn.cpi_imf",
@@ -1672,7 +2160,7 @@
    "host": "api.imf.org",
    "ok": false,
    "error": "ValueError: phản hồi quá 40 MB",
-   "ms_total": 2045
+   "ms_total": 2662
   },
   {
    "id": "vn.fx_imf",
@@ -1682,7 +2170,7 @@
    "host": "api.imf.org",
    "ok": true,
    "status": 200,
-   "ms": 684,
+   "ms": 2031,
    "dims": [
     "COUNTRY",
     "INDICATOR",
@@ -1701,7 +2189,7 @@
      "last_value": 3.904724716907458e-05,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.USD_XDC.PA_RT.M": {
      "n": 439,
@@ -1710,7 +2198,7 @@
      "last_value": 3.916282414090471e-05,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_USD.EOP_RT.M": {
      "n": 439,
@@ -1719,7 +2207,7 @@
      "last_value": 25610.0,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_USD.PA_RT.M": {
      "n": 439,
@@ -1728,7 +2216,7 @@
      "last_value": 25534.42,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_XDR.EOP_RT.M": {
      "n": 439,
@@ -1737,7 +2225,7 @@
      "last_value": 35056.93158080617,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_XDR.PA_RT.M": {
      "n": 439,
@@ -1746,7 +2234,7 @@
      "last_value": 34950.30170333255,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDR_XDC.EOP_RT.M": {
      "n": 439,
@@ -1755,7 +2243,7 @@
      "last_value": 2.852502928543537e-05,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDR_XDC.PA_RT.M": {
      "n": 439,
@@ -1764,7 +2252,7 @@
      "last_value": 2.861205629892027e-05,
      "freq": "M",
      "span_years": 36.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.EUR_XDC.EOP_RT.M": {
      "n": 331,
@@ -1773,7 +2261,7 @@
      "last_value": 3.367303136346549e-05,
      "freq": "M",
      "span_years": 27.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.EUR_XDC.PA_RT.M": {
      "n": 331,
@@ -1782,7 +2270,7 @@
      "last_value": 3.378116312907924e-05,
      "freq": "M",
      "span_years": 27.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_EUR.EOP_RT.M": {
      "n": 331,
@@ -1791,7 +2279,7 @@
      "last_value": 29697.356,
      "freq": "M",
      "span_years": 27.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XDC_EUR.PA_RT.M": {
      "n": 331,
@@ -1800,7 +2288,7 @@
      "last_value": 29602.29629095239,
      "freq": "M",
      "span_years": 27.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.ECU_XDC.EOP_RT.M": {
      "n": 108,
@@ -1809,7 +2297,7 @@
      "last_value": 6.170494147054908e-05,
      "freq": "M",
      "span_years": 8.9,
-     "age_days": 10247
+     "age_days": 10254
     },
     "VNM.ECU_XDC.PA_RT.M": {
      "n": 108,
@@ -1818,7 +2306,7 @@
      "last_value": 6.145384462417486e-05,
      "freq": "M",
      "span_years": 8.9,
-     "age_days": 10247
+     "age_days": 10254
     },
     "VNM.XDC_ECU.EOP_RT.M": {
      "n": 108,
@@ -1827,7 +2315,7 @@
      "last_value": 16206.1575,
      "freq": "M",
      "span_years": 8.9,
-     "age_days": 10247
+     "age_days": 10254
     },
     "VNM.XDC_ECU.PA_RT.M": {
      "n": 108,
@@ -1836,7 +2324,7 @@
      "last_value": 16272.37492,
      "freq": "M",
      "span_years": 8.9,
-     "age_days": 10247
+     "age_days": 10254
     },
     "VNM.USD_XDC.EOP_RT.Q": {
      "n": 146,
@@ -1845,7 +2333,7 @@
      "last_value": 3.967309370784734e-05,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDC_USD.EOP_RT.Q": {
      "n": 146,
@@ -1854,7 +2342,7 @@
      "last_value": 25206.0,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDC_XDR.EOP_RT.Q": {
      "n": 146,
@@ -1863,7 +2351,7 @@
      "last_value": 34181.93751890069,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDR_XDC.EOP_RT.Q": {
      "n": 146,
@@ -1872,7 +2360,7 @@
      "last_value": 2.925521701182258e-05,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.USD_XDC.PA_RT.Q": {
      "n": 145,
@@ -1881,7 +2369,7 @@
      "last_value": 3.97872179583587e-05,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDC_USD.PA_RT.Q": {
      "n": 145,
@@ -1890,7 +2378,7 @@
      "last_value": 25133.7,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDC_XDR.PA_RT.Q": {
      "n": 145,
@@ -1899,7 +2387,7 @@
      "last_value": 34367.70721409394,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XDR_XDC.PA_RT.Q": {
      "n": 145,
@@ -1908,7 +2396,7 @@
      "last_value": 2.909708214663524e-05,
      "freq": "Q",
      "span_years": 36.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.EUR_XDC.EOP_RT.Q": {
      "n": 110,
@@ -1917,14 +2405,14 @@
      "last_value": 3.481928533249722e-05,
      "freq": "Q",
      "span_years": 27.2,
-     "age_days": 264
+     "age_days": 271
     }
    },
    "first": "1990-01-01",
    "last": "2026-08-01",
    "freq": "M",
-   "age_days": 142,
-   "ms_total": 1386
+   "age_days": 149,
+   "ms_total": 2694
   },
   {
    "id": "vn.rates_imf",
@@ -1935,7 +2423,7 @@
    "ok": false,
    "error": "IMF MFS_IR: không có chuỗi nào cho VNM",
    "status": 200,
-   "ms": 268,
+   "ms": 315,
    "content_type": "application/vnd.sdmx.data+csv;version=1.0.0",
    "snippet": "DATAFLOW,COUNTRY,INDICATOR,FREQUENCY,TIME_PERIOD,OBS_VALUE,SCALE,PRECISION,DECIMALS_DISPLAYED,INT_TTC,FI_MATURITY,CURRENCY,STATISTICAL_MEASURES,TRANSFORMATION,UNIT,DERIVATION_TYPE,OVERLAP,IFS_FLAG,STATUS,DOI,FULL_DESCRIPTION,AUTHOR,PUBLISHE",
    "dims": [
@@ -1945,7 +2433,7 @@
    ],
    "key": "VNM..",
    "dsd": "DSD_MFS_IR",
-   "ms_total": 1026
+   "ms_total": 1222
   },
   {
    "id": "vn.markets_imf",
@@ -1956,7 +2444,7 @@
    "ok": false,
    "error": "IMF MFS_FMP: không có chuỗi nào cho VNM",
    "status": 200,
-   "ms": 416,
+   "ms": 398,
    "content_type": "application/vnd.sdmx.data+csv;version=1.0.0",
    "snippet": "DATAFLOW,COUNTRY,INDICATOR,TYPE_OF_TRANSFORMATION,FREQUENCY,TIME_PERIOD,OBS_VALUE,SCALE,PRECISION,DECIMALS_DISPLAYED,MFS_INSTRL,TRANSFORMATION,UNIT,DERIVATION_TYPE,OVERLAP,IFS_FLAG,STATUS,DOI,FULL_DESCRIPTION,AUTHOR,PUBLISHER,DEPARTMENT,CON",
    "dims": [
@@ -1967,7 +2455,7 @@
    ],
    "key": "VNM...",
    "dsd": "DSD_MFS_FMP",
-   "ms_total": 1153
+   "ms_total": 1313
   },
   {
    "id": "vn.ip_imf",
@@ -1977,7 +2465,7 @@
    "host": "api.imf.org",
    "ok": true,
    "status": 200,
-   "ms": 717,
+   "ms": 1445,
    "dims": [
     "COUNTRY",
     "PRODUCTION_INDEX",
@@ -1996,7 +2484,7 @@
      "last_value": 108.8112950037043,
      "freq": "M",
      "span_years": 17.2,
-     "age_days": 660
+     "age_days": 667
     },
     "VNM.IND.POP_PCH_PT.M": {
      "n": 206,
@@ -2005,7 +2493,7 @@
      "last_value": 12.0195160545922,
      "freq": "M",
      "span_years": 17.1,
-     "age_days": 660
+     "age_days": 667
     },
     "VNM.IND.YOY_PCH_PT.M": {
      "n": 195,
@@ -2014,7 +2502,7 @@
      "last_value": 9.2604501607717,
      "freq": "M",
      "span_years": 16.2,
-     "age_days": 660
+     "age_days": 667
     },
     "VNM.B.IX.M": {
      "n": 141,
@@ -2023,7 +2511,7 @@
      "last_value": 76.61550058112864,
      "freq": "M",
      "span_years": 11.7,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.C.IX.M": {
      "n": 141,
@@ -2032,7 +2520,7 @@
      "last_value": 98.58338589163985,
      "freq": "M",
      "span_years": 11.7,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.B.POP_PCH_PT.M": {
      "n": 140,
@@ -2041,7 +2529,7 @@
      "last_value": -6.362913305306215,
      "freq": "M",
      "span_years": 11.6,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.C.POP_PCH_PT.M": {
      "n": 140,
@@ -2050,7 +2538,7 @@
      "last_value": 0.8873929008567987,
      "freq": "M",
      "span_years": 11.6,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.B.YOY_PCH_PT.M": {
      "n": 129,
@@ -2059,7 +2547,7 @@
      "last_value": -0.3145034474416353,
      "freq": "M",
      "span_years": 10.7,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.C.YOY_PCH_PT.M": {
      "n": 129,
@@ -2068,7 +2556,7 @@
      "last_value": 15.51397939878075,
      "freq": "M",
      "span_years": 10.7,
-     "age_days": 2668
+     "age_days": 2675
     },
     "VNM.D.IX.M": {
      "n": 60,
@@ -2077,7 +2565,7 @@
      "last_value": 126.0489538440205,
      "freq": "M",
      "span_years": 4.9,
-     "age_days": 5133
+     "age_days": 5140
     },
     "VNM.D.POP_PCH_PT.M": {
      "n": 59,
@@ -2086,7 +2574,7 @@
      "last_value": -1.083842997599982,
      "freq": "M",
      "span_years": 4.8,
-     "age_days": 5133
+     "age_days": 5140
     },
     "VNM.D.YOY_PCH_PT.M": {
      "n": 48,
@@ -2095,7 +2583,7 @@
      "last_value": 8.370306208552085,
      "freq": "M",
      "span_years": 3.9,
-     "age_days": 5133
+     "age_days": 5140
     },
     "VNM.IND.IX.Q": {
      "n": 69,
@@ -2104,7 +2592,7 @@
      "last_value": 101.8325992342888,
      "freq": "Q",
      "span_years": 17.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.IND.POP_PCH_PT.Q": {
      "n": 68,
@@ -2113,7 +2601,7 @@
      "last_value": -8.425801497408308,
      "freq": "Q",
      "span_years": 16.8,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.IND.YOY_PCH_PT.Q": {
      "n": 65,
@@ -2122,7 +2610,7 @@
      "last_value": 8.465596434580972,
      "freq": "Q",
      "span_years": 16.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.B.IX.Q": {
      "n": 47,
@@ -2131,7 +2619,7 @@
      "last_value": 81.37859666142612,
      "freq": "Q",
      "span_years": 11.5,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.C.IX.Q": {
      "n": 47,
@@ -2140,7 +2628,7 @@
      "last_value": 95.20856691854218,
      "freq": "Q",
      "span_years": 11.5,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.B.POP_PCH_PT.Q": {
      "n": 46,
@@ -2149,7 +2637,7 @@
      "last_value": -9.410790672002207,
      "freq": "Q",
      "span_years": 11.2,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.C.POP_PCH_PT.Q": {
      "n": 46,
@@ -2158,7 +2646,7 @@
      "last_value": 13.15328121298273,
      "freq": "Q",
      "span_years": 11.2,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.B.YOY_PCH_PT.Q": {
      "n": 43,
@@ -2167,7 +2655,7 @@
      "last_value": 5.661288375648823,
      "freq": "Q",
      "span_years": 10.5,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.C.YOY_PCH_PT.Q": {
      "n": 43,
@@ -2176,7 +2664,7 @@
      "last_value": 13.33048595292333,
      "freq": "Q",
      "span_years": 10.5,
-     "age_days": 2730
+     "age_days": 2737
     },
     "VNM.D.IX.Q": {
      "n": 28,
@@ -2185,7 +2673,7 @@
      "last_value": 85.99707550159074,
      "freq": "Q",
      "span_years": 8.8,
-     "age_days": 3733
+     "age_days": 3740
     },
     "VNM.D.POP_PCH_PT.Q": {
      "n": 26,
@@ -2194,7 +2682,7 @@
      "last_value": -5.106882551484612,
      "freq": "Q",
      "span_years": 8.5,
-     "age_days": 3733
+     "age_days": 3740
     },
     "VNM.D.YOY_PCH_PT.Q": {
      "n": 20,
@@ -2203,7 +2691,7 @@
      "last_value": 11.75182902240913,
      "freq": "Q",
      "span_years": 7.7,
-     "age_days": 3733
+     "age_days": 3740
     },
     "VNM.IND.IX.A": {
      "n": 17,
@@ -2212,14 +2700,14 @@
      "last_value": 104.5245953692636,
      "freq": "A",
      "span_years": 16.0,
-     "age_days": 1085
+     "age_days": 1092
     }
    },
    "first": "2008-01-01",
    "last": "2025-03-01",
    "freq": "M",
-   "age_days": 660,
-   "ms_total": 1365
+   "age_days": 667,
+   "ms_total": 2077
   },
   {
    "id": "vn.trade_imf",
@@ -2229,7 +2717,7 @@
    "host": "api.imf.org",
    "ok": true,
    "status": 200,
-   "ms": 813,
+   "ms": 983,
    "dims": [
     "COUNTRY",
     "INDICATOR",
@@ -2248,7 +2736,7 @@
      "last_value": 54908000000.0,
      "freq": "M",
      "span_years": 20.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.XG.FOB_USD.M": {
      "n": 248,
@@ -2257,7 +2745,7 @@
      "last_value": 54795000000.0,
      "freq": "M",
      "span_years": 20.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.MG.CIF_POP_PCH_PT.M": {
      "n": 82,
@@ -2266,7 +2754,7 @@
      "last_value": 17.13159606627636,
      "freq": "M",
      "span_years": 6.7,
-     "age_days": 1876
+     "age_days": 1883
     },
     "VNM.XG.FOB_POP_PCH_PT.M": {
      "n": 82,
@@ -2275,7 +2763,7 @@
      "last_value": 10.38065879256001,
      "freq": "M",
      "span_years": 6.7,
-     "age_days": 1876
+     "age_days": 1883
     },
     "VNM.MG.CIF_YOY_PCH_PT.M": {
      "n": 71,
@@ -2284,7 +2772,7 @@
      "last_value": 24.09794859320522,
      "freq": "M",
      "span_years": 5.8,
-     "age_days": 1876
+     "age_days": 1883
     },
     "VNM.XG.FOB_YOY_PCH_PT.M": {
      "n": 71,
@@ -2293,7 +2781,7 @@
      "last_value": 26.33498513379584,
      "freq": "M",
      "span_years": 5.8,
-     "age_days": 1876
+     "age_days": 1883
     },
     "VNM.MG.CIF_USD.Q": {
      "n": 86,
@@ -2302,7 +2790,7 @@
      "last_value": 155553000000.0,
      "freq": "Q",
      "span_years": 21.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.MG_VI.CIF_IX.Q": {
      "n": 86,
@@ -2311,7 +2799,7 @@
      "last_value": 624.4217856254663,
      "freq": "Q",
      "span_years": 21.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XG.FOB_USD.Q": {
      "n": 86,
@@ -2320,7 +2808,7 @@
      "last_value": 143702000000.0,
      "freq": "Q",
      "span_years": 21.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XG_VI.FOB_IX.Q": {
      "n": 86,
@@ -2329,7 +2817,7 @@
      "last_value": 693.9759036144579,
      "freq": "Q",
      "span_years": 21.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.MG_VI.CIF_POP_PCH_PT.Q": {
      "n": 85,
@@ -2338,7 +2826,7 @@
      "last_value": 18.88257575757576,
      "freq": "Q",
      "span_years": 21.0,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XG_VI.FOB_POP_PCH_PT.Q": {
      "n": 85,
@@ -2347,7 +2835,7 @@
      "last_value": 15.87231408612609,
      "freq": "Q",
      "span_years": 21.0,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.MG_VI.CIF_YOY_PCH_PT.Q": {
      "n": 82,
@@ -2356,7 +2844,7 @@
      "last_value": 28.29841594276954,
      "freq": "Q",
      "span_years": 20.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.XG_VI.FOB_YOY_PCH_PT.Q": {
      "n": 82,
@@ -2365,7 +2853,7 @@
      "last_value": 18.8787081556745,
      "freq": "Q",
      "span_years": 20.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.MG.CIF_USD.A": {
      "n": 36,
@@ -2374,7 +2862,7 @@
      "last_value": 453779000000.0,
      "freq": "A",
      "span_years": 35.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.XG.FOB_USD.A": {
      "n": 36,
@@ -2383,7 +2871,7 @@
      "last_value": 472927000000.0,
      "freq": "A",
      "span_years": 35.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.MG.CIF_POP_PCH_PT.Q": {
      "n": 26,
@@ -2392,7 +2880,7 @@
      "last_value": -0.5275442398837735,
      "freq": "Q",
      "span_years": 6.3,
-     "age_days": 1999
+     "age_days": 2006
     },
     "VNM.XG.FOB_POP_PCH_PT.Q": {
      "n": 26,
@@ -2401,7 +2889,7 @@
      "last_value": 2.63463773731112,
      "freq": "Q",
      "span_years": 6.3,
-     "age_days": 1999
+     "age_days": 2006
     },
     "VNM.MG.CIF_YOY_PCH_PT.Q": {
      "n": 23,
@@ -2410,7 +2898,7 @@
      "last_value": 21.07521270890406,
      "freq": "Q",
      "span_years": 5.5,
-     "age_days": 1999
+     "age_days": 2006
     },
     "VNM.XG.FOB_YOY_PCH_PT.Q": {
      "n": 23,
@@ -2419,7 +2907,7 @@
      "last_value": 2.935683216967296,
      "freq": "Q",
      "span_years": 5.5,
-     "age_days": 1999
+     "age_days": 2006
     },
     "VNM.MG_VI.CIF_IX.A": {
      "n": 21,
@@ -2428,7 +2916,7 @@
      "last_value": 489.9776175080825,
      "freq": "A",
      "span_years": 20.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.XG_VI.FOB_IX.A": {
      "n": 21,
@@ -2437,7 +2925,7 @@
      "last_value": 592.7048854759698,
      "freq": "A",
      "span_years": 20.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.MG_VI.CIF_POP_PCH_PT.A": {
      "n": 20,
@@ -2446,7 +2934,7 @@
      "last_value": 20.57158593678284,
      "freq": "A",
      "span_years": 19.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.MG_VI.CIF_YOY_PCH_PT.A": {
      "n": 20,
@@ -2455,7 +2943,7 @@
      "last_value": 20.57158593678284,
      "freq": "A",
      "span_years": 19.0,
-     "age_days": 719
+     "age_days": 726
     },
     "VNM.XG_VI.FOB_POP_PCH_PT.A": {
      "n": 20,
@@ -2464,14 +2952,14 @@
      "last_value": 16.45941727367325,
      "freq": "A",
      "span_years": 19.0,
-     "age_days": 719
+     "age_days": 726
     }
    },
    "first": "2006-01-01",
    "last": "2026-08-01",
    "freq": "M",
-   "age_days": 142,
-   "ms_total": 1452
+   "age_days": 149,
+   "ms_total": 1608
   },
   {
    "id": "vn.liquidity_imf",
@@ -2481,7 +2969,7 @@
    "host": "api.imf.org",
    "ok": true,
    "status": 200,
-   "ms": 810,
+   "ms": 1297,
    "dims": [
     "COUNTRY",
     "INDICATOR",
@@ -2500,7 +2988,7 @@
      "last_value": 1943627817.218956,
      "freq": "M",
      "span_years": 36.8,
-     "age_days": 50
+     "age_days": 57
     },
     "VNM.TRRPIMF_REVS.USD.M": {
      "n": 443,
@@ -2509,7 +2997,7 @@
      "last_value": 6784.786780311506,
      "freq": "M",
      "span_years": 36.8,
-     "age_days": 50
+     "age_days": 57
     },
     "VNM.RGOLDNV_REVS.USD.M": {
      "n": 368,
@@ -2518,7 +3006,7 @@
      "last_value": 1493160000.0,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.RXF11FX_REVS.USD.M": {
      "n": 366,
@@ -2527,7 +3015,7 @@
      "last_value": 82652640000.0,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.RXF11FX_REVS.XDR.M": {
      "n": 366,
@@ -2536,7 +3024,7 @@
      "last_value": 60379902488.63998,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.RXF11_REVS.USD.M": {
      "n": 366,
@@ -2545,7 +3033,7 @@
      "last_value": 84614388002.1245,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.RXF11_REVS.XDR.M": {
      "n": 366,
@@ -2554,7 +3042,7 @@
      "last_value": 61813010409.63998,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.TRGMV_REVS.USD.M": {
      "n": 366,
@@ -2563,7 +3051,7 @@
      "last_value": 84614388002.1245,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.TRGMV_REVS.XDR.M": {
      "n": 366,
@@ -2572,7 +3060,7 @@
      "last_value": 61813010409.63998,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.TRGNV_REVS.USD.M": {
      "n": 366,
@@ -2581,7 +3069,7 @@
      "last_value": 86107548002.1245,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.TRGNV_REVS.XDR.M": {
      "n": 366,
@@ -2590,7 +3078,7 @@
      "last_value": 62903802611.79998,
      "freq": "M",
      "span_years": 31.6,
-     "age_days": 142
+     "age_days": 149
     },
     "VNM.GOLD35P_REVS.XDR.M": {
      "n": 291,
@@ -2599,7 +3087,7 @@
      "last_value": 0.0,
      "freq": "M",
      "span_years": 25.3,
-     "age_days": 2425
+     "age_days": 2432
     },
     "VNM.RGOLDMV_REVS.XDR.M": {
      "n": 291,
@@ -2608,7 +3096,7 @@
      "last_value": 0.0,
      "freq": "M",
      "span_years": 25.3,
-     "age_days": 2425
+     "age_days": 2432
     },
     "VNM.RGV_REVS.FTO.M": {
      "n": 291,
@@ -2617,7 +3105,7 @@
      "last_value": 0.0,
      "freq": "M",
      "span_years": 25.3,
-     "age_days": 2425
+     "age_days": 2432
     },
     "VNM.RXDR_REVS.USD.Q": {
      "n": 147,
@@ -2626,7 +3114,7 @@
      "last_value": 1948654556.777514,
      "freq": "Q",
      "span_years": 36.5,
-     "age_days": 173
+     "age_days": 180
     },
     "VNM.TRRPIMF_REVS.USD.Q": {
      "n": 147,
@@ -2635,7 +3123,7 @@
      "last_value": 6802.804338130516,
      "freq": "Q",
      "span_years": 36.5,
-     "age_days": 173
+     "age_days": 180
     },
     "VNM.RGOLDNV_REVS.USD.Q": {
      "n": 126,
@@ -2644,7 +3132,7 @@
      "last_value": 1288080000.0,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.RXF11FX_REVS.USD.Q": {
      "n": 126,
@@ -2653,7 +3141,7 @@
      "last_value": 86318350000.0,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.RXF11FX_REVS.XDR.Q": {
      "n": 126,
@@ -2662,7 +3150,7 @@
      "last_value": 63651755518.44999,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.RXF11_REVS.USD.Q": {
      "n": 126,
@@ -2671,7 +3159,7 @@
      "last_value": 88260962151.76965,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.RXF11_REVS.XDR.Q": {
      "n": 126,
@@ -2680,7 +3168,7 @@
      "last_value": 65084251317.44999,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.TRGMV_REVS.USD.Q": {
      "n": 126,
@@ -2689,7 +3177,7 @@
      "last_value": 88260962151.76965,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.TRGMV_REVS.XDR.Q": {
      "n": 126,
@@ -2698,7 +3186,7 @@
      "last_value": 65084251317.44999,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.TRGNV_REVS.USD.Q": {
      "n": 126,
@@ -2707,7 +3195,7 @@
      "last_value": 89549042151.76965,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     },
     "VNM.TRGNV_REVS.XDR.Q": {
      "n": 126,
@@ -2716,14 +3204,14 @@
      "last_value": 66034090526.00999,
      "freq": "Q",
      "span_years": 31.2,
-     "age_days": 264
+     "age_days": 271
     }
    },
    "first": "1990-01-01",
    "last": "2026-11-01",
    "freq": "M",
-   "age_days": 50,
-   "ms_total": 1603
+   "age_days": 57,
+   "ms_total": 2014
   },
   {
    "id": "world.policy_bis",
@@ -2731,58 +3219,13 @@
    "series": "Lãi suất điều hành US, EA, JP, CN, TH",
    "source": "BIS WS_CBPOL",
    "host": "stats.bis.org",
-   "ok": true,
-   "status": 200,
-   "ms": 480,
-   "url_used": "https://stats.bis.org/api/v2/data/dataflow/BIS/WS_CBPOL/1.0/M.US+XM+JP+CN+TH",
-   "areas": {
-    "CN": {
-     "n": 371,
-     "first": "1996-01-01",
-     "last": "2026-11-01",
-     "last_value": 3.0,
-     "freq": "M",
-     "span_years": 30.8,
-     "age_days": 50
-    },
-    "JP": {
-     "n": 327,
-     "first": "1990-01-01",
-     "last": "2026-11-01",
-     "last_value": 1.25,
-     "freq": "M",
-     "span_years": 36.8,
-     "age_days": 50
-    },
-    "US": {
-     "n": 443,
-     "first": "1990-01-01",
-     "last": "2026-11-01",
-     "last_value": 3.875,
-     "freq": "M",
-     "span_years": 36.8,
-     "age_days": 50
-    },
-    "XM": {
-     "n": 335,
-     "first": "1999-01-01",
-     "last": "2026-11-01",
-     "last_value": 2.5,
-     "freq": "M",
-     "span_years": 27.8,
-     "age_days": 50
-    },
-    "TH": {
-     "n": 319,
-     "first": "2000-05-01",
-     "last": "2026-11-01",
-     "last_value": 1.0,
-     "freq": "M",
-     "span_years": 26.5,
-     "age_days": 50
-    }
-   },
-   "ms_total": 499
+   "ok": false,
+   "error": "BIS không trả CSV",
+   "status": 503,
+   "ms": 1625,
+   "content_type": "text/html",
+   "snippet": "<html> <head> <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> <style type=\"text/css\"> body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background",
+   "ms_total": 2759
   },
   {
    "id": "world.cli_oecd",
@@ -2792,7 +3235,7 @@
    "host": "sdmx.oecd.org",
    "ok": true,
    "status": 200,
-   "ms": 701,
+   "ms": 1148,
    "areas": {
     "CHN": {
      "n": 415,
@@ -2801,7 +3244,7 @@
      "last_value": 96.49113,
      "freq": "M",
      "span_years": 34.5,
-     "age_days": 50
+     "age_days": 57
     },
     "USA": {
      "n": 443,
@@ -2810,7 +3253,7 @@
      "last_value": 100.9379,
      "freq": "M",
      "span_years": 36.8,
-     "age_days": 50
+     "age_days": 57
     },
     "G20": {
      "n": 443,
@@ -2819,10 +3262,10 @@
      "last_value": 99.8069,
      "freq": "M",
      "span_years": 36.8,
-     "age_days": 50
+     "age_days": 57
     }
    },
-   "ms_total": 711
+   "ms_total": 1155
   },
   {
    "id": "world.ecb_dfr",
@@ -2830,9 +3273,18 @@
    "series": "Lãi suất tiền gửi ECB",
    "source": "ECB Data API",
    "host": "data-api.ecb.europa.eu",
-   "ok": false,
-   "error": "ReadTimeout: HTTPSConnectionPool(host='data-api.ecb.europa.eu', port=443): Read timed out. (read timeout=20)",
-   "ms_total": 20225
+   "ok": true,
+   "status": 200,
+   "ms": 699,
+   "key": "D.U2.EUR.4F.KR.DFR.LEV",
+   "n": 10224,
+   "first": "1999-01-01",
+   "last": "2026-12-28",
+   "last_value": 2.75,
+   "freq": "D",
+   "span_years": 28.0,
+   "age_days": 0,
+   "ms_total": 762
   },
   {
    "id": "cn.pmi_em",
@@ -2842,13 +3294,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 932,
+   "ms": 1079,
    "n": 227,
    "pages": 1,
    "first_on_page": "2008-01-01",
    "last": "2026-11-01",
    "first": "2008-01-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -2858,7 +3310,7 @@
     "NMAKE_SAME"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"MAKE_INDEX\": 49.4, \"MAKE_SAME\": 0.40650407, \"NMAKE_INDEX\": 49.7, \"NMAKE_SAME\": 0.4040404}",
-   "ms_total": 932
+   "ms_total": 1079
   },
   {
    "id": "cn.cpi_em",
@@ -2868,13 +3320,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 717,
+   "ms": 887,
    "n": 227,
    "pages": 1,
    "first_on_page": "2008-01-01",
    "last": "2026-11-01",
    "first": "2008-01-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -2892,7 +3344,7 @@
     "RURAL_ACCUMULATE"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"NATIONAL_SAME\": 0.6, \"NATIONAL_BASE\": 100.6, \"NATIONAL_SEQUENTIAL\": -0.2, \"NATIONAL_ACCUMULATE\": 100.9, \"CITY_SAME\": 0.7, \"CITY_BASE\": 100.7, \"CITY_SEQUENTIAL\": -0.2, \"CITY_ACCUMULATE\": 100.9, \"RURAL_SAME\": 0.6, \"RURAL_BASE\": 100.6}",
-   "ms_total": 718
+   "ms_total": 888
   },
   {
    "id": "cn.ppi_em",
@@ -2902,13 +3354,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 444,
+   "ms": 887,
    "n": 251,
    "pages": 1,
    "first_on_page": "2006-01-01",
    "last": "2026-11-01",
    "first": "2006-01-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -2917,7 +3369,7 @@
     "BASE_ACCUMULATE"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"BASE\": 105.3, \"BASE_SAME\": 5.3, \"BASE_ACCUMULATE\": 102.9}",
-   "ms_total": 444
+   "ms_total": 887
   },
   {
    "id": "cn.m2_em",
@@ -2927,13 +3379,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 834,
+   "ms": 1078,
    "n": 227,
    "pages": 1,
    "first_on_page": "2008-01-01",
    "last": "2026-11-01",
    "first": "2008-01-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -2948,7 +3400,7 @@
     "FREE_CASH_SEQUENTIAL"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"BASIC_CURRENCY\": 3610439.85, \"BASIC_CURRENCY_SAME\": 7.1, \"BASIC_CURRENCY_SEQUENTIAL\": 0.55393287, \"CURRENCY\": 1176742.12, \"CURRENCY_SAME\": 4.2, \"CURRENCY_SEQUENTIAL\": 0.66573281, \"FREE_CASH\": 151276.12, \"FREE_CASH_SAME\": 10.1, \"FREE_CASH_SEQUENTIAL\": 0.87016081}",
-   "ms_total": 836
+   "ms_total": 1079
   },
   {
    "id": "cn.gdp_em",
@@ -2958,13 +3410,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 661,
+   "ms": 470,
    "n": 83,
    "pages": 1,
    "first_on_page": "2006-03-01",
    "last": "2026-09-01",
    "first": "2006-03-01",
-   "age_days": 111,
+   "age_days": 118,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -2978,7 +3430,7 @@
     "THIRD_SAME"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-09-01 00:00:00\", \"TIME\": \"2026年第1-3季度\", \"DOMESTICL_PRODUCT_BASE\": 1071071.2, \"FIRST_PRODUCT_BASE\": 58993.9, \"SECOND_PRODUCT_BASE\": 383822.3, \"THIRD_PRODUCT_BASE\": 628255, \"SUM_SAME\": 4.6, \"FIRST_SAME\": 3.7, \"SECOND_SAME\": 3.8, \"THIRD_SAME\": 5.2}",
-   "ms_total": 661
+   "ms_total": 471
   },
   {
    "id": "cn.ip_em",
@@ -2988,13 +3440,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 901,
+   "ms": 488,
    "n": 208,
    "pages": 1,
    "first_on_page": "2008-02-01",
    "last": "2026-11-01",
    "first": "2008-02-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -3002,7 +3454,7 @@
     "BASE_ACCUMULATE"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"BASE_SAME\": 4.6, \"BASE_ACCUMULATE\": 5.2}",
-   "ms_total": 901
+   "ms_total": 488
   },
   {
    "id": "cn.retail_em",
@@ -3012,13 +3464,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 670,
+   "ms": 673,
    "n": 212,
    "pages": 1,
    "first_on_page": "2008-01-01",
    "last": "2026-11-01",
    "first": "2008-01-01",
-   "age_days": 50,
+   "age_days": 57,
    "fields": [
     "REPORT_DATE",
     "TIME",
@@ -3029,7 +3481,7 @@
     "RETAIL_ACCUMULATE_SAME"
    ],
    "latest_row": "{\"REPORT_DATE\": \"2026-11-01 00:00:00\", \"TIME\": \"2026年11月份\", \"RETAIL_TOTAL\": 44096.2, \"RETAIL_TOTAL_SAME\": 0.5, \"RETAIL_TOTAL_SEQUENTIAL\": -5.0929244, \"RETAIL_TOTAL_ACCUMULATE\": 460560.1, \"RETAIL_ACCUMULATE_SAME\": 1}",
-   "ms_total": 671
+   "ms_total": 674
   },
   {
    "id": "cn.bond10y_em",
@@ -3039,11 +3491,11 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 848,
-   "n": 9413,
+   "ms": 894,
+   "n": 9418,
    "pages": 19,
-   "first_on_page": "2025-01-29",
-   "last": "2026-12-18",
+   "first_on_page": "2025-02-05",
+   "last": "2026-12-25",
    "first": null,
    "age_days": 3,
    "fields": [
@@ -3061,8 +3513,8 @@
     "EMG01339436",
     "EMG00159635"
    ],
-   "latest_row": "{\"SOLAR_DATE\": \"2026-12-18 00:00:00\", \"EMM00588704\": 1.0632, \"EMM00166462\": 1.2498, \"EMM00166466\": 1.5054, \"EMM00166469\": 1.9665, \"EMM01276014\": 0.4422, \"EMM00000024\": null, \"EMG00001306\": 4.81, \"EMG00001308\": 4.82, \"EMG00001310\": 4.98, \"EMG00001312\": 5.37, \"EMG01339436\": 0.17}",
-   "ms_total": 850
+   "latest_row": "{\"SOLAR_DATE\": \"2026-12-25 00:00:00\", \"EMM00588704\": 1.121, \"EMM00166462\": 1.2819, \"EMM00166466\": 1.5497, \"EMM00166469\": 1.9613, \"EMM01276014\": 0.4287, \"EMM00000024\": null, \"EMG00001306\": null, \"EMG00001308\": null, \"EMG00001310\": null, \"EMG00001312\": null, \"EMG01339436\": null}",
+   "ms_total": 895
   },
   {
    "id": "cn.lpr_em",
@@ -3072,13 +3524,13 @@
    "host": "datacenter-web.eastmoney.com",
    "ok": true,
    "status": 200,
-   "ms": 810,
+   "ms": 878,
    "n": 1579,
    "pages": 4,
    "first_on_page": "2017-12-25",
    "last": "2026-12-21",
    "first": null,
-   "age_days": 0,
+   "age_days": 7,
    "fields": [
     "TRADE_DATE",
     "LPR1Y",
@@ -3087,7 +3539,7 @@
     "RATE_2"
    ],
    "latest_row": "{\"TRADE_DATE\": \"2026-12-21 00:00:00\", \"LPR1Y\": 3, \"LPR5Y\": 3.5, \"RATE_1\": 4.35, \"RATE_2\": 4.9}",
-   "ms_total": 811
+   "ms_total": 879
   },
   {
    "id": "site.nso_vn",
@@ -3097,11 +3549,11 @@
    "host": "www.nso.gov.vn",
    "ok": true,
    "status": 200,
-   "ms": 2928,
+   "ms": 3346,
    "final_url": "https://www.nso.gov.vn/",
    "title": "General Statistics Office of Vietnam",
-   "bytes": 118735,
-   "ms_total": 2929
+   "bytes": 118652,
+   "ms_total": 3347
   },
   {
    "id": "site.sbv",
@@ -3111,11 +3563,11 @@
    "host": "www.sbv.gov.vn",
    "ok": true,
    "status": 200,
-   "ms": 6899,
-   "final_url": "https://sbv.gov.vn/vi/trang-chu",
-   "title": "Trang Chủ - Ngân hàng Nhà nước Việt Nam",
-   "bytes": 431153,
-   "ms_total": 6900
+   "ms": 620,
+   "final_url": "https://www.sbv.gov.vn/",
+   "title": null,
+   "bytes": 5043,
+   "ms_total": 620
   },
   {
    "id": "site.hnx",
@@ -3125,7 +3577,7 @@
    "host": "hnx.vn",
    "ok": false,
    "error": "SSLError: HTTPSConnectionPool(host='hnx.vn', port=443): Max retries exceeded with url: / (Caused by SSLError(SSLCertVerificationError(1, '[SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1011)')))",
-   "ms_total": 1420
+   "ms_total": 582
   },
   {
    "id": "site.spglobal_pmi",
@@ -3135,11 +3587,11 @@
    "host": "www.pmi.spglobal.com",
    "ok": true,
    "status": 200,
-   "ms": 574,
+   "ms": 840,
    "final_url": "https://www.pmi.spglobal.com/",
    "title": "PMI, Purchasing Managers’ Index – Manufacturing, Services",
    "bytes": 46057,
-   "ms_total": 574
+   "ms_total": 840
   },
   {
    "id": "site.wgb_vn10y",
@@ -3149,11 +3601,11 @@
    "host": "www.worldgovernmentbonds.com",
    "ok": true,
    "status": 200,
-   "ms": 595,
+   "ms": 898,
    "final_url": "https://www.worldgovernmentbonds.com/bond-historical-data/vietnam/10-years/",
    "title": "Vietnam 10 Years Bond - Historical Data",
-   "bytes": 42959,
-   "ms_total": 595
+   "bytes": 42552,
+   "ms_total": 898
   },
   {
    "id": "site.eia_brent_html",
@@ -3163,11 +3615,11 @@
    "host": "www.eia.gov",
    "ok": false,
    "status": 403,
-   "ms": 53,
+   "ms": 47,
    "final_url": "https://www.eia.gov/dnav/pet/hist/RBRTEd.htm",
    "title": "Access Denied",
    "bytes": 405,
-   "ms_total": 54
+   "ms_total": 48
   },
   {
    "id": "alt.treasury_2y",
@@ -3177,15 +3629,15 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 30,
-   "n": 242,
+   "ms": 278,
+   "n": 246,
    "first": "2026-01-02",
-   "last": "2026-12-18",
-   "last_value": 4.81,
+   "last": "2026-12-24",
+   "last_value": 4.85,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 3,
-   "ms_total": 33
+   "age_days": 4,
+   "ms_total": 280
   },
   {
    "id": "alt.treasury_3m",
@@ -3195,15 +3647,15 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 64,
-   "n": 242,
+   "ms": 106,
+   "n": 246,
    "first": "2026-01-02",
-   "last": "2026-12-18",
-   "last_value": 4.42,
+   "last": "2026-12-24",
+   "last_value": 4.46,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 3,
-   "ms_total": 66
+   "age_days": 4,
+   "ms_total": 107
   },
   {
    "id": "alt.treasury_real5y",
@@ -3213,15 +3665,15 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 24,
-   "n": 242,
+   "ms": 279,
+   "n": 246,
    "first": "2026-01-02",
-   "last": "2026-12-18",
-   "last_value": 2.69,
+   "last": "2026-12-24",
+   "last_value": 2.7,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 3,
-   "ms_total": 26
+   "age_days": 4,
+   "ms_total": 280
   },
   {
    "id": "alt.treasury_5y",
@@ -3231,15 +3683,15 @@
    "host": "home.treasury.gov",
    "ok": true,
    "status": 200,
-   "ms": 55,
-   "n": 242,
+   "ms": 101,
+   "n": 246,
    "first": "2026-01-02",
-   "last": "2026-12-18",
-   "last_value": 4.82,
+   "last": "2026-12-24",
+   "last_value": 4.86,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 3,
-   "ms_total": 57
+   "age_days": 4,
+   "ms_total": 103
   },
   {
    "id": "alt.nyfed_effr",
@@ -3249,15 +3701,15 @@
    "host": "markets.newyorkfed.org",
    "ok": true,
    "status": 200,
-   "ms": 454,
+   "ms": 488,
    "n": 250,
-   "first": "2025-12-19",
-   "last": "2026-12-17",
+   "first": "2025-12-26",
+   "last": "2026-12-23",
    "last_value": 4.14,
    "freq": "D",
    "span_years": 1.0,
-   "age_days": 4,
-   "ms_total": 455
+   "age_days": 5,
+   "ms_total": 489
   },
   {
    "id": "alt.bls_unrate",
@@ -3267,15 +3719,15 @@
    "host": "api.bls.gov",
    "ok": true,
    "status": 200,
-   "ms": 150,
+   "ms": 194,
    "n": 34,
    "first": "2024-01-01",
    "last": "2026-11-01",
    "last_value": 4.0,
    "freq": "M",
    "span_years": 2.8,
-   "age_days": 50,
-   "ms_total": 150
+   "age_days": 57,
+   "ms_total": 194
   },
   {
    "id": "alt.bls_payems",
@@ -3285,15 +3737,15 @@
    "host": "api.bls.gov",
    "ok": true,
    "status": 200,
-   "ms": 64,
+   "ms": 198,
    "n": 35,
    "first": "2024-01-01",
    "last": "2026-11-01",
    "last_value": 159209.0,
    "freq": "M",
    "span_years": 2.8,
-   "age_days": 50,
-   "ms_total": 64
+   "age_days": 57,
+   "ms_total": 198
   },
   {
    "id": "alt.bls_cpi",
@@ -3303,15 +3755,15 @@
    "host": "api.bls.gov",
    "ok": true,
    "status": 200,
-   "ms": 86,
+   "ms": 154,
    "n": 34,
    "first": "2024-01-01",
    "last": "2026-11-01",
    "last_value": 337.196,
    "freq": "M",
    "span_years": 2.8,
-   "age_days": 50,
-   "ms_total": 87
+   "age_days": 57,
+   "ms_total": 154
   },
   {
    "id": "alt.chicago_nfci",
@@ -3321,15 +3773,15 @@
    "host": "www.chicagofed.org",
    "ok": true,
    "status": 200,
-   "ms": 283,
+   "ms": 785,
    "n": 2886,
    "first": "1971-01-08",
    "last": "2026-04-24",
    "last_value": -0.518,
    "freq": "W",
    "span_years": 55.3,
-   "age_days": 241,
-   "ms_total": 328
+   "age_days": 248,
+   "ms_total": 811
   },
   {
    "id": "alt.chicago_cfnai",
@@ -3339,7 +3791,7 @@
    "host": "www.chicagofed.org",
    "ok": false,
    "error": "ValueError: Invalid isoformat string: '1967/03'",
-   "ms_total": 174
+   "ms_total": 353
   },
   {
    "id": "alt.dol_icsa",
@@ -3350,10 +3802,10 @@
    "ok": false,
    "error": "nguồn thay lỗi",
    "status": 403,
-   "ms": 56,
+   "ms": 221,
    "content_type": "text/html",
    "snippet": "<HTML><HEAD> <TITLE>Access Denied</TITLE> </HEAD><BODY> <H1>Access Denied</H1> You don't have permission to access \"http&#58;&#47;&#47;oui&#46;doleta&#46;gov&#47;unemploy&#47;csv&#47;ar539&#46;csv\" on this server.<P> Reference&#32;&#35;18&#",
-   "ms_total": 56
+   "ms_total": 222
   },
   {
    "id": "alt.fred_txt",
@@ -3363,9 +3815,9 @@
    "host": "fred.stlouisfed.org",
    "ok": false,
    "status": 200,
-   "ms": 491,
+   "ms": 418,
    "n": 0,
-   "ms_total": 492
+   "ms_total": 419
   },
   {
    "id": "alt.alfred_csv",
@@ -3375,15 +3827,15 @@
    "host": "alfred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 10261,
+   "ms": 10610,
    "n": 946,
    "first": "1948-01-01",
    "last": "2026-11-01",
    "last_value": 4.0,
    "freq": "M",
    "span_years": 78.8,
-   "age_days": 50,
-   "ms_total": 10268
+   "age_days": 57,
+   "ms_total": 10614
   },
   {
    "id": "alt.fredgraph_curl",
@@ -3393,15 +3845,15 @@
    "host": "fred.stlouisfed.org",
    "ok": true,
    "status": 200,
-   "ms": 9046,
-   "n": 12633,
+   "ms": 3044,
+   "n": 12636,
    "first": "1976-06-01",
-   "last": "2026-12-17",
-   "last_value": 4.81,
+   "last": "2026-12-22",
+   "last_value": 4.85,
    "freq": "D",
-   "span_years": 50.5,
-   "age_days": 4,
-   "ms_total": 9113
+   "span_years": 50.6,
+   "age_days": 6,
+   "ms_total": 3085
   },
   {
    "id": "lib.akshare",
@@ -3410,9 +3862,9 @@
    "source": "akshare (pip)",
    "host": "lib:akshare",
    "ok": true,
-   "ms": 16079,
+   "ms": 14481,
    "lib": {
-    "version": "1.20.82",
+    "version": "1.20.97",
     "macro_china_pmi": {
      "n": 227,
      "columns": [
@@ -3457,7 +3909,7 @@
      "error": "AttributeError('macro_china_exports_yoy 已在 1.20.42 移除，原因与替代接口见更新日志 https://akshare.akfamily.xyz/changelog.html#v1-20-42')"
     },
     "bond_china_yield": {
-     "n": 621,
+     "n": 618,
      "columns": [
       "曲线名称",
       "日期",
@@ -3470,15 +3922,15 @@
       "10年",
       "30年"
      ],
-     "head": "[{\"曲线名称\": \"中债中短期票据收益率曲线(AAA)\", \"日期\": \"2026-02-24\", \"3月\": 1.645, \"6月\": 1.6544, \"1年\": 1.6667, \"3年\": 1.8014, \"5年\": 1.9412, \"7年\": 2.1174, \"10年\": 2.2847, \"30年\": NaN}]",
-     "tail": "[{\"曲线名称\": \"中债国债收益率曲线\", \"日期\": \"2026-12-18\", \"3月\": 1.0202, \"6月\": 1.0319, \"1年\": 1.0444, \"3年\": 1.0887, \"5年\": 1.2498, \"7年\": 1.3257, \"10年\": 1.5054, \"30年\": 1.9665}]"
+     "head": "[{\"曲线名称\": \"中债中短期票据收益率曲线(AAA)\", \"日期\": \"2026-03-03\", \"3月\": 1.625, \"6月\": 1.6254, \"1年\": 1.6668, \"3年\": 1.8034, \"5年\": 1.9319, \"7年\": 2.12, \"10年\": 2.2998, \"30年\": NaN}]",
+     "tail": "[{\"曲线名称\": \"中债国债收益率曲线\", \"日期\": \"2026-12-25\", \"3月\": 0.9586, \"6月\": 1.0439, \"1年\": 1.0499, \"3年\": 1.1333, \"5年\": 1.2819, \"7年\": 1.3501, \"10年\": 1.5497, \"30年\": 1.9613}]"
     },
     "bond_zh_us_rate": {
      "error": "AttributeError('bond_zh_us_rate 已在 1.20.41 更名为 bond_zh_us_yield_em，请改用 ak.bond_zh_us_yield_em；参数与返回的列也可能有调整，用 ak.interface_info(\"bond_zh_us_yield_em\") 查看。完整对照见 https://akshare.akfamily.xyz/changelog.html#changelog-rename')"
     }
    },
    "error": null,
-   "ms_total": 16079
+   "ms_total": 14481
   }
  ]
 }
