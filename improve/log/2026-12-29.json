@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-29",
+ "status": "released",
+ "version": "2.12.0",
+ "backlog": "B-017",
+ "title": "Mỗi tài sản đang cách đỉnh 52 tuần bao xa và từng sụt sâu nhất bao nhiêu",
+ "reason": null,
+ "updatedAt": "2026-12-28T22:17:45Z",
+ "history": [
+  {
+   "at": "2026-12-28T22:17:45Z",
+   "status": "released",
+   "version": "2.12.0"
+  }
+ ]
+}

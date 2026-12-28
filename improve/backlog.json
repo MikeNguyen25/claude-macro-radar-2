@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -357,7 +357,7 @@
    "title": "Khoảng cách tới đỉnh 52 tuần và mức sụt sâu nhất",
    "kind": "insight",
    "priority": 3,
-   "status": "todo",
+   "status": "done",
    "size": "S",
    "story": "Với mỗi tài sản anh thấy giá đang cách đỉnh 52 tuần bao nhiêu %, đỉnh cách đây bao nhiêu ngày, và lần sụt sâu nhất 5 năm qua.",
    "accept": [
@@ -369,7 +369,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.12.0",
+    "date": "2026-12-29"
+   },
+   "notes": "29/12: chọn thay ứng viên đầu của pick: B-005 phần còn lại chỉ là ghi chú bản cập nhật, Mike không thấy trên trang; B-023 hiện FRED đã trả số (chuỗi ngày Mỹ cập nhật tới 23–28/12, QA không còn lỗi 403); B-006 mới có 1–2 kỳ nhập tay nên chưa xếp được chiều lạm phát đáng tin. 2 bản gần nhất là reliability và fix nên chọn insight cỡ S, Mike thấy ngay."
   },
   {
    "id": "B-018",

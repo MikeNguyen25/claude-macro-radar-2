@@ -1,0 +1,47 @@
+{
+ "schemaVersion": 1,
+ "version": "2.12.0",
+ "date": "2026-12-29",
+ "createdAt": "2026-12-28T22:17:45Z",
+ "kind": "insight",
+ "title": "Mỗi tài sản đang cách đỉnh 52 tuần bao xa và từng sụt sâu nhất bao nhiêu",
+ "summary": "Tổng quan có dòng nhỏ dưới giá cho biết tài sản đang thấp hơn đỉnh 52 tuần bao nhiêu; trang Tài sản có thẻ mới nêu đỉnh, đáy 52 tuần và lần sụt sâu nhất 5 năm qua.",
+ "story": "Giờ anh có thể nhìn Tổng quan là biết ngay tài sản nào đang thấp hơn đỉnh 52 tuần bao nhiêu (hôm nay 10/13 tài sản tính theo giá thấp hơn đỉnh từ 10% trở lên), và mở trang Tài sản để so với lần sụt sâu nhất 5 năm cùng ngày hồi lại đỉnh.",
+ "changes": [
+  "Tổng quan: dưới giá mỗi tài sản có dòng \"−x% so đỉnh 52 tuần\" (lợi suất 10 năm Mỹ tính theo điểm cơ bản); di chuột vào xem giá và ngày của đỉnh.",
+  "Trang Tài sản: thẻ \"Đỉnh 52 tuần và mức sụt sâu nhất\" ghi khoảng cách tới đỉnh và đáy 52 tuần, đỉnh cách đây bao nhiêu ngày, lần sụt sâu nhất 5 năm (từ ngày nào, tới ngày nào, đã hồi lại đỉnh chưa) và mức đang thấp hơn đỉnh 5 năm.",
+  "Tính trong trình duyệt từ lịch sử giá có sẵn; đoạn trước 400 phiên gần nhất chỉ có giá cuối tháng và trang ghi rõ điều này."
+ ],
+ "why": "Biết giá đang ở đâu so với đỉnh và so với những lần sụt mạnh trước đây giúp anh đặt xác suất tăng của từng tài sản vào đúng bối cảnh.",
+ "where": [
+  {
+   "label": "Tổng quan, dòng dưới giá",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Tài sản, thẻ Đỉnh 52 tuần và mức sụt sâu nhất",
+   "route": "tai-san-btc"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Tài sản dự báo có số cách đỉnh 52 tuần",
+   "before": "0/14",
+   "after": "14/14"
+  },
+  {
+   "label": "Tài sản tính theo giá thấp hơn đỉnh 52 tuần từ 10% trở lên (số liệu 29/12)",
+   "before": "–",
+   "after": "10/13"
+  },
+  {
+   "label": "Kiểm thử mới",
+   "before": "–",
+   "after": "7 kiểm thử đơn vị, 2 kiểm tra E2E"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 29/12/2026. Thống kê chỉ tính trong trình duyệt, không vào mô hình.",
+ "backlog": "B-017",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

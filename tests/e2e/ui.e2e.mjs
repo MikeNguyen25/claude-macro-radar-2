@@ -70,6 +70,12 @@ try {
       }
     }
     const rows = await page.locator('.prob-row').count();
+    // Dòng "so đỉnh 52 tuần" dưới giá: hiện ở mọi dòng có giá sau khi lịch sử giá tải xong
+    await page.waitForSelector('.prob-row .peak-sub', { timeout: 15000 }).catch(() => fail(`${tag}: Tổng quan thiếu dòng so đỉnh 52 tuần`));
+    const nPeak = await page.locator('.prob-row .peak-sub').count();
+    const nPriced = await page.locator('a.prob-row').count();
+    if (nPeak !== nPriced) fail(`${tag}: ${nPriced} dòng có giá nhưng ${nPeak} dòng so đỉnh 52 tuần`);
+    if (/undefined|NaN/.test((await page.locator('.prob-row .peak-sub').allInnerTexts()).join(' '))) fail(`${tag}: dòng so đỉnh 52 tuần có undefined/NaN`);
     if (rows < 14) fail(`${tag}: tổng quan chỉ có ${rows} dòng tài sản`);
     if (loadMs > 2000) fail(`${tag}: tổng quan hiện sau ${loadMs} ms (mục tiêu < 2000)`);
     for (const r of ROUTES) {
@@ -78,6 +84,10 @@ try {
       await page.waitForSelector('main h2', { timeout: 10000 });
       if (r === 'tai-san') {
         await page.waitForSelector('#price-chart svg path.ln', { timeout: 15000 }).catch(() => fail(`${tag}: biểu đồ giá không hiện`));
+        // Đỉnh 52 tuần và mức sụt sâu nhất: thẻ hiện sau khi lịch sử giá tải xong, không có undefined/NaN
+        await page.waitForSelector('#peak dl.kv', { timeout: 15000 }).catch(() => fail(`${tag}: thiếu thẻ Đỉnh 52 tuần`));
+        const pk = await page.locator('#peak').innerText().catch(() => '');
+        if (!/Cách đỉnh 52 tuần/.test(pk) || !/Sụt sâu nhất 5 năm/.test(pk) || /undefined|NaN/.test(pk)) fail(`${tag}: thẻ Đỉnh 52 tuần thiếu số hoặc có undefined/NaN`);
         // Xác suất theo ngày: bundle có probHist thì phải có thẻ; từ 5 ngày là biểu đồ có đường 1 và 3 tháng, ít hơn là bảng
         const nDays = await page.evaluate(async () => { try { return (await (await fetch('data/bundle.json')).json()).probHist?.d?.length ?? null; } catch { return null; } });
         if (nDays) {

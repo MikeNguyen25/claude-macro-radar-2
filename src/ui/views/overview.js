@@ -1,7 +1,8 @@
 // Tổng quan: bức tranh hôm nay, xác suất tăng của 14 tài sản, biến động phiên gần nhất, chất lượng số liệu.
 
 import { h } from '../lib/dom.js';
-import { S, byId, liveOf } from '../lib/store.js';
+import { S, byId, liveOf, histOf, loadHistory } from '../lib/store.js';
+import { high52 } from '../lib/peak.js';
 import * as F from '../lib/fmt.js';
 import { GROUP_ORDER, groupName, pbar, AI_LABEL } from './common.js';
 import { newsStrip } from './news.js';
@@ -40,6 +41,15 @@ function regimeCard(c) {
   </section>`;
 }
 
+/** Dòng nhỏ dưới giá: cách đỉnh 52 tuần bao nhiêu (khi lịch sử giá đã tải; chưa tải thì không hiện). */
+function peakSub(a) {
+  const hs = histOf(a.id);
+  const k = hs && high52(hs, a.kind);
+  if (!k) return '';
+  const t = k.daysSince === 0 ? 'đang ở đỉnh 52 tuần' : a.kind === 'yield' ? `${F.signed(k.fromHigh, 0)} điểm cơ bản so đỉnh 52 tuần` : `${F.signed(k.fromHigh * 100, 1)}% so đỉnh 52 tuần`;
+  return h`<span class="asset-sub peak-sub" title="Đỉnh ${F.price(k.high, a)} ngày ${F.date(k.highDate)}">${t}</span>`;
+}
+
 function probList(c) {
   const out = [];
   for (const g of GROUP_ORDER) {
@@ -59,7 +69,7 @@ function probList(c) {
       const it = i1 || i3;
       out.push(h`<a class="prob-row" href="#tai-san-${a.id}">
         <div class="c-name"><span class="asset-name">${a.name}</span><span class="asset-sub">${F.dshort(it.pd)}</span></div>
-        <div><span class="cell-label">Giá</span>${F.price(it.px, a)}</div>
+        <div><span class="cell-label">Giá</span>${F.price(it.px, a)}${peakSub(a)}</div>
         <div><span class="cell-label">Tăng sau 1 tháng</span>${pbar(i1?.pc, i1?.base, `${a.name}: xác suất tăng sau 1 tháng`)}</div>
         <div><span class="cell-label">Tăng sau 3 tháng</span><b class="${i3?.pc >= 0.5 ? 'up' : 'down'}">${F.pct(i3?.pc)}</b></div>
         <div><span class="cell-label">Vùng 80% sau 1 tháng</span>${F.price(i1?.lo, a)} – ${F.price(i1?.hi, a)}</div>
@@ -73,7 +83,7 @@ function probList(c) {
       <div class="prob-head"><span>Tài sản</span><span>Giá</span><span>Tăng sau 1 tháng</span><span>3 tháng</span><span>Vùng giá 80% sau 1 tháng</span><span>Giảm sâu</span></div>
       ${out}
     </div>
-    <p class="note">Xác suất đã hiệu chỉnh của mô hình đang dẫn từng nhóm. Vạch đậm trên thanh là tần suất tăng lịch sử (M1). "Chưa có cơ sở" nghĩa là chưa mô hình nào thắng M1 một cách đáng tin, nên con số chính là tần suất lịch sử. "Giảm sâu" là xác suất giảm quá ngưỡng của nhóm trong 30 ngày (ngưỡng ở trang Tài sản).</p>
+    <p class="note">Xác suất đã hiệu chỉnh của mô hình đang dẫn từng nhóm. Vạch đậm trên thanh là tần suất tăng lịch sử (M1). Dòng nhỏ dưới giá là khoảng cách tới đỉnh 52 tuần (chi tiết và mức sụt sâu nhất 5 năm ở trang Tài sản). "Chưa có cơ sở" nghĩa là chưa mô hình nào thắng M1 một cách đáng tin, nên con số chính là tần suất lịch sử. "Giảm sâu" là xác suất giảm quá ngưỡng của nhóm trong 30 ngày (ngưỡng ở trang Tài sản).</p>
   </section>`;
 }
 
@@ -195,4 +205,9 @@ function dataCard(c) {
 export function render() {
   const c = S.core;
   return h`${freshness(c)}${newsStrip()}${regimeCard(c)}${changesCard(c)}${tailCard(c)}${ledgerCard(c)}${probList(c)}<div class="grid-2">${movesCard(c)}${dataCard(c)}</div>`;
+}
+
+/** Nạp lịch sử giá sau khi trang đã hiện, để thêm dòng "so đỉnh 52 tuần" dưới giá. */
+export function mount() {
+  if (!S.history) loadHistory();
 }

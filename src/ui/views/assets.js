@@ -1,10 +1,11 @@
 // Tài sản: biểu đồ giá kèm quạt dự báo, xác suất theo từng mô hình, yếu tố vĩ mô, giảm sâu,
-// thành tích kiểm định của chính tài sản và nguồn số liệu.
+// đỉnh 52 tuần và mức sụt sâu nhất, thành tích kiểm định của chính tài sản và nguồn số liệu.
 
 import { h, raw, $, delegate } from '../lib/dom.js';
 import { S, byId, liveOf, histOf, loadHistory } from '../lib/store.js';
 import * as F from '../lib/fmt.js';
 import { lineChart } from '../lib/charts.js';
+import { high52, maxDrawdown } from '../lib/peak.js';
 import { GROUP_ORDER, groupName, modelName, pbar, hbar, sourceLink, loadingBox, AI_LABEL } from './common.js';
 
 const yfmt = (a) => (v) => (a.kind === 'yield' ? `${F.num(v, 1)}%` : Math.abs(v) >= 100 ? F.num(v, 0) : Math.abs(v) >= 1 ? F.num(v, 1) : F.num(v, 3));
@@ -106,6 +107,29 @@ function chartHtml(a, range, width) {
   return raw(lineChart({ w: width, h: width < 500 ? 220 : 280, title, series: [{ x, y: v }], fan, yfmt: yfmt(a) }));
 }
 
+/** Khoảng cách dạng chữ: giá "−12,3%", lợi suất "−35 điểm cơ bản". */
+const gapText = (x, a) => (a.kind === 'yield' ? `${F.signed(x, 0)} điểm cơ bản` : `${F.signed(x * 100, 1)}%`);
+
+/** Thẻ "Đỉnh 52 tuần và mức sụt sâu nhất": tính từ data/history.json; chưa tải xong thì báo đang tải. */
+function peakBlock(a) {
+  const hs = histOf(a.id);
+  const head = h`<header><h2 id="t-peak">Đỉnh 52 tuần và mức sụt sâu nhất</h2><span class="note">Từ giá đóng cửa${a.kind === 'yield' ? ', tính theo điểm cơ bản' : ''}</span></header>`;
+  if (!hs) return h`<section class="card" id="peak" aria-labelledby="t-peak">${head}${S.historyError ? h`<p class="err">Không tải được lịch sử giá: ${S.historyError}</p>` : loadingBox('Đang tải lịch sử giá…')}</section>`;
+  const k = high52(hs, a.kind);
+  const m = maxDrawdown(hs, a.kind, 5);
+  if (!k) return h`<section class="card" id="peak" aria-labelledby="t-peak">${head}<p class="muted">Chưa đủ lịch sử giá.</p></section>`;
+  const unit = a.kind === 'yield' ? 'lợi suất' : 'giá';
+  return h`<section class="card" id="peak" aria-labelledby="t-peak">${head}
+    <dl class="kv">
+      <dt>Cách đỉnh 52 tuần</dt><dd><b class="${k.fromHigh < 0 ? 'down' : ''}">${gapText(k.fromHigh, a)}</b> <span class="muted">· đỉnh ${F.price(k.high, a)} ngày ${F.date(k.highDate)}${k.daysSince ? `, cách đây ${k.daysSince} ngày` : ', chính là phiên gần nhất'}</span></dd>
+      <dt>Cách đáy 52 tuần</dt><dd><b class="${k.fromLow > 0 ? 'up' : ''}">${gapText(k.fromLow, a)}</b> <span class="muted">· đáy ${F.price(k.low, a)} ngày ${F.date(k.lowDate)}</span></dd>
+      ${m ? h`<dt>Sụt sâu nhất 5 năm</dt><dd>${m.dd < 0 ? h`<b class="down">${gapText(m.dd, a)}</b> <span class="muted">· từ ${F.price(m.peak, a)} ngày ${F.date(m.peakDate)} xuống ${F.price(m.trough, a)} ngày ${F.date(m.troughDate)}; ${m.recoveredDate ? `hồi lại mức đỉnh ngày ${F.date(m.recoveredDate)}` : 'chưa hồi lại mức đỉnh'}</span>` : h`<span class="muted">không có lần sụt nào</span>`}</dd>
+      <dt>Đang thấp hơn đỉnh 5 năm</dt><dd>${m.cur < 0 ? h`<b>${gapText(m.cur, a)}</b> <span class="muted">· đỉnh ${F.date(m.curPeakDate)}</span>` : h`<b>đang ở đỉnh 5 năm</b>`}</dd>` : ''}
+    </dl>
+    <p class="note">Thống kê mô tả ${unit} đã qua, không phải dự báo. 52 tuần là 365 ngày tính tới phiên ${F.date(k.lastDate)}${k.full ? '' : ' (lịch sử ngày gửi kèm chưa đủ 52 tuần)'}.${m ? ` Mức sụt 5 năm tính từ ${F.date(m.from)}${m.dailyFrom && m.dailyFrom > m.from ? `; trước ${F.date(m.dailyFrom)} chỉ có giá cuối tháng nên lần sụt trong đoạn đó có thể sâu hơn con số ghi` : ''}${m.full ? '' : '; lịch sử chưa đủ 5 năm'}.` : ''}</p>
+  </section>`;
+}
+
 /** Chuỗi xác suất tăng theo ngày của tài sản (từ sổ dự báo); null khi bundle cũ chưa có. */
 function probSeries(id) {
   const ph = S.core.probHist;
@@ -164,6 +188,7 @@ export function render(ctx) {
       <div class="chart" id="price-chart">${chartHtml(a, range, ctx.width - 34)}</div>
       <p class="note">Đường liền: lịch sử. Vùng đậm: 80% khả năng sau 30 ngày; vùng nhạt: sau 91 ngày; nét đứt: trung vị.</p>
     </section>
+    ${peakBlock(a)}
     ${probBlock(a, ctx.width - 34)}
     <div class="grid-2">
       ${['1m', '3m'].map((hz) => {
