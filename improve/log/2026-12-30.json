@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-30",
+ "status": "released",
+ "version": "2.13.0",
+ "backlog": "B-020",
+ "title": "So hai tài sản trên cùng biểu đồ, quy về 100",
+ "reason": null,
+ "updatedAt": "2026-12-29T22:18:21Z",
+ "history": [
+  {
+   "at": "2026-12-29T22:18:21Z",
+   "status": "released",
+   "version": "2.13.0"
+  }
+ ]
+}

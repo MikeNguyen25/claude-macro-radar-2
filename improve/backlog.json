@@ -420,7 +420,7 @@
    "title": "So sánh hai tài sản trên cùng biểu đồ",
    "kind": "feature",
    "priority": 4,
-   "status": "todo",
+   "status": "doing",
    "size": "M",
    "story": "Anh chọn hai tài sản (ví dụ vàng và BTC) và xem giá quy về 100 trên cùng biểu đồ cho 3 tháng, 1 năm, 5 năm.",
    "accept": [
@@ -432,7 +432,8 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": null,
+   "notes": "30/12: chọn thay ứng viên đầu của pick: B-005 phần còn lại chỉ là ghi chú bản cập nhật, Mike không thấy trên trang; B-023 ít gấp vì FRED đã cập nhật lại; B-011 và B-006 thiếu đầu vào (probe, số nhập tay trống). Loại feature chưa có ở 2 bản gần nhất. | 2026-12-30 v2.13.0: đã làm phần đầu; còn lại: còn lại: so lợi suất 10 năm Mỹ theo điểm cơ bản thay đổi (chưa có trong danh sách so vì không quy về 100 được)"
   },
   {
    "id": "B-021",

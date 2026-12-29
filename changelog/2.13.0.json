@@ -1,0 +1,49 @@
+{
+ "schemaVersion": 1,
+ "version": "2.13.0",
+ "date": "2026-12-30",
+ "createdAt": "2026-12-29T22:18:21Z",
+ "kind": "feature",
+ "title": "So hai tài sản trên cùng biểu đồ, quy về 100",
+ "summary": "Trang Tài sản có thẻ mới \"So với tài sản khác\": chọn tài sản thứ hai và kỳ 3 tháng, 1 năm hoặc 5 năm, hai đường giá cùng bắt đầu từ 100 và câu tóm tắt bên nào hơn bao nhiêu điểm %.",
+ "story": "Giờ anh có thể mở trang BTC, chọn Vàng và thấy ngay trong 1 năm qua BTC −44,2% còn vàng −20,7% (số liệu 28/12/2026), hoặc VN-Index so với S&P 500 trong 5 năm, mà không phải tự lấy hai biểu đồ ra tính.",
+ "changes": [
+  "Trang Tài sản: thẻ \"So với tài sản khác\" dưới thẻ Đỉnh 52 tuần, có ô chọn tài sản để so (14 tài sản, kể cả DXY và VIX) và nút 3 tháng, 1 năm, 5 năm.",
+  "Hai đường giá quy về 100 cùng một ngày đầu kỳ; lịch giao dịch khác nhau (tiền số 7 ngày, chứng khoán 5 ngày) vẫn lấy cùng mốc. 3 tháng và 1 năm dùng giá ngày, 5 năm dùng giá cuối tháng.",
+  "Câu tóm tắt: lợi suất kỳ của từng bên, giá đầu và cuối kỳ, bên nào hơn bao nhiêu điểm %. Mặc định so tiền số với vàng, S&P 500 với Nasdaq, còn lại với S&P 500.",
+  "Tính trong trình duyệt từ lịch sử giá có sẵn, không thêm số liệu vào bundle."
+ ],
+ "why": "Đặt hai tài sản cạnh nhau cùng gốc 100 cho anh thấy ngay tài sản nào thực sự đi tốt hơn trong kỳ, thay vì so hai biểu đồ khác thang đo.",
+ "where": [
+  {
+   "label": "Tài sản, thẻ So với tài sản khác",
+   "route": "tai-san-btc"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Cặp tài sản × kỳ so được (13 × 14 × 3)",
+   "before": "0",
+   "after": "546/546"
+  },
+  {
+   "label": "BTC và vàng, 1 năm tới 28/12/2026",
+   "before": "–",
+   "after": "−44,2% và −20,7%"
+  },
+  {
+   "label": "VN-Index và S&P 500, 1 năm tới 28/12/2026",
+   "before": "–",
+   "after": "−10,0% và +7,1%"
+  },
+  {
+   "label": "Kiểm thử mới",
+   "before": "–",
+   "after": "5 kiểm thử đơn vị, 1 kiểm tra E2E"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 30/12/2026.",
+ "backlog": "B-020",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

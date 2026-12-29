@@ -88,6 +88,18 @@ try {
         await page.waitForSelector('#peak dl.kv', { timeout: 15000 }).catch(() => fail(`${tag}: thiếu thẻ Đỉnh 52 tuần`));
         const pk = await page.locator('#peak').innerText().catch(() => '');
         if (!/Cách đỉnh 52 tuần/.test(pk) || !/Sụt sâu nhất 5 năm/.test(pk) || /undefined|NaN/.test(pk)) fail(`${tag}: thẻ Đỉnh 52 tuần thiếu số hoặc có undefined/NaN`);
+        // So với tài sản khác: 2 đường quy về 100; đổi tài sản so và kỳ thì câu tóm tắt đổi theo, không undefined/NaN
+        await page.waitForSelector('#compare #cmp-body svg path.ln', { timeout: 15000 }).catch(() => fail(`${tag}: thiếu biểu đồ So với tài sản khác`));
+        if ((await page.locator('#compare svg path.ln').count()) < 2) fail(`${tag}: biểu đồ so sánh thiếu đường`);
+        const cmp0 = await page.locator('#cmp-body p.small').innerText().catch(() => '');
+        const peers = await page.locator('#cmp-sel option').evaluateAll((os) => os.map((o) => o.value));
+        if (peers.includes('ust10y')) fail(`${tag}: lợi suất 10 năm không được có trong danh sách so`);
+        const pick = peers.find((v) => v !== 'gold') || peers[0];
+        await page.selectOption('#cmp-sel', pick);
+        await page.locator('#compare button[data-range="5y"]').click();
+        const cmp1 = await page.locator('#cmp-body p.small').innerText().catch(() => '');
+        if (cmp1 === cmp0 || !/Từ \d/.test(cmp1) || /undefined|NaN/.test(cmp0 + cmp1)) fail(`${tag}: thẻ so sánh không đổi theo lựa chọn hoặc có undefined/NaN`);
+        if ((await page.locator('#compare button[data-range="5y"]').getAttribute('aria-pressed')) !== 'true') fail(`${tag}: nút kỳ 5 năm không được đánh dấu`);
         // Xác suất theo ngày: bundle có probHist thì phải có thẻ; từ 5 ngày là biểu đồ có đường 1 và 3 tháng, ít hơn là bảng
         const nDays = await page.evaluate(async () => { try { return (await (await fetch('data/bundle.json')).json()).probHist?.d?.length ?? null; } catch { return null; } });
         if (nDays) {

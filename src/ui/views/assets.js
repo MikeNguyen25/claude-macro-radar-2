@@ -1,11 +1,12 @@
 // Tài sản: biểu đồ giá kèm quạt dự báo, xác suất theo từng mô hình, yếu tố vĩ mô, giảm sâu,
-// đỉnh 52 tuần và mức sụt sâu nhất, thành tích kiểm định của chính tài sản và nguồn số liệu.
+// đỉnh 52 tuần và mức sụt sâu nhất, so sánh với tài sản khác (quy về 100), thành tích kiểm định và nguồn số liệu.
 
 import { h, raw, $, delegate } from '../lib/dom.js';
 import { S, byId, liveOf, histOf, loadHistory } from '../lib/store.js';
 import * as F from '../lib/fmt.js';
 import { lineChart } from '../lib/charts.js';
 import { high52, maxDrawdown } from '../lib/peak.js';
+import { CMP_RANGES, normalizePair, comparable, defaultPeer } from '../lib/compare.js';
 import { GROUP_ORDER, groupName, modelName, pbar, hbar, sourceLink, loadingBox, AI_LABEL } from './common.js';
 
 const yfmt = (a) => (v) => (a.kind === 'yield' ? `${F.num(v, 1)}%` : Math.abs(v) >= 100 ? F.num(v, 0) : Math.abs(v) >= 1 ? F.num(v, 1) : F.num(v, 3));
@@ -130,6 +131,48 @@ function peakBlock(a) {
   </section>`;
 }
 
+/** Tài sản so được: có lịch sử giá trong history.json và không phải lợi suất trái phiếu. */
+function peerIds(id) {
+  return (S.history?.assets || []).map((x) => byId(x.id)).filter((x) => x && x.id !== id && comparable(x)).map((x) => x.id);
+}
+
+/** Phần thay đổi theo lựa chọn của thẻ so sánh: biểu đồ, chú thích và câu tóm tắt. */
+function compareBody(a, peerId, range, width) {
+  const b = byId(peerId);
+  const r = b ? normalizePair(histOf(a.id), histOf(b.id), range) : null;
+  if (!r) return h`<p class="muted">Chưa đủ lịch sử giá chung để so ${CMP_RANGES[range].label}.</p>`;
+  const title = `${a.name} và ${b.name}: giá quy về 100 ngày ${F.date(r.start)}, ${CMP_RANGES[range].label} tới ${F.date(r.end)}`;
+  const chart = lineChart({ w: width, h: width < 500 ? 220 : 260, title, series: [{ x: r.a.x, y: r.a.y }, { x: r.b.x, y: r.b.y, cls: 'p3' }], refY: 100, yInclude: [100], yfmt: (v) => F.num(v, 0) });
+  const ret = (leg) => h`<b class="${leg.ret > 0 ? 'up' : leg.ret < 0 ? 'down' : ''}">${F.signed(leg.ret * 100, 1)}%</b>`;
+  const lead = Math.abs(r.diff) < 0.0005 ? h`hai bên ngang nhau` : h`<b>${r.diff > 0 ? a.name : b.name}</b> hơn ${F.num(Math.abs(r.diff) * 100, 1)} điểm %`;
+  return h`<div class="chart">${raw(chart)}</div>
+    <ul class="legend"><li><i></i>${a.name}</li><li><i class="p3"></i>${b.name}</li><li><i class="half"></i>Mốc 100</li></ul>
+    <p class="small">Từ ${F.date(r.start)} tới ${F.date(r.end)}: ${a.name} ${ret(r.a)} (${F.price(r.a.base, a)} → ${F.price(r.a.last, a)}), ${b.name} ${ret(r.b)} (${F.price(r.b.base, b)} → ${F.price(r.b.last, b)}); ${lead}.</p>
+    <p class="note">Giá ${CMP_RANGES[range].daily ? 'đóng cửa ngày' : 'cuối tháng'} của mỗi tài sản chia cho giá ở phiên tại hoặc ngay trước mốc đầu, nhân 100; tính theo đơn vị gốc của từng tài sản (không đổi tiền tệ).${r.clipped ? ` Lịch sử của một bên chỉ bắt đầu từ ${F.date(r.start)}, nên kỳ ngắn hơn ${CMP_RANGES[range].label}.` : ''} Phiên cuối chung là ${F.date(r.end)}. Thống kê giá đã qua, không phải dự báo. Tương quan giữa hai tài sản xem ở <a href="#kich-ban">Kịch bản</a>.</p>`;
+}
+
+/** Thẻ "So với tài sản khác": chọn tài sản thứ hai và kỳ 3 tháng, 1 năm, 5 năm. Lợi suất trái phiếu không quy về 100 được. */
+function compareBlock(a, width) {
+  const head = h`<header><h2 id="t-cmp">So với tài sản khác</h2><span class="note">Giá quy về 100 ở đầu kỳ</span></header>`;
+  if (!comparable(a)) return '';
+  if (!S.history) return h`<section class="card" id="compare" aria-labelledby="t-cmp">${head}${S.historyError ? h`<p class="err">Không tải được lịch sử giá: ${S.historyError}</p>` : loadingBox('Đang tải lịch sử giá…')}</section>`;
+  const ids = peerIds(a.id);
+  if (!ids.length) return '';
+  const peer = ids.includes(S.ui.cmpPeer) ? S.ui.cmpPeer : defaultPeer(a.id, a.group, ids);
+  const range = CMP_RANGES[S.ui.cmpRange] ? S.ui.cmpRange : '1y';
+  const opts = GROUP_ORDER.concat(['other']).map((g) => {
+    const xs = ids.map(byId).filter((x) => (GROUP_ORDER.includes(x.group) ? x.group === g : g === 'other'));
+    return xs.length ? h`<optgroup label="${g === 'other' ? 'Chỉ báo' : groupName(g)}">${xs.map((x) => h`<option value="${x.id}" ${x.id === peer ? raw('selected') : ''}>${x.name}</option>`)}</optgroup>` : '';
+  });
+  return h`<section class="card" id="compare" aria-labelledby="t-cmp">${head}
+    <div class="row between">
+      <label for="cmp-sel">So ${a.name} với<select id="cmp-sel" data-action="cmp-peer">${opts}</select></label>
+      <div class="seg" role="group" aria-label="Kỳ so sánh">${Object.entries(CMP_RANGES).map(([k, R]) => h`<button type="button" data-action="cmp-range" data-range="${k}" aria-pressed="${k === range}">${R.label}</button>`)}</div>
+    </div>
+    <div id="cmp-body">${compareBody(a, peer, range, width)}</div>
+  </section>`;
+}
+
 /** Chuỗi xác suất tăng theo ngày của tài sản (từ sổ dự báo); null khi bundle cũ chưa có. */
 function probSeries(id) {
   const ph = S.core.probHist;
@@ -189,6 +232,7 @@ export function render(ctx) {
       <p class="note">Đường liền: lịch sử. Vùng đậm: 80% khả năng sau 30 ngày; vùng nhạt: sau 91 ngày; nét đứt: trung vị.</p>
     </section>
     ${peakBlock(a)}
+    ${compareBlock(a, ctx.width - 34)}
     ${probBlock(a, ctx.width - 34)}
     <div class="grid-2">
       ${['1m', '3m'].map((hz) => {
@@ -214,13 +258,27 @@ export function render(ctx) {
 
 export function mount(root, ctx) {
   if (!S.history) loadHistory();
-  delegate(root, 'change', { pick: (el) => { location.hash = `tai-san-${el.value}`; } });
+  const cmpRedraw = () => {
+    const a = byId(S.ui.asset);
+    const body = $('#cmp-body', root);
+    const peer = $('#cmp-sel', root)?.value;
+    if (a && body && peer) body.innerHTML = String(compareBody(a, peer, S.ui.cmpRange || '1y', ctx.width - 34));
+  };
+  delegate(root, 'change', {
+    pick: (el) => { location.hash = `tai-san-${el.value}`; },
+    'cmp-peer': (el) => { S.ui.cmpPeer = el.value; cmpRedraw(); },
+  });
   delegate(root, 'click', {
     range: (el) => {
       S.ui.assetRange = el.dataset.range;
       for (const b of root.querySelectorAll('[data-action="range"]')) b.setAttribute('aria-pressed', String(b === el));
       const a = byId(S.ui.asset);
       $('#price-chart', root).innerHTML = String(chartHtml(a, S.ui.assetRange, ctx.width - 34));
+    },
+    'cmp-range': (el) => {
+      S.ui.cmpRange = el.dataset.range;
+      for (const b of root.querySelectorAll('[data-action="cmp-range"]')) b.setAttribute('aria-pressed', String(b === el));
+      cmpRedraw();
     },
   });
 }
