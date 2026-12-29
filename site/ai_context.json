@@ -9,8 +9,8 @@
    "Không bịa số. Không có dữ kiện mới thì giữ prob_up bằng champion_prob và nói rõ."
   ]
  },
- "date": "2026-12-28",
- "version": "2.11.2",
+ "date": "2026-12-29",
+ "version": "2.12.0",
  "groupsBadges": {
   "cmd_fx": {
    "1m": {
@@ -88,11 +88,11 @@
    "us": {
     "name": "Mỹ",
     "growth": -0.032,
-    "inflation": 0.151,
+    "inflation": 0.157,
     "growth3m": 0.307,
-    "inflation3m": 0.163,
+    "inflation3m": 0.157,
     "dGrowth": -0.339,
-    "dInflation": -0.012,
+    "dInflation": 0,
     "quadrant": "stagflation",
     "label": "Tăng trưởng yếu, lạm phát lên",
     "policy": 0.487
@@ -124,11 +124,11 @@
    "world": {
     "name": "Thế giới",
     "growth": -0.358,
-    "inflation": 0.829,
+    "inflation": 0.87,
     "growth3m": -0.219,
-    "inflation3m": 1.313,
+    "inflation3m": 1.268,
     "dGrowth": -0.139,
-    "dInflation": -0.484,
+    "dInflation": -0.399,
     "quadrant": "stagflation",
     "label": "Tăng trưởng yếu, lạm phát lên",
     "policy": 0.796
@@ -142,7 +142,7 @@
     "risk.vix": -0.599,
     "risk.nfci": -0.438,
     "risk.credit": -0.984,
-    "risk.curve": -0.761
+    "risk.curve": -0.793
    }
   }
  },
@@ -162,45 +162,45 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5621,
-    "M2": 0.5623,
-    "M3": 0.5257,
-    "M4": 0.5554,
-    "M5": 0.5477
+    "M2": 0.5611,
+    "M3": 0.5248,
+    "M4": 0.5552,
+    "M5": 0.5476
    },
    "band80_1m": [
-    76.6676,
-    107.9528
+    76.6926,
+    107.916
    ],
-   "prob_tail_1m": 0.174,
+   "prob_tail_1m": 0.1738,
    "tail_k": 0.095,
-   "prob_up_3m": 0.5663,
+   "prob_up_3m": 0.566,
    "badge_1m": "none"
   },
   {
    "id": "btc",
    "name": "BTC",
    "group": "crypto",
-   "price": 49161.3674623904,
-   "priceDate": "2026-12-27",
-   "chg_1d": -0.0021,
-   "chg_7d": 0.0612,
-   "chg_30d": -0.178,
+   "price": 48938.5986289363,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0045,
+   "chg_7d": 0.0884,
+   "chg_30d": -0.1752,
    "champion": "M1",
    "champion_prob": 0.5444,
    "base_m1": 0.5444,
    "models": {
     "M0": 0.5,
     "M1": 0.5444,
-    "M2": 0.5288,
-    "M3": 0.494,
-    "M4": 0.5404,
+    "M2": 0.5294,
+    "M3": 0.4928,
+    "M4": 0.5402,
     "M5": 0.5267
    },
    "band80_1m": [
-    35275.4911,
-    66682.475
+    35462.5216,
+    65766.1486
    ],
-   "prob_tail_1m": 0.1346,
+   "prob_tail_1m": 0.1311,
    "tail_k": 0.225,
    "prob_up_3m": 0.6181,
    "badge_1m": "none"
@@ -209,27 +209,27 @@
    "id": "doge",
    "name": "DOGE",
    "group": "crypto",
-   "price": 0.047950486767722,
-   "priceDate": "2026-12-27",
-   "chg_1d": -0.0181,
-   "chg_7d": -0.0156,
-   "chg_30d": -0.1671,
+   "price": 0.047428473175649,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0109,
+   "chg_7d": -0.0052,
+   "chg_30d": -0.1639,
    "champion": "M1",
    "champion_prob": 0.4671,
    "base_m1": 0.4671,
    "models": {
     "M0": 0.5,
     "M1": 0.4671,
-    "M2": 0.5378,
-    "M3": 0.4722,
-    "M4": 0.5432,
+    "M2": 0.5385,
+    "M3": 0.471,
+    "M4": 0.5429,
     "M5": 0.5175
    },
    "band80_1m": [
     0.0328,
-    0.0642
+    0.0629
    ],
-   "prob_tail_1m": 0.2064,
+   "prob_tail_1m": 0.203,
    "tail_k": 0.225,
    "prob_up_3m": 0.4436,
    "badge_1m": "none"
@@ -238,27 +238,27 @@
    "id": "eth",
    "name": "ETH",
    "group": "crypto",
-   "price": 1574.30665382233,
-   "priceDate": "2026-12-27",
-   "chg_1d": -0.0015,
-   "chg_7d": 0.0239,
-   "chg_30d": -0.0511,
+   "price": 1570.59605257744,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0024,
+   "chg_7d": 0.0588,
+   "chg_30d": -0.0459,
    "champion": "M1",
    "champion_prob": 0.5491,
    "base_m1": 0.5491,
    "models": {
     "M0": 0.5,
     "M1": 0.5491,
-    "M2": 0.5187,
-    "M3": 0.4953,
-    "M4": 0.5361,
-    "M5": 0.527
+    "M2": 0.5189,
+    "M3": 0.4941,
+    "M4": 0.5359,
+    "M5": 0.5269
    },
    "band80_1m": [
-    1152.1143,
-    2079.3244
+    1160.1755,
+    2056.7105
    ],
-   "prob_tail_1m": 0.1641,
+   "prob_tail_1m": 0.1605,
    "tail_k": 0.225,
    "prob_up_3m": 0.5822,
    "badge_1m": "none"
@@ -267,29 +267,29 @@
    "id": "gold",
    "name": "Vàng",
    "group": "cmd_fx",
-   "price": 3639.45,
-   "priceDate": "2026-12-27",
-   "chg_1d": 0,
-   "chg_7d": -0.0049,
-   "chg_30d": -0.0032,
+   "price": 3593.4515,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0126,
+   "chg_7d": -0.0069,
+   "chg_30d": -0.0158,
    "champion": "M1",
    "champion_prob": 0.553,
    "base_m1": 0.553,
    "models": {
     "M0": 0.5,
     "M1": 0.553,
-    "M2": 0.5742,
-    "M3": 0.538,
+    "M2": 0.5829,
+    "M3": 0.5386,
     "M4": 0.5513,
-    "M5": 0.5456
+    "M5": 0.5461
    },
    "band80_1m": [
-    3379.665,
-    3982.9044
+    3334.2149,
+    3933.428
    ],
-   "prob_tail_1m": 0.1571,
+   "prob_tail_1m": 0.1584,
    "tail_k": 0.045,
-   "prob_up_3m": 0.5933,
+   "prob_up_3m": 0.5939,
    "badge_1m": "none"
   },
   {
@@ -307,16 +307,16 @@
    "models": {
     "M0": 0.5,
     "M1": 0.5999,
-    "M2": 0.6462,
-    "M3": 0.6189,
-    "M4": 0.6345,
-    "M5": 0.653
+    "M2": 0.6459,
+    "M3": 0.6178,
+    "M4": 0.6346,
+    "M5": 0.6529
    },
    "band80_1m": [
-    22792.1476,
-    28228.5208
+    22796.3866,
+    28221.682
    ],
-   "prob_tail_1m": 0.1734,
+   "prob_tail_1m": 0.1733,
    "tail_k": 0.06,
    "prob_up_3m": 0.6688,
    "badge_1m": "none"
@@ -325,11 +325,11 @@
    "id": "set",
    "name": "SET (Thái Lan)",
    "group": "sea",
-   "price": 1467.69,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0023,
-   "chg_7d": 0.0184,
-   "chg_30d": 0.0274,
+   "price": 1468.94,
+   "priceDate": "2026-12-28",
+   "chg_1d": 0.0009,
+   "chg_7d": 0.0118,
+   "chg_30d": 0.0199,
    "champion": "M1",
    "champion_prob": 0.5563,
    "base_m1": 0.5563,
@@ -338,14 +338,14 @@
     "M1": 0.5563,
     "M2": 0.5527,
     "M3": 0.5627,
-    "M4": 0.5597,
+    "M4": 0.5596,
     "M5": 0.5652
    },
    "band80_1m": [
-    1385.3746,
-    1556.6619
+    1389.208,
+    1555.4916
    ],
-   "prob_tail_1m": 0.1383,
+   "prob_tail_1m": 0.1348,
    "tail_k": 0.05,
    "prob_up_3m": 0.5604,
    "badge_1m": "none"
@@ -354,27 +354,27 @@
    "id": "sol",
    "name": "SOL",
    "group": "crypto",
-   "price": 59.6287442357329,
-   "priceDate": "2026-12-27",
-   "chg_1d": -0.0051,
-   "chg_7d": 0.0052,
-   "chg_30d": -0.1656,
+   "price": 59.9291595618647,
+   "priceDate": "2026-12-28",
+   "chg_1d": 0.005,
+   "chg_7d": 0.0348,
+   "chg_30d": -0.1504,
    "champion": "M1",
    "champion_prob": 0.522,
    "base_m1": 0.522,
    "models": {
     "M0": 0.5,
     "M1": 0.522,
-    "M2": 0.5268,
-    "M3": 0.4876,
-    "M4": 0.5381,
-    "M5": 0.5239
+    "M2": 0.5269,
+    "M3": 0.4865,
+    "M4": 0.538,
+    "M5": 0.5238
    },
    "band80_1m": [
-    42.6725,
-    78.882
+    43.3347,
+    78.648
    ],
-   "prob_tail_1m": 0.1782,
+   "prob_tail_1m": 0.1742,
    "tail_k": 0.225,
    "prob_up_3m": 0.5526,
    "badge_1m": "none"
@@ -383,27 +383,27 @@
    "id": "spx",
    "name": "S&P 500",
    "group": "us_eq",
-   "price": 7430.93,
-   "priceDate": "2026-12-24",
-   "chg_1d": 0.0071,
-   "chg_7d": 0.0326,
-   "chg_30d": 0.0319,
+   "price": 7418.97,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0016,
+   "chg_7d": 0.0095,
+   "chg_30d": 0.0166,
    "champion": "M1",
    "champion_prob": 0.6299,
    "base_m1": 0.6299,
    "models": {
     "M0": 0.5,
     "M1": 0.6299,
-    "M2": 0.6524,
-    "M3": 0.6279,
-    "M4": 0.6438,
-    "M5": 0.6663
+    "M2": 0.6519,
+    "M3": 0.6268,
+    "M4": 0.644,
+    "M5": 0.6661
    },
    "band80_1m": [
-    6890.0656,
-    8111.4745
+    6897.1261,
+    8080.0024
    ],
-   "prob_tail_1m": 0.1216,
+   "prob_tail_1m": 0.1181,
    "tail_k": 0.06,
    "prob_up_3m": 0.6749,
    "badge_1m": "none"
@@ -412,27 +412,27 @@
    "id": "sti",
    "name": "STI (Singapore)",
    "group": "sea",
-   "price": 4825.7,
-   "priceDate": "2026-12-24",
-   "chg_1d": 0.0041,
-   "chg_7d": 0.0294,
-   "chg_30d": -0.0269,
+   "price": 4827.81,
+   "priceDate": "2026-12-28",
+   "chg_1d": 0.0004,
+   "chg_7d": 0.0112,
+   "chg_30d": -0.0335,
    "champion": "M1",
    "champion_prob": 0.5792,
    "base_m1": 0.5792,
    "models": {
     "M0": 0.5,
     "M1": 0.5792,
-    "M2": 0.5571,
+    "M2": 0.557,
     "M3": 0.565,
     "M4": 0.5613,
     "M5": 0.5705
    },
    "band80_1m": [
-    4538.1865,
-    5192.957
+    4548.9583,
+    5183.9993
    ],
-   "prob_tail_1m": 0.1217,
+   "prob_tail_1m": 0.1187,
    "tail_k": 0.05,
    "prob_up_3m": 0.6175,
    "badge_1m": "none"
@@ -441,27 +441,27 @@
    "id": "trx",
    "name": "TRX",
    "group": "crypto",
-   "price": 0.286337707541477,
-   "priceDate": "2026-12-27",
-   "chg_1d": 0.0023,
-   "chg_7d": 0.0233,
-   "chg_30d": -0.0472,
+   "price": 0.284456405148654,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0066,
+   "chg_7d": 0.0248,
+   "chg_30d": -0.0498,
    "champion": "M1",
    "champion_prob": 0.5608,
    "base_m1": 0.5608,
    "models": {
     "M0": 0.5,
     "M1": 0.5608,
-    "M2": 0.527,
-    "M3": 0.4987,
-    "M4": 0.5308,
+    "M2": 0.5273,
+    "M3": 0.4974,
+    "M4": 0.5306,
     "M5": 0.5285
    },
    "band80_1m": [
-    0.2548,
-    0.3259
+    0.2536,
+    0.3223
    ],
-   "prob_tail_1m": 0.0509,
+   "prob_tail_1m": 0.0503,
    "tail_k": 0.225,
    "prob_up_3m": 0.6251,
    "badge_1m": "none"
@@ -470,27 +470,27 @@
    "id": "usdvnd",
    "name": "USD/VND",
    "group": "cmd_fx",
-   "price": 25890,
-   "priceDate": "2026-12-25",
-   "chg_1d": -0.0038,
-   "chg_7d": -0.006,
-   "chg_30d": 0.0025,
+   "price": 25970,
+   "priceDate": "2026-12-28",
+   "chg_1d": 0.0031,
+   "chg_7d": -0.0057,
+   "chg_30d": 0.0056,
    "champion": "M1",
    "champion_prob": 0.6211,
    "base_m1": 0.6211,
    "models": {
     "M0": 0.5,
     "M1": 0.6211,
-    "M2": 0.5279,
-    "M3": 0.5708,
-    "M4": 0.5468,
-    "M5": 0.5692
+    "M2": 0.535,
+    "M3": 0.572,
+    "M4": 0.547,
+    "M5": 0.5697
    },
    "band80_1m": [
-    25460.6045,
-    26371.1242
+    25537.1777,
+    26457.1111
    ],
-   "prob_tail_1m": 0.2046,
+   "prob_tail_1m": 0.2045,
    "tail_k": 0.005,
    "prob_up_3m": 0.608,
    "badge_1m": "none"
@@ -500,26 +500,26 @@
    "name": "Lợi suất 10 năm Mỹ",
    "group": "cmd_fx",
    "price": 5.04,
-   "priceDate": "2026-12-24",
-   "chg_1d": 0.01,
-   "chg_7d": 0.05,
-   "chg_30d": 0.13,
+   "priceDate": "2026-12-28",
+   "chg_1d": 0,
+   "chg_7d": 0.02,
+   "chg_30d": 0.1,
    "champion": "M1",
    "champion_prob": 0.5124,
    "base_m1": 0.5124,
    "models": {
     "M0": 0.5,
     "M1": 0.5124,
-    "M2": 0.5287,
-    "M3": 0.556,
-    "M4": 0.5461,
+    "M2": 0.5285,
+    "M3": 0.5558,
+    "M4": 0.5464,
     "M5": 0.5296
    },
    "band80_1m": [
-    4.7258,
-    5.3542
+    4.7354,
+    5.3446
    ],
-   "prob_tail_1m": 0.1135,
+   "prob_tail_1m": 0.1105,
    "tail_k": 0.3,
    "prob_up_3m": 0.5461,
    "badge_1m": "none"
@@ -528,29 +528,29 @@
    "id": "vni",
    "name": "VN-Index",
    "group": "vn",
-   "price": 1573.14,
-   "priceDate": "2026-12-25",
-   "chg_1d": 0.0013,
-   "chg_7d": -0.0427,
-   "chg_30d": -0.0677,
+   "price": 1556.94,
+   "priceDate": "2026-12-28",
+   "chg_1d": -0.0103,
+   "chg_7d": -0.0381,
+   "chg_30d": -0.0586,
    "champion": "M1",
    "champion_prob": 0.5342,
    "base_m1": 0.5342,
    "models": {
     "M0": 0.5,
     "M1": 0.5342,
-    "M2": 0.5633,
-    "M3": 0.5564,
-    "M4": 0.5704,
-    "M5": 0.5781,
-    "X:exp-005:M5": 0.5764,
-    "X:exp-006:M5": 0.5755
+    "M2": 0.5568,
+    "M3": 0.5556,
+    "M4": 0.5705,
+    "M5": 0.5776,
+    "X:exp-005:M5": 0.5756,
+    "X:exp-006:M5": 0.5749
    },
    "band80_1m": [
-    1450.7835,
-    1721.2042
+    1435.6544,
+    1703.1893
    ],
-   "prob_tail_1m": 0.1309,
+   "prob_tail_1m": 0.1311,
    "tail_k": 0.065,
    "prob_up_3m": 0.5621,
    "badge_1m": "none"
@@ -626,11 +626,11 @@
    "id": "us_ff",
    "name": "Lãi suất Fed (hiệu dụng)",
    "unit": "%",
-   "period": "2026-12-23",
+   "period": "2026-12-25",
    "value": 4.14,
    "transformed": 0.51,
    "transform": "chg6",
-   "published": "2026-12-24",
+   "published": "2026-12-26",
    "usable": true,
    "source": "FRED DFF",
    "url": "https://fred.stlouisfed.org/series/DFF"
@@ -639,11 +639,11 @@
    "id": "us_2y",
    "name": "Lợi suất 2 năm Mỹ",
    "unit": "%",
-   "period": "2026-12-24",
+   "period": "2026-12-28",
    "value": 4.85,
    "transformed": 0.71,
    "transform": "chg6",
-   "published": "2026-12-25",
+   "published": "2026-12-29",
    "usable": true,
    "source": "FRED DGS2",
    "url": "https://fred.stlouisfed.org/series/DGS2"
@@ -652,11 +652,11 @@
    "id": "us_10y3m",
    "name": "Độ dốc 10 năm − 3 tháng",
    "unit": "điểm %",
-   "period": "2026-12-24",
-   "value": 0.58,
-   "transformed": 0.58,
+   "period": "2026-12-28",
+   "value": 0.54,
+   "transformed": 0.54,
    "transform": "level",
-   "published": "2026-12-25",
+   "published": "2026-12-29",
    "usable": true,
    "source": "FRED T10Y3M",
    "url": "https://fred.stlouisfed.org/series/T10Y3M"
@@ -691,11 +691,11 @@
    "id": "us_be5y",
    "name": "Lạm phát kỳ vọng 5 năm",
    "unit": "%",
-   "period": "2026-12-24",
-   "value": 2.16,
-   "transformed": 2.16,
+   "period": "2026-12-28",
+   "value": 2.17,
+   "transformed": 2.17,
    "transform": "level",
-   "published": "2026-12-25",
+   "published": "2026-12-29",
    "usable": true,
    "source": "FRED T5YIE",
    "url": "https://fred.stlouisfed.org/series/T5YIE"
@@ -756,11 +756,11 @@
    "id": "cn_10y",
    "name": "Lợi suất TPCP TQ 10 năm",
    "unit": "%",
-   "period": "2026-12-25",
-   "value": 1.5497,
-   "transformed": 1.5497,
+   "period": "2026-12-28",
+   "value": 1.5456,
+   "transformed": 1.5456,
    "transform": "level",
-   "published": "2026-12-26",
+   "published": "2026-12-29",
    "usable": true,
    "source": "Eastmoney RPTA_WEB_TREASURYYIELD.EMM00166466",
    "url": "https://data.eastmoney.com/cjsj/"
@@ -821,11 +821,11 @@
    "id": "w_ecb",
    "name": "Lãi suất tiền gửi ECB",
    "unit": "%",
-   "period": "2026-12-27",
+   "period": "2026-12-28",
    "value": 2.75,
    "transformed": 0.5,
    "transform": "chg6",
-   "published": "2026-12-28",
+   "published": "2026-12-29",
    "usable": true,
    "source": "ECB lãi suất tiền gửi (DFR)",
    "url": "https://data.ecb.europa.eu/"
@@ -845,8 +845,14 @@
   }
  ],
  "qaIssues": [
-  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 27/12)",
-  "DXY: giá cũ hơn Vàng 1 phiên (còn giá 24/12, Vàng đã có 27/12)",
+  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 24/12, S&P 500 đã có 28/12)",
+  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 24/12, S&P 500 đã có 28/12)",
+  "Dầu Brent: giá cũ hơn Vàng 2 phiên (còn giá 24/12, Vàng đã có 28/12)",
+  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-28 → 2026-12-28)",
+  "us_be5y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (5 Yr − real:5 YR) (2026-12-28 → 2026-12-28)",
+  "us_2y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (2 Yr) (2026-12-28 → 2026-12-28)",
+  "us_10y2y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 Yr − 2 Yr) (2026-12-28 → 2026-12-28)",
+  "us_10y3m: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 Yr − 3 Mo) (2026-12-28 → 2026-12-28)",
   "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
