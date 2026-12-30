@@ -2,10 +2,6 @@
  "schemaVersion": 1,
  "pending": {
   "1m": [
-   "2026-11-25",
-   "2026-11-26",
-   "2026-11-27",
-   "2026-11-28",
    "2026-11-29",
    "2026-11-30",
    "2026-12-01",
@@ -36,7 +32,8 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ],
   "3m": [
    "2026-11-22",
@@ -76,29 +73,30 @@
    "2026-12-26",
    "2026-12-27",
    "2026-12-28",
-   "2026-12-29"
+   "2026-12-29",
+   "2026-12-30"
   ]
  },
  "p7Pending": [
-  "2026-12-23",
   "2026-12-24",
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
-  "2026-12-29"
+  "2026-12-29",
+  "2026-12-30"
  ],
  "lastWeekly": "2026-12-27",
  "lastMonthly": "2026-12",
- "version": "2.12.0",
+ "version": "2.13.0",
  "engineVersion": "2.10.0",
  "lastRun": {
-  "date": "2026-12-29",
-  "at": "2026-12-29T00:41:39Z",
-  "ms": 2343,
-  "scored": 48,
+  "date": "2026-12-30",
+  "at": "2026-12-30T00:41:29Z",
+  "ms": 1312,
+  "scored": 68,
   "p7": 0,
-  "waiting": 22,
+  "waiting": 16,
   "weekly": false,
   "monthly": false,
   "errors": [],
@@ -332,33 +330,36 @@
    "hash": "cc48a46fcfb5c793a32994ffaab8c8c387be4db85cffd59f439c31c4a1fe7016",
    "version": "2.12.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-30",
+   "hash": "9e3e10b800a719a9ee1e437b0196a915cd15d747b9c643afe11ee5cf3564e649",
+   "version": "2.13.0",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-24",
-  "btc": "2026-12-28",
-  "doge": "2026-12-28",
-  "eth": "2026-12-28",
-  "gold": "2026-12-28",
-  "ndq": "2026-12-24",
-  "set": "2026-12-28",
-  "sol": "2026-12-28",
-  "spx": "2026-12-28",
-  "sti": "2026-12-28",
-  "trx": "2026-12-28",
-  "usdvnd": "2026-12-28",
-  "ust10y": "2026-12-28",
-  "vni": "2026-12-28"
+  "brent": "2026-12-28",
+  "btc": "2026-12-29",
+  "doge": "2026-12-29",
+  "eth": "2026-12-29",
+  "gold": "2026-12-29",
+  "ndq": "2026-12-28",
+  "set": "2026-12-29",
+  "sol": "2026-12-29",
+  "spx": "2026-12-29",
+  "sti": "2026-12-29",
+  "trx": "2026-12-29",
+  "usdvnd": "2026-12-29",
+  "ust10y": "2026-12-29",
+  "vni": "2026-12-29"
  },
  "qaIssues": [
-  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 24/12, S&P 500 đã có 28/12)",
-  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 24/12, S&P 500 đã có 28/12)",
-  "Dầu Brent: giá cũ hơn Vàng 2 phiên (còn giá 24/12, Vàng đã có 28/12)",
-  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-28 → 2026-12-28)",
-  "us_be5y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (5 Yr − real:5 YR) (2026-12-28 → 2026-12-28)",
-  "us_2y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (2 Yr) (2026-12-28 → 2026-12-28)",
-  "us_10y2y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 Yr − 2 Yr) (2026-12-28 → 2026-12-28)",
-  "us_10y3m: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 Yr − 3 Mo) (2026-12-28 → 2026-12-28)",
+  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 28/12, S&P 500 đã có 29/12)",
+  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 28/12, S&P 500 đã có 29/12)",
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 28/12, Vàng đã có 29/12)",
+  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-29 → 2026-12-29)",
+  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-28 → 2026-12-28)",
   "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"

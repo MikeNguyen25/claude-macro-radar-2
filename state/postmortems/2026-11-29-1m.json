@@ -1,0 +1,28 @@
+{
+ "schemaVersion": 1,
+ "id": "2026-11-29-1m",
+ "fd": "2026-11-29",
+ "h": "1m",
+ "end": "2026-12-29",
+ "cause": "missing",
+ "causeLabel": "Mô hình thiếu biến",
+ "assets": [
+  "btc"
+ ],
+ "evidence": [
+  {
+   "a": "btc",
+   "p": 0.547,
+   "y": 0,
+   "ret": -0.21088,
+   "band": [
+    -0.1913,
+    -0.0031,
+    0.1852
+   ],
+   "outside": true
+  }
+ ],
+ "lesson": "Đề xuất giả thuyết: thêm biến giải thích cho nhóm của các tài sản trên.",
+ "createdAt": "2026-12-30"
+}
