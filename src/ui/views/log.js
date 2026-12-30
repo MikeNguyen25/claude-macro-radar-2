@@ -97,12 +97,39 @@ function healthBlock(qa) {
   </div>`;
 }
 
+/** Lần gọi thử nguồn mới nhất (qa.probe, sáng thứ Hai): nguồn hệ thống đang dùng lỗi, lỗi 2 lần liền, vừa chạy lại. Bundle cũ: ẩn. */
+function recoveredNote(rec) {
+  if (!rec.length) return '';
+  const used = rec.filter((r) => r.used);
+  const n = rec.length - used.length;
+  return h`<p class="note">Vừa chạy lại so với lần trước: ${used.length ? used.map((r) => `${r.series} (${r.source})`).join('; ') : ''}${used.length && n ? '; ' : ''}${n ? `${n} nguồn ứng viên hoặc thử nghiệm` : ''}.</p>`;
+}
+
+function probeBlock(qa) {
+  const pr = qa.probe;
+  if (!pr) return '';
+  const used = (pr.failed || []).filter((f) => f.used);
+  const other = (pr.failed || []).filter((f) => !f.used);
+  const again = (f) => (f.again === true ? (f.used ? h` <b class="down">lỗi 2 lần liền</b>` : h` <span class="muted">lỗi 2 lần liền</span>`) : f.again === false ? h` <span class="muted">lỗi lần đầu</span>` : '');
+  const item = (f) => h`<li><b>${f.source}</b>: ${f.series}${f.code ? ` (${f.code})` : ''}${again(f)}</li>`;
+  return h`<div class="health" data-probe>
+    <h3>Lần gọi thử nguồn <span class="note">${F.vnTime(pr.at)}${pr.prevAt ? `, so với lần trước ${F.date(pr.prevAt.slice(0, 10))}` : ''}</span></h3>
+    <p>Chạy được ${pr.ok}/${pr.total} lần gọi${F.ok(pr.prevOk) ? ` (lần trước ${pr.prevOk}/${pr.prevTotal})` : ''}.
+      ${used.length ? h`<b class="down">${used.length} nguồn hệ thống đang dùng bị lỗi:</b>` : 'Mọi nguồn hệ thống đang dùng đều chạy được.'}</p>
+    ${used.length ? h`<ul class="probe-used">${used.map(item)}</ul>` : ''}
+    ${recoveredNote(pr.recovered || [])}
+    ${other.length ? h`<details><summary>${other.length} nguồn ứng viên hoặc thử nghiệm lỗi (chưa dùng cho dự báo)</summary><ul class="probe-other">${other.map(item)}</ul></details>` : ''}
+    <p class="note">Mỗi sáng thứ Hai hệ thống gọi thử ${pr.total} nguồn, gồm cả nguồn đang dùng và nguồn dự phòng, để thấy nguồn hỏng trước khi nó làm thiếu số liệu.</p>
+  </div>`;
+}
+
 function qaCard(c) {
   const qa = c.qa;
   if (!qa) return '';
   return h`<section class="card" aria-labelledby="t-qa"><header><h2 id="t-qa">Chất lượng số liệu</h2><span class="note">Lần cập nhật ${F.vnTime(qa.generated_at)}</span></header>
     ${qa.issues?.length ? h`<ul>${qa.issues.map((x) => h`<li>${F.issueText(x)}</li>`)}</ul>` : h`<p>Không có sự cố.</p>`}
     ${healthBlock(qa)}
+    ${probeBlock(qa)}
     ${quietNote(qa)}
     ${backupNote(c)}
     <div class="table-wrap"><table><thead><tr><th>Chuỗi giá</th><th>Phiên mới nhất</th><th>Đối chiếu</th><th class="num">Lệch tối đa</th></tr></thead>

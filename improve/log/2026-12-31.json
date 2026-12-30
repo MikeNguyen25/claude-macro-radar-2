@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2026-12-31",
+ "status": "released",
+ "version": "2.13.1",
+ "backlog": "B-011",
+ "title": "Lần gọi thử nguồn sáng thứ Hai: nguồn đang dùng nào lỗi, lỗi mấy lần liền",
+ "reason": null,
+ "updatedAt": "2026-12-30T22:19:44Z",
+ "history": [
+  {
+   "at": "2026-12-30T22:19:44Z",
+   "status": "released",
+   "version": "2.13.1"
+  }
+ ]
+}

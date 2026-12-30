@@ -1260,6 +1260,29 @@ def cell(v) -> str:
     return "" if v is None else str(v).replace("|", "/").replace("\n", " ")
 
 
+def fail_code(r: dict) -> str | None:
+    """Mã lỗi ngắn của một probe lỗi: "HTTP 503" nếu máy chủ trả mã lỗi, không thì đầu câu lỗi."""
+    st = r.get("status")
+    if isinstance(st, int) and st >= 400:
+        return f"HTTP {st}"
+    return str(r.get("error") or "").split(":")[0][:40] or None
+
+
+def previous_snapshot(path: str) -> dict | None:
+    """Bản tóm tắt lần gọi thử trước (trước khi ghi đè): ngày chạy, số thành công, id lỗi kèm mã lỗi.
+    Runner dùng để biết nguồn nào lỗi 2 lần gọi thử liền, nguồn nào vừa chạy lại."""
+    try:
+        with open(path, encoding="utf-8") as f:
+            old = json.load(f)
+    except (OSError, ValueError):
+        return None
+    if not isinstance(old, dict) or not old.get("generated_at"):
+        return None
+    failed = {r["id"]: fail_code(r) for r in old.get("results") or []
+              if isinstance(r, dict) and r.get("id") and not r.get("ok")}
+    return {"generated_at": old["generated_at"], "summary": old.get("summary"), "failed": failed}
+
+
 def write_outputs(results: list[dict], out_dir: str) -> dict:
     """Ghi probe.json (đầy đủ) và probe.md (bảng tóm tắt)."""
     os.makedirs(out_dir, exist_ok=True)
@@ -1272,6 +1295,9 @@ def write_outputs(results: list[dict], out_dir: str) -> dict:
                    "fred_api_key": bool(FRED_API_KEY)},
         "summary": {"total": len(results), "ok": sum(1 for r in results if r.get("ok"))},
     }
+    prev = previous_snapshot(os.path.join(out_dir, "probe.json"))
+    if prev:
+        meta["previous"] = prev
     with open(os.path.join(out_dir, "probe.json"), "w", encoding="utf-8") as f:
         json.dump({**meta, "results": results}, f, ensure_ascii=False, indent=1, default=str)
     lines = [

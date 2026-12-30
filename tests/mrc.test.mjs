@@ -329,3 +329,42 @@ test('Sức khỏe nguồn: nguồn hỏng từ ngày nào, mấy ngày liền; 
   assert.equal(sourceHealth(h2).down[0].since, '2026-12-21');
   assert.deepEqual(loadQaHistory(path.join(dir, 'khong-co')), []);
 });
+
+test('Lần gọi thử nguồn: nguồn hệ thống đang dùng lỗi, lỗi 2 lần liền, vừa chạy lại; dòng tin nhắn sáng', async () => {
+  const { probeHealth, probeLine, probeUsed, usedProviders, probeFailCode, loadProbe } = await import('../tools/mrc.mjs');
+  const catalog = {
+    assets: [{ id: 'spx', source: { name: 'CNBC .SPX', url: 'https://www.cnbc.com/quotes/.SPX' }, check: { source: { name: 'FRED SP500' } } }],
+    series: [{ id: 'cn_policy', source: { name: 'BIS lãi suất điều hành CN', url: 'https://data.bis.org/topics/CBPOL' } },
+      { id: 'vn_ip', source: { name: 'IMF PI VNM.IND.IX.M', url: 'https://data.imf.org/' } }],
+  };
+  const used = usedProviders(catalog);
+  const r = (id, group, source, ok, extra = {}) => ({ id, group, series: `Chuỗi ${id}`, source, ok, ...extra });
+  assert.equal(probeUsed(r('w.bis', 'world', 'BIS WS_CBPOL', false), used), true, 'mã bộ số liệu khớp đường dẫn catalog');
+  assert.equal(probeUsed(r('vn.cpi', 'vn', 'IMF SDMX CPI', false), used), false, 'cùng IMF nhưng bộ số liệu chưa dùng');
+  assert.equal(probeUsed(r('vn.ip', 'vn', 'IMF SDMX PI', true), used), true);
+  assert.equal(probeUsed(r('m.fred', 'meta', 'FRED SP500', false), used), false, 'nhóm thử nghiệm không tính');
+  assert.equal(probeUsed(r('px.y', 'px', 'Yahoo ^GSPC', false), used), false);
+  assert.equal(probeFailCode({ status: 503, error: 'BIS không trả CSV' }), 'HTTP 503');
+  assert.equal(probeFailCode({ error: 'ReadTimeout: HTTPSConnectionPool(...)' }), 'ReadTimeout');
+  assert.equal(probeFailCode({ status: 200 }), null);
+
+  const probe = {
+    generated_at: '2027-01-04T22:30:00Z',
+    results: [r('w.bis', 'world', 'BIS WS_CBPOL', false, { status: 503 }), r('vn.cpi', 'vn', 'IMF SDMX CPI', false, { error: 'ValueError: quá 40 MB' }),
+      r('px.spx', 'px', 'FRED SP500', true), r('px.y', 'px', 'Yahoo ^GSPC', false, { status: 429 }), r('px.c', 'px', 'CNBC .SPX', false, { status: 500 })],
+    previous: { generated_at: '2026-12-28T02:11:36Z', summary: { ok: 3, total: 5 }, failed: { 'w.bis': 'HTTP 503', 'px.spx': 'HTTP 403', 'px.y': 'HTTP 429' } },
+  };
+  const ph = probeHealth(probe, catalog);
+  assert.equal(ph.total, 5); assert.equal(ph.ok, 1); assert.equal(ph.prevOk, 3); assert.equal(ph.prevAt, '2026-12-28T02:11:36Z');
+  assert.deepEqual(ph.failed.map((f) => [f.id, f.used, f.again]), [['w.bis', true, true], ['px.c', true, false], ['px.y', false, true], ['vn.cpi', false, false]]);
+  assert.deepEqual(ph.recovered, [{ id: 'px.spx', series: 'Chuỗi px.spx', source: 'FRED SP500', used: true }]);
+  assert.equal(probeLine(ph), 'Gọi thử nguồn 04/01: lỗi 2 lần liền ở BIS WS_CBPOL (Chuỗi w.bis, HTTP 503).');
+  assert.equal(probeLine(ph, new Set(['BIS'])), null, 'đã nêu ở dòng nguồn hỏng kéo dài thì không lặp');
+  const first = probeHealth({ ...probe, previous: undefined }, catalog);
+  assert.equal(first.failed[0].again, null, 'không có lần trước: chưa biết');
+  assert.equal(probeLine(first), null);
+  assert.deepEqual(first.recovered, []);
+  assert.equal(probeHealth(null, catalog), null);
+  assert.equal(probeHealth({ results: [] }, catalog), null);
+  assert.equal(loadProbe(path.join(os.tmpdir(), 'khong-co-thu-muc-nay')), null);
+});

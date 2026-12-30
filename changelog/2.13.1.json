@@ -1,0 +1,45 @@
+{
+ "schemaVersion": 1,
+ "version": "2.13.1",
+ "date": "2026-12-31",
+ "createdAt": "2026-12-30T22:19:44Z",
+ "kind": "reliability",
+ "title": "Lần gọi thử nguồn sáng thứ Hai: nguồn đang dùng nào lỗi, lỗi mấy lần liền",
+ "summary": "Nhật ký có phần Lần gọi thử nguồn: bao nhiêu nguồn chạy được, nguồn hệ thống đang dùng nào lỗi, lỗi lần đầu hay 2 lần liền, nguồn nào vừa chạy lại; tin nhắn sáng cảnh báo nguồn đang dùng lỗi 2 lần gọi thử liền.",
+ "story": "Giờ anh có thể mở Nhật ký là thấy trong 123 nguồn hệ thống gọi thử mỗi sáng thứ Hai, nguồn nào đang cấp số cho dự báo bị lỗi (hôm nay: BIS, HTTP 503) và nguồn nào chỉ là ứng viên dự phòng, thay vì phải đọc bảng probe.md trong repo.",
+ "changes": [
+  "Nhật ký, thẻ Chất lượng số liệu: phần Lần gọi thử nguồn nêu số lần gọi chạy được, so với lần trước, danh sách nguồn hệ thống đang dùng bị lỗi kèm mã lỗi, nhãn lỗi lần đầu hoặc lỗi 2 lần liền",
+  "Nguồn ứng viên hoặc thử nghiệm bị lỗi gom vào một mục thu gọn, không lẫn với nguồn đang dùng",
+  "Nhận ra nguồn đang dùng theo nhà cung cấp và mã chuỗi trong catalog (ví dụ BIS WS_CBPOL ứng với data.bis.org/topics/CBPOL), nên lỗi ở bộ số liệu IMF chưa dùng không bị tính là sự cố",
+  "Lần gọi thử ghi kèm tóm tắt lần trước để so; tin nhắn sáng thêm dòng khi một nguồn đang dùng lỗi 2 lần gọi thử liền (không lặp nguồn đã nêu ở dòng Nguồn hỏng kéo dài)",
+  "Kiểm thử đơn vị cho phần tính và kiểm thử đầu-cuối cho phần hiển thị"
+ ],
+ "why": "Lần gọi thử hằng tuần bắt được nguồn sắp hỏng hoặc đã chạy lại trước khi job hằng ngày giữ số cũ; tách nguồn đang dùng khỏi nguồn dự phòng để anh chỉ phải để ý tới lỗi có ảnh hưởng thật.",
+ "where": [
+  {
+   "label": "Nhật ký, Chất lượng số liệu, Lần gọi thử nguồn",
+   "route": "nhat-ky"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Lần gọi thử 28/12/2026 được nêu trên trang",
+   "before": "0/123",
+   "after": "123/123 (106 chạy được)"
+  },
+  {
+   "label": "Lỗi được xếp là nguồn hệ thống đang dùng (lần gọi thử 28/12)",
+   "before": "–",
+   "after": "1/17 (BIS WS_CBPOL, HTTP 503)"
+  },
+  {
+   "label": "Lần gọi thử khớp với nguồn trong catalog",
+   "before": "–",
+   "after": "55/123"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: so A/B 28/28 mục giống hệt trên số liệu ngày 31/12/2026. Chỉ thêm lớp thông báo qa.probe (2,3–4,6 KB trong bundle); probe.py chỉ ghi thêm tóm tắt lần trước.",
+ "backlog": "B-011",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

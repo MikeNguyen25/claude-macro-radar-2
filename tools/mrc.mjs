@@ -145,6 +145,11 @@ export function loadData(dir) {
   };
 }
 
+/** Đọc data/probe.json (kết quả gọi thử nguồn); thiếu hoặc hỏng thì null. */
+export function loadProbe(dir) {
+  try { const f = path.join(dir, 'probe.json'); return fs.existsSync(f) ? readJson(f) : null; } catch { return null; }
+}
+
 // ------------------------------------------------------------------ lớp thông báo chất lượng số liệu
 
 const STALE_BASE_BY_FREQ = { D: 10, W: 20, M: 75, Q: 200 }; // như STALE_BY_FREQ của jobs/update.py
@@ -312,6 +317,74 @@ export function sourceHealth(history, names = {}, windowDays = HEALTH_WINDOW_DAY
   return { asOf: now.date, windowDays, days: win.length, down, recovered };
 }
 
+// ------------------------------------------------------------------ lần gọi thử nguồn (data/probe.json, sáng thứ Hai)
+
+/** Nhóm probe không phải chuỗi số liệu (thử User-Agent, nguồn thay thế, trang web, thư viện): không coi là nguồn đang dùng. */
+const PROBE_AUX_GROUPS = new Set(['meta', 'alt', 'site', 'lib']);
+/** Mã lỗi ngắn của một probe lỗi (như fail_code của jobs/probe.py). */
+export function probeFailCode(r) {
+  if (Number.isInteger(r?.status) && r.status >= 400) return `HTTP ${r.status}`;
+  return String(r?.error || '').split(':')[0].slice(0, 40) || null;
+}
+const words = (x) => String(x || '').toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+/**
+ * Nguồn hệ thống đang dùng (nguồn chính hoặc nguồn đối chiếu trong catalog): nhà cung cấp (chữ thường) → các từ
+ * trong tên và đường dẫn (mã chuỗi, mã bộ số liệu).
+ * @returns {Map<string, Set<string>>}
+ */
+export function usedProviders(catalog) {
+  const out = new Map();
+  for (const x of [...(catalog?.assets || []), ...(catalog?.series || [])]) {
+    for (const s of [x.source, x.check?.source]) {
+      if (!s?.name) continue;
+      const p = provider(s.name).toLowerCase();
+      const set = out.get(p) || new Set();
+      for (const w of words(`${s.name} ${s.url || ''}`)) set.add(w);
+      out.set(p, set);
+    }
+  }
+  return out;
+}
+/** Probe có gọi đúng nguồn hệ thống đang dùng không: cùng nhà cung cấp và cùng mã chuỗi hay bộ số liệu (ví dụ BIS WS_CBPOL ↔ data.bis.org/topics/CBPOL). */
+export function probeUsed(r, used) {
+  if (!r || PROBE_AUX_GROUPS.has(r.group)) return false;
+  const p = provider(r.source).toLowerCase();
+  const known = used.get(p);
+  if (!known) return false;
+  const rest = words(String(r.source || '').trim().split(/\s+/).slice(1).join(' '));
+  return (rest.length ? rest : [p]).some((w) => known.has(w));
+}
+
+/**
+ * Tóm tắt lần gọi thử nguồn mới nhất, so với lần trước (probe.previous do jobs/probe.py ghi): probe nào lỗi,
+ * lỗi lần đầu hay 2 lần liền, nguồn nào vừa chạy lại; đánh dấu lỗi ở nhà cung cấp hệ thống đang dùng.
+ * Chỉ là lớp thông báo, không đổi số liệu.
+ * @returns {{at,total,ok,prevAt,prevOk,prevTotal,failed:Array<{id,series,source,code,used,again}>,recovered:Array<{id,series,source}>}|null}
+ */
+export function probeHealth(probe, catalog) {
+  if (!probe?.generated_at || !Array.isArray(probe.results)) return null;
+  const used = usedProviders(catalog);
+  const prev = probe.previous?.failed && typeof probe.previous.failed === 'object' ? probe.previous : null;
+  const failed = probe.results.filter((r) => r && !r.ok).map((r) => ({
+    id: r.id, series: r.series || r.id, source: r.source || '', code: probeFailCode(r),
+    used: probeUsed(r, used),
+    again: prev ? Object.hasOwn(prev.failed, r.id) : null,
+  })).sort((a, b) => Number(b.used) - Number(a.used) || Number(b.again) - Number(a.again));
+  const recovered = prev ? probe.results.filter((r) => r?.ok && Object.hasOwn(prev.failed, r.id)).map((r) => ({ id: r.id, series: r.series || r.id, source: r.source || '', used: probeUsed(r, used) })) : [];
+  return {
+    at: probe.generated_at, total: probe.results.length, ok: probe.results.filter((r) => r?.ok).length,
+    prevAt: prev?.generated_at || null, prevOk: prev?.summary?.ok ?? null, prevTotal: prev?.summary?.total ?? null,
+    failed, recovered,
+  };
+}
+
+/** Câu cho tin nhắn sáng: nguồn hệ thống đang dùng lỗi 2 lần gọi thử liền (bỏ nhà cung cấp đã nêu ở dòng nguồn hỏng kéo dài). */
+export function probeLine(ph, skipProviders = new Set()) {
+  const bad = (ph?.failed || []).filter((f) => f.used && f.again && !skipProviders.has(provider(f.source)));
+  if (!bad.length) return null;
+  return `Gọi thử nguồn ${dmy(ph.at.slice(0, 10))}: lỗi 2 lần liền ở ${bad.slice(0, 3).map((f) => `${f.source} (${f.series}${f.code ? `, ${f.code}` : ''})`).join('; ')}${bad.length > 3 ? ` và ${bad.length - 3} nguồn khác` : ''}.`;
+}
+
 /** Câu cảnh báo cho tin nhắn sáng: nguồn hỏng từ 2 ngày liền trở lên (null nếu không có). */
 export function healthLine(health, minDays = 2) {
   const long = (health?.down || []).filter((g) => g.runs >= minDays);
@@ -345,6 +418,7 @@ export function daily(o) {
   const { raw, qa: qaRaw, catalog } = loadData(o.data || 'data');
   const qa = qaNotice(qaRaw, raw.series, raw.assets); // chỉ lớp thông báo; assets (qaFlags) giữ nguyên
   if (qa) qa.health = sourceHealth(loadQaHistory(o.data || 'data', qaRaw), Object.fromEntries(raw.series.map((s) => [s.id, s.name || s.id]))); // lớp thông báo
+  if (qa) qa.probe = probeHealth(loadProbe(o.data || 'data'), catalog); // lớp thông báo: lần gọi thử nguồn
   const status = clone(S['meta/status']) || { schemaVersion: E.SCHEMA_VERSION };
   const first = !S['config/current'];
   let version = runningVersion(status.version, o.root || ROOT);
@@ -1144,6 +1218,8 @@ export function dailyMessage(core, { ai, issues, aiScored, aiLive, S, today, cha
   }
   const hl = healthLine(core.qa?.health);
   if (hl) L.push(hl);
+  const pl = probeLine(core.qa?.probe, new Set((core.qa?.health?.down || []).filter((g) => g.runs >= 2).map((g) => g.source)));
+  if (pl) L.push(pl);
   const longIds = new Set((core.qa?.health?.down || []).filter((g) => g.runs >= 2).flatMap((g) => g.ids)); // đã gộp ở dòng trên
   const qaIssues = [...(core.qa?.issues || []).filter((x) => !longIds.has(String(x).split(':')[0])), ...(core.runNotes?.errors || [])];
   if (qaIssues.length) L.push(`Sự cố số liệu: ${qaIssues.slice(0, 3).map(issueText).join('; ')}.`);

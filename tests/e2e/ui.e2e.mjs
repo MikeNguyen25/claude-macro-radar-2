@@ -168,6 +168,20 @@ try {
         for (const g of health.down || []) if (!ht.includes(`${g.since.slice(8, 10)}/${g.since.slice(5, 7)}/${g.since.slice(0, 4)}`)) fail(`${tag}: Sức khỏe nguồn thiếu ngày bắt đầu hỏng của ${g.source}`);
       }
     }
+    // Lần gọi thử nguồn: số lần gọi chạy được, mỗi nguồn hệ thống đang dùng bị lỗi một dòng; không có undefined/NaN
+    const probe = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.probe || null).catch(() => null));
+    if (probe) {
+      const pb = page.locator('section[aria-labelledby="t-qa"] [data-probe]');
+      if (!(await pb.count())) fail(`${tag}: thẻ Chất lượng số liệu thiếu phần Lần gọi thử nguồn`);
+      else {
+        const pt = await pb.innerText();
+        if (/undefined|NaN/.test(pt)) fail(`${tag}: Lần gọi thử nguồn có undefined/NaN`);
+        if (!pt.includes(`${probe.ok}/${probe.total}`)) fail(`${tag}: Lần gọi thử nguồn thiếu số lần gọi chạy được ${probe.ok}/${probe.total}`);
+        const nu = await pb.locator('.probe-used li').count();
+        const want = (probe.failed || []).filter((f) => f.used).length;
+        if (nu !== want) fail(`${tag}: ${want} nguồn đang dùng bị lỗi nhưng phần gọi thử có ${nu} dòng`);
+      }
+    }
     // Bớt báo động giả: nguồn đã ngừng không nằm trong danh sách sự cố, được gắn nhãn ở Phương pháp
     const qaStopped = await page.evaluate(() => fetch('data/bundle.json').then((r) => r.json()).then((b) => b.qa?.stopped || []).catch(() => []));
     if (qaStopped.length) {
