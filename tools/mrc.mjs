@@ -382,7 +382,7 @@ export function probeHealth(probe, catalog) {
 export function probeLine(ph, skipProviders = new Set()) {
   const bad = (ph?.failed || []).filter((f) => f.used && f.again && !skipProviders.has(provider(f.source)));
   if (!bad.length) return null;
-  return `Gọi thử nguồn ${dmy(ph.at.slice(0, 10))}: lỗi 2 lần liền ở ${bad.slice(0, 3).map((f) => `${f.source} (${f.series}${f.code ? `, ${f.code}` : ''})`).join('; ')}${bad.length > 3 ? ` và ${bad.length - 3} nguồn khác` : ''}.`;
+  return `Gọi thử nguồn ${dmy(new Date(Date.parse(ph.at) + 7 * 3600e3).toISOString().slice(0, 10))}: lỗi 2 lần liền ở ${bad.slice(0, 3).map((f) => `${f.source} (${f.series}${f.code ? `, ${f.code}` : ''})`).join('; ')}${bad.length > 3 ? ` và ${bad.length - 3} nguồn khác` : ''}.`;
 }
 
 /** Câu cảnh báo cho tin nhắn sáng: nguồn hỏng từ 2 ngày liền trở lên (null nếu không có). */

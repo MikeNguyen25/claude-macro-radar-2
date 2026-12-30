@@ -358,7 +358,8 @@ test('Lần gọi thử nguồn: nguồn hệ thống đang dùng lỗi, lỗi 2
   assert.equal(ph.total, 5); assert.equal(ph.ok, 1); assert.equal(ph.prevOk, 3); assert.equal(ph.prevAt, '2026-12-28T02:11:36Z');
   assert.deepEqual(ph.failed.map((f) => [f.id, f.used, f.again]), [['w.bis', true, true], ['px.c', true, false], ['px.y', false, true], ['vn.cpi', false, false]]);
   assert.deepEqual(ph.recovered, [{ id: 'px.spx', series: 'Chuỗi px.spx', source: 'FRED SP500', used: true }]);
-  assert.equal(probeLine(ph), 'Gọi thử nguồn 04/01: lỗi 2 lần liền ở BIS WS_CBPOL (Chuỗi w.bis, HTTP 503).');
+  assert.equal(probeLine(ph), 'Gọi thử nguồn 05/01: lỗi 2 lần liền ở BIS WS_CBPOL (Chuỗi w.bis, HTTP 503).');
+  assert.equal(probeLine(ph, new Set(['BIS'])), null, 'giờ Việt Nam: 22:30Z ngày 04/01 là sáng 05/01');
   assert.equal(probeLine(ph, new Set(['BIS'])), null, 'đã nêu ở dòng nguồn hỏng kéo dài thì không lặp');
   const first = probeHealth({ ...probe, previous: undefined }, catalog);
   assert.equal(first.failed[0].again, null, 'không có lần trước: chưa biết');
