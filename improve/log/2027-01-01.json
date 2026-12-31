@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "date": "2027-01-01",
+ "status": "released",
+ "version": "2.14.0",
+ "backlog": "B-006",
+ "title": "Việt Nam có góc phần tư tạm tính",
+ "reason": null,
+ "updatedAt": "2026-12-31T22:18:52Z",
+ "history": [
+  {
+   "at": "2026-12-31T22:18:52Z",
+   "status": "released",
+   "version": "2.14.0"
+  }
+ ]
+}

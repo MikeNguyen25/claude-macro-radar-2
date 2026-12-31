@@ -1,7 +1,7 @@
 // Vĩ mô: điểm tổng hợp theo vùng × yếu tố, từng chuỗi với kỳ, ngày công bố, độ lệch chuẩn và nguồn.
 
 import { h, raw } from '../lib/dom.js';
-import { S, seriesHist, loadHistory, dbList, emit } from '../lib/store.js';
+import { S, seriesHist, loadHistory, loadManualDocs } from '../lib/store.js';
 import { manualDue } from '../../engine/manual.mjs';
 import * as F from '../lib/fmt.js';
 import { sparkline } from '../lib/charts.js';
@@ -72,8 +72,5 @@ export function render() {
 
 export function mount() {
   if (!S.history) loadHistory();
-  if (S.capsReady && S.caps.db && !S.ui.manualDocs && !S.ui.manualLoading) {
-    S.ui.manualLoading = true;
-    dbList('manual', { limit: 20 }).then((d) => { S.ui.manualDocs = d || []; }).catch(() => { S.ui.manualDocs = []; }).finally(emit);
-  }
+  loadManualDocs();
 }

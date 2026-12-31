@@ -1,6 +1,6 @@
 {
  "schemaVersion": 1,
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "about": "Kế hoạch cải tiến của macro-radar 2. Tác vụ cải tiến hằng ngày chọn một việc mỗi sáng (node tools/release.mjs pick), làm theo tools/runbook-improve.md. priority 1 là gấp nhất; size S ≤ 30 phút, M ≤ 60 phút, L phải chia nhỏ thành phần giao được trong ngày.",
  "items": [
   {
@@ -123,7 +123,7 @@
    "title": "Việt Nam có góc phần tư tạm tính từ số nhập tay",
    "kind": "insight",
    "priority": 2,
-   "status": "todo",
+   "status": "done",
    "size": "M",
    "story": "Ô Việt Nam trên Tổng quan không còn ghi \"Thiếu số liệu để xếp góc phần tư\": anh thấy góc phần tư tạm tính từ CPI, lạm phát cơ bản và PMI đã nhập, ghi rõ là tạm tính.",
    "accept": [
@@ -136,7 +136,11 @@
    "deps": [],
    "source": "Claude",
    "created": "2026-12-15",
-   "done": null
+   "done": {
+    "version": "2.14.0",
+    "date": "2027-01-01"
+   },
+   "notes": "01/01/2027: chọn thay B-005/B-023 (đầu pick) vì B-005 chỉ còn phần ghi ngày giá trong release, còn FRED đã trả số lại (ICSA tới 26/12) nên B-023 không gấp; Việt Nam là vùng duy nhất trống trên Bức tranh hôm nay. Số nhập tay chỉ có trong DB (bundle đăng có manual rỗng) nên trang đọc doc manual/ khi có DB."
   },
   {
    "id": "B-007",

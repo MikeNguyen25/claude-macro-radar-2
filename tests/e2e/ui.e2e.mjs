@@ -69,6 +69,12 @@ try {
         if (!lt['1m'].n && lt['1m'].nextDue && !/tới hạn/.test(txt)) fail(`${tag}: thẻ Sổ dự báo thiếu ngày tới hạn`);
       }
     }
+    // Việt Nam tạm tính: mô hình chưa xếp được mà bundle có CPI nhập tay thì dòng Việt Nam có nhãn tạm tính, kèm ghi chú
+    const vnNeed = await page.evaluate(async () => { try { const b = await (await fetch('data/bundle.json')).json(); return !b.regime?.regions?.vn?.quadrant && (b.manual || []).some((m) => m.id === 'vn_cpi' && m.hist?.d?.length >= 2); } catch { return false; } });
+    if (vnNeed) {
+      const rg = await page.locator('section[aria-labelledby="t-regime"]').innerText().catch(() => '');
+      if (!/tạm tính, chưa vào mô hình/.test(rg) || /Thiếu số liệu để xếp góc phần tư/.test(rg) || /undefined|NaN/.test(rg)) fail(`${tag}: dòng Việt Nam chưa có góc phần tư tạm tính`);
+    }
     const rows = await page.locator('.prob-row').count();
     // Dòng "so đỉnh 52 tuần" dưới giá: hiện ở mọi dòng có giá sau khi lịch sử giá tải xong
     await page.waitForSelector('.prob-row .peak-sub', { timeout: 15000 }).catch(() => fail(`${tag}: Tổng quan thiếu dòng so đỉnh 52 tuần`));

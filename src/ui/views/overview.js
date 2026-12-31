@@ -1,12 +1,13 @@
 // Tổng quan: bức tranh hôm nay, xác suất tăng của 14 tài sản, biến động phiên gần nhất, chất lượng số liệu.
 
 import { h } from '../lib/dom.js';
-import { S, byId, liveOf, histOf, loadHistory } from '../lib/store.js';
+import { S, byId, liveOf, histOf, loadHistory, loadManualDocs, manualSeries } from '../lib/store.js';
 import { high52 } from '../lib/peak.js';
 import * as F from '../lib/fmt.js';
 import { GROUP_ORDER, groupName, pbar, AI_LABEL } from './common.js';
 import { newsStrip } from './news.js';
 import { tailAlerts, tailThreshold, TAIL_RATIO } from '../lib/tail.js';
+import { vnProvisional, vnProvisionalNote } from '../lib/vnregime.js';
 
 function freshness(c) {
   const today = F.vnToday();
@@ -18,13 +19,15 @@ function freshness(c) {
 }
 
 function regimeCard(c) {
+  const vp = vnProvisional(c.regime.regions.vn, manualSeries());
   const rows = ['us', 'cn', 'world', 'vn'].map((r) => {
     const x = c.regime.regions[r];
     if (!x) return '';
     const arrow = (d) => (F.ok(d) ? (d > 0.05 ? '↑' : d < -0.05 ? '↓' : '→') : '');
-    return h`<tr><th scope="row">${x.name}</th><td>${x.label}</td>
+    const p = r === 'vn' ? vp : null;
+    return h`<tr><th scope="row">${x.name}</th><td>${p ? h`${p.label} <span class="tag" title="${p.tag}">tạm tính</span>` : x.label}</td>
       <td class="num">${F.signed(x.growth, 2)} <span class="muted">${arrow(x.dGrowth)}</span></td>
-      <td class="num">${F.signed(x.inflation, 2)} <span class="muted">${arrow(x.dInflation)}</span></td></tr>`;
+      <td class="num">${p && !F.ok(x.inflation) ? h`<span class="muted" title="Hướng của CPI và lạm phát cơ bản nhập tay">${p.inflation === 'down' ? 'hạ ↓' : 'lên ↑'}</span>` : h`${F.signed(x.inflation, 2)} <span class="muted">${arrow(x.dInflation)}</span>`}</td></tr>`;
   });
   const risk = c.regime.risk;
   const calls = c.live.filter((i) => i.call !== 0);
@@ -33,6 +36,7 @@ function regimeCard(c) {
     <div class="table-wrap"><table>
       <thead><tr><th>Vùng</th><th>Góc phần tư</th><th class="num">Tăng trưởng (z)</th><th class="num">Lạm phát (z)</th></tr></thead>
       <tbody>${rows}</tbody></table></div>
+    ${vp ? h`<p class="note vn-provisional-note">${vnProvisionalNote(vp)}</p>` : ''}
     <p>Tâm lý thị trường: <b>${risk.label}</b> <span class="muted">(điểm rủi ro ${F.num(risk.score, 2)}; trên 0,5 là né rủi ro, dưới −0,25 là ưa rủi ro)</span></p>
     ${calls.length
       ? h`<p>Nghiêng có cơ sở: ${calls.map((i, k) => h`${k ? '; ' : ''}<a href="#tai-san-${i.a}">${byId(i.a)?.name}</a> ${F.HZ[i.h]} ${F.pct(i.pc)} tăng <span class="muted">(thường lệ ${F.pct(i.base)})</span>`)}.</p>`
@@ -210,4 +214,5 @@ export function render() {
 /** Nạp lịch sử giá sau khi trang đã hiện, để thêm dòng "so đỉnh 52 tuần" dưới giá. */
 export function mount() {
   if (!S.history) loadHistory();
+  loadManualDocs();
 }

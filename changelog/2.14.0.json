@@ -1,0 +1,38 @@
+{
+ "schemaVersion": 1,
+ "version": "2.14.0",
+ "date": "2027-01-01",
+ "createdAt": "2026-12-31T22:18:52Z",
+ "kind": "insight",
+ "title": "Việt Nam có góc phần tư tạm tính",
+ "summary": "Ô Việt Nam ở Tổng quan và Kịch bản không còn ghi \"Thiếu số liệu để xếp góc phần tư\": xếp tạm từ CPI, lạm phát cơ bản và PMI đã nhập, ghi rõ là tạm tính, chưa vào mô hình.",
+ "story": "Giờ anh có thể mở Tổng quan là thấy Việt Nam đang ở góc nào (hiện là tăng trưởng tốt, lạm phát hạ, tạm tính) cùng con số CPI, lạm phát cơ bản và PMI dẫn tới kết luận đó.",
+ "changes": [
+  "Bảng \"Bức tranh hôm nay\": dòng Việt Nam có góc phần tư kèm nhãn \"tạm tính\", cột lạm phát ghi hướng (hạ ↓ hoặc lên ↑) thay cho ô trống.",
+  "Dưới bảng có một câu nêu số dùng để xếp: CPI 5,09% (10/2026) → 3,14% (11/2026), lạm phát cơ bản 4,04% → 3,68%, PMI 52,1 điểm.",
+  "Trang Kịch bản: mục Việt Nam có cùng nhãn và câu giải thích; bỏ chữ \"lạm phát –\" khi thiếu số.",
+  "Cách xếp: tăng trưởng theo điểm z của mô hình (không có thì PMI so với 50); lạm phát theo hướng CPI và lạm phát cơ bản so với 3 tháng trước (chưa đủ thì kỳ sớm nhất). Hai chuỗi trái chiều thì không xếp."
+ ],
+ "why": "Việt Nam là thị trường anh theo sát nhất; trước nay đây là vùng duy nhất bỏ trống trên Bức tranh hôm nay.",
+ "where": [
+  {
+   "label": "Tổng quan, Bức tranh hôm nay",
+   "route": "tong-quan"
+  },
+  {
+   "label": "Kịch bản, Tăng trưởng và lạm phát",
+   "route": "kich-ban"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Vùng có góc phần tư trên Bức tranh hôm nay",
+   "before": "3/4",
+   "after": "4/4 (Việt Nam tạm tính)"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Không đổi dự báo: chỉ phần hiển thị, so A/B 28/28 mục giống hệt trên số liệu ngày 01/01/2027.",
+ "backlog": "B-006",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}

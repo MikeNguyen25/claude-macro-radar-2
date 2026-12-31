@@ -114,3 +114,13 @@ export const byId = (id) => S.core?.assets.find((a) => a.id === id);
 export const liveOf = (id, h) => S.core?.live.find((i) => i.a === id && i.h === h);
 export const histOf = (id) => S.history?.assets.find((a) => a.id === id);
 export const seriesHist = (id) => S.history?.series.find((s) => s.id === id)?.hist;
+
+/** Nạp chuỗi Việt Nam nhập tay từ DB một lần (Vĩ mô, Tổng quan, Kịch bản dùng chung). */
+export function loadManualDocs() {
+  if (!S.capsReady || !S.caps.db || S.ui.manualDocs || S.ui.manualLoading) return;
+  S.ui.manualLoading = true;
+  dbList('manual', { limit: 20 }).then((d) => { S.ui.manualDocs = d || []; }).catch(() => { S.ui.manualDocs = []; }).finally(emit);
+}
+
+/** Chuỗi nhập tay để hiển thị: doc DB nếu đã nạp, không thì bản trong bundle. */
+export const manualSeries = () => (S.ui.manualDocs?.length ? S.ui.manualDocs : S.core?.manual || []);

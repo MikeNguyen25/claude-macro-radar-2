@@ -2,11 +2,12 @@
 // làm việc trong từng chế độ thị trường.
 
 import { h, raw, $, $$, delegate } from '../lib/dom.js';
-import { S, loadHistory, histOf } from '../lib/store.js';
+import { S, loadHistory, histOf, loadManualDocs, manualSeries } from '../lib/store.js';
 import { corrMatrix } from '../lib/corr.js';
 import * as F from '../lib/fmt.js';
 import { quadrantChart } from '../lib/charts.js';
 import { GROUP_ORDER, groupName } from './common.js';
+import { vnProvisional, vnProvisionalNote } from '../lib/vnregime.js';
 
 const Q_SHORT = { goldilocks: 'Lý tưởng', overheat: 'Nóng', stagflation: 'Đình lạm', slowdown: 'Chậm lại' };
 const quad = (g, i) => (!F.ok(g) || !F.ok(i) ? null : g >= 0 ? (i < 0 ? 'goldilocks' : 'overheat') : i >= 0 ? 'stagflation' : 'slowdown');
@@ -29,13 +30,16 @@ function quadrantCard(c, width) {
     return { label: x.name, g: x.growth, i: x.inflation, g3: x.growth3m, i3: x.inflation3m };
   });
   const missing = pts.filter((p) => !F.ok(p.g) || !F.ok(p.i)).map((p) => p.label);
+  const vp = vnProvisional(c.regime.regions.vn, manualSeries());
   return h`<section class="card" aria-labelledby="t-quad"><header><h2 id="t-quad">Tăng trưởng và lạm phát</h2><span class="note">Trục dọc: lạm phát (z). Điểm rỗng: 3 tháng trước</span></header>
     <div class="chart">${raw(quadrantChart(pts, Math.min(width - 34, 520), 'Góc phần tư tăng trưởng và lạm phát theo vùng, so với 3 tháng trước'))}</div>
     <ul class="stack" style="padding-left:18px;margin:0">${['us', 'cn', 'world', 'vn'].map((r) => {
       const x = c.regime.regions[r];
-      return h`<li><b>${x.name}:</b> ${x.label}${F.ok(x.dGrowth) ? h`; so với 3 tháng trước tăng trưởng ${F.signed(x.dGrowth, 2)}, lạm phát ${F.signed(x.dInflation, 2)}` : ''}${F.ok(x.policy) ? h`; lãi suất điều hành ${F.zWord(x.policy)} (z ${F.signed(x.policy, 2)})` : ''}.</li>`;
+      const p = r === 'vn' ? vp : null;
+      return h`<li><b>${x.name}:</b> ${p ? h`${p.label} <span class="tag">${p.tag}</span>` : x.label}${F.ok(x.dGrowth) ? h`; so với 3 tháng trước tăng trưởng ${F.signed(x.dGrowth, 2)}${F.ok(x.dInflation) ? h`, lạm phát ${F.signed(x.dInflation, 2)}` : ''}` : ''}${F.ok(x.policy) ? h`; lãi suất điều hành ${F.zWord(x.policy)} (z ${F.signed(x.policy, 2)})` : ''}.</li>`;
     })}</ul>
-    ${missing.length ? h`<p class="note">Thiếu số liệu để xếp: ${missing.join(', ')} (Việt Nam chưa có chuỗi lạm phát tự động đủ dài).</p>` : ''}
+    ${missing.length ? h`<p class="note">Chưa vẽ được trên biểu đồ: ${missing.join(', ')} (Việt Nam chưa có chuỗi lạm phát tự động đủ dài).</p>` : ''}
+    ${vp ? h`<p class="note vn-provisional-note">${vnProvisionalNote(vp)}</p>` : ''}
   </section>`;
 }
 
@@ -152,6 +156,7 @@ export function render(ctx) {
 }
 
 export function mount(root) {
+  loadManualDocs();
   delegate(root, 'click', {
     corr: (el) => {
       if (!S.history) return;
