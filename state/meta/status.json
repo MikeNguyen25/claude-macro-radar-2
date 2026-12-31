@@ -2,7 +2,6 @@
  "schemaVersion": 1,
  "pending": {
   "1m": [
-   "2026-11-29",
    "2026-11-30",
    "2026-12-01",
    "2026-12-02",
@@ -33,7 +32,8 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ],
   "3m": [
    "2026-11-22",
@@ -74,27 +74,28 @@
    "2026-12-27",
    "2026-12-28",
    "2026-12-29",
-   "2026-12-30"
+   "2026-12-30",
+   "2026-12-31"
   ]
  },
  "p7Pending": [
-  "2026-12-24",
   "2026-12-25",
   "2026-12-26",
   "2026-12-27",
   "2026-12-28",
   "2026-12-29",
-  "2026-12-30"
+  "2026-12-30",
+  "2026-12-31"
  ],
  "lastWeekly": "2026-12-27",
  "lastMonthly": "2026-12",
- "version": "2.13.0",
+ "version": "2.13.1",
  "engineVersion": "2.10.0",
  "lastRun": {
-  "date": "2026-12-30",
-  "at": "2026-12-30T00:41:29Z",
-  "ms": 1312,
-  "scored": 68,
+  "date": "2026-12-31",
+  "at": "2026-12-31T00:41:36Z",
+  "ms": 1915,
+  "scored": 26,
   "p7": 0,
   "waiting": 16,
   "weekly": false,
@@ -336,30 +337,36 @@
    "hash": "9e3e10b800a719a9ee1e437b0196a915cd15d747b9c643afe11ee5cf3564e649",
    "version": "2.13.0",
    "configVersion": 1
+  },
+  {
+   "date": "2026-12-31",
+   "hash": "ddc973c76bcd1f7027ccce4a91c49ed3eb93336e48b37dc9d75890dd497d571e",
+   "version": "2.13.1",
+   "configVersion": 1
   }
  ],
  "dataAsOf": {
-  "brent": "2026-12-28",
-  "btc": "2026-12-29",
-  "doge": "2026-12-29",
-  "eth": "2026-12-29",
-  "gold": "2026-12-29",
-  "ndq": "2026-12-28",
-  "set": "2026-12-29",
-  "sol": "2026-12-29",
-  "spx": "2026-12-29",
-  "sti": "2026-12-29",
-  "trx": "2026-12-29",
-  "usdvnd": "2026-12-29",
-  "ust10y": "2026-12-29",
-  "vni": "2026-12-29"
+  "brent": "2026-12-29",
+  "btc": "2026-12-30",
+  "doge": "2026-12-30",
+  "eth": "2026-12-30",
+  "gold": "2026-12-30",
+  "ndq": "2026-12-29",
+  "set": "2026-12-30",
+  "sol": "2026-12-30",
+  "spx": "2026-12-30",
+  "sti": "2026-12-30",
+  "trx": "2026-12-30",
+  "usdvnd": "2026-12-30",
+  "ust10y": "2026-12-30",
+  "vni": "2026-12-30"
  },
  "qaIssues": [
-  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 28/12, S&P 500 đã có 29/12)",
-  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 28/12, S&P 500 đã có 29/12)",
-  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 28/12, Vàng đã có 29/12)",
-  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-29 → 2026-12-29)",
-  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-28 → 2026-12-28)",
+  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 29/12, S&P 500 đã có 30/12)",
+  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 29/12, S&P 500 đã có 30/12)",
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 29/12, Vàng đã có 30/12)",
+  "ust10y: nối 1 phiên từ US Treasury, đường cong lợi suất ngày (10 năm) (2026-12-30 → 2026-12-30)",
+  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-29 → 2026-12-29)",
   "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
   "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
