@@ -877,6 +877,8 @@ def p_status(url: str) -> Callable[[], dict]:
 # ---------------------------------------------------------------- nguồn thay FRED (từ 19/12/2026 FRED trả 403)
 
 TREASURY_CSV = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/{y}/all"
+# Tuần đầu tháng Giêng Treasury có thể chưa có tệp năm mới (404): gọi thử tệp năm trước để không báo lỗi giả.
+TREASURY_YEAR = TODAY.year if (TODAY.month, TODAY.day) > (1, 7) else TODAY.year - 1
 
 
 def alt_treasury(kind: str, col: str):
@@ -886,7 +888,7 @@ def alt_treasury(kind: str, col: str):
         hdr = [h.strip().upper() for h in rows[0]]
         i = hdr.index(col.upper())
         return [(parse_date(r[0], "%m/%d/%Y"), r[i]) for r in rows[1:] if len(r) > i and r[i]]
-    return (TREASURY_CSV.format(y=TODAY.year), {"type": kind, "field_tdr_date_value": TODAY.year,
+    return (TREASURY_CSV.format(y=TREASURY_YEAR), {"type": kind, "field_tdr_date_value": TREASURY_YEAR,
                                                 "page": "", "_format": "csv"}, None, parse)
 
 
@@ -1176,7 +1178,7 @@ def build_probes() -> list[Probe]:
     ps.append(Probe("px.usdvnd_fawaz_2024", "USD/VND ngày 2024-03-06", "fawazahmed0 currency-api",
                     "cdn.jsdelivr.net", p_fawaz("2024-03-06", "vnd")))
     ps.append(Probe("px.ust10y_treasury", "Lợi suất 10 năm Mỹ năm nay", "US Treasury CSV", "home.treasury.gov",
-                    p_treasury(TODAY.year)))
+                    p_treasury(TREASURY_YEAR)))
     ps.append(Probe("px.ust10y_treasury_1990", "Lợi suất 10 năm Mỹ năm 1990", "US Treasury CSV",
                     "home.treasury.gov", p_treasury(1990)))
     ps.append(Probe("px.vix_cboe", "VIX", "Cboe CSV", "cdn.cboe.com", p_cboe_vix))

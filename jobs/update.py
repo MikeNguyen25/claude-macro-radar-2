@@ -212,11 +212,9 @@ def f_vndirect(symbol: str = "VNINDEX"):
 def f_treasury_10y():
     pairs = []
     for year in (TODAY.year - 1, TODAY.year):
-        url = ("https://home.treasury.gov/resource-center/data-chart-center/interest-rates/"
-               f"daily-treasury-rates.csv/{year}/all")
-        r = get(url, {"type": "daily_treasury_yield_curve", "field_tdr_date_value": year, "page": "",
-                      "_format": "csv"})
-        rows = list(csv.reader(io.StringIO(r.text)))
+        rows = treasury_rows("daily_treasury_yield_curve", year)
+        if not rows:
+            continue
         i = rows[0].index("10 Yr")
         for row in rows[1:]:
             if len(row) > i and row[i]:
@@ -229,13 +227,29 @@ TREASURY_URL = "https://home.treasury.gov/resource-center/data-chart-center/inte
 TREASURY_PAGE = "https://home.treasury.gov/resource-center/data-chart-center/interest-rates"
 
 
+def treasury_rows(typ: str, year: int) -> list:
+    """Các dòng CSV ngày của Treasury cho một năm (dòng đầu là tiêu đề).
+
+    Những ngày đầu năm, trước phiên đầu tiên của năm mới, Treasury chưa có tệp năm nay và trả 404.
+    Khi đó (chỉ với năm hiện tại) trả [] để vẫn dùng được số năm trước, thay vì làm hỏng cả nguồn phụ.
+    """
+    try:
+        r = get(TREASURY_URL.format(y=year), {"type": typ, "field_tdr_date_value": year, "page": "", "_format": "csv"})
+    except RuntimeError as e:
+        if year == TODAY.year and str(e).startswith("HTTP 404"):
+            return []
+        raise
+    return list(csv.reader(io.StringIO(r.text)))
+
+
 def treasury_cols(kind: str, years: tuple) -> dict:
     """{ngày ISO: {tên cột viết hoa: giá trị}} từ CSV ngày của Treasury (kind: yield | real)."""
     typ = "daily_treasury_yield_curve" if kind == "yield" else "daily_treasury_real_yield_curve"
     out: dict[str, dict] = {}
     for year in years:
-        r = get(TREASURY_URL.format(y=year), {"type": typ, "field_tdr_date_value": year, "page": "", "_format": "csv"})
-        rows = list(csv.reader(io.StringIO(r.text)))
+        rows = treasury_rows(typ, year)
+        if not rows:
+            continue
         hdr = [h.strip().upper() for h in rows[0]]
         for row in rows[1:]:
             if row and row[0]:

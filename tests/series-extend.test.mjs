@@ -116,3 +116,55 @@ test('mọi máy chủ FRED đều 403 thì báo lỗi đầu tiên, thử đún
   assert.match(r.error, /403/);
   assert.equal(r.calls.length, 3);
 });
+
+// Đầu năm Treasury chưa có tệp năm mới (404): nguồn phụ vẫn dùng số năm trước; năm cũ 404 vẫn báo lỗi.
+const TSY_CODE = `
+import json, sys, datetime as dt
+try:
+    import update as u
+except ImportError:
+    print("null"); sys.exit(0)
+mode = sys.stdin.read().strip()
+u.TODAY = dt.date(2027, 1, 2)
+class R:
+    def __init__(self, text): self.text = text
+def fake_get(url, params=None, **k):
+    y = params["field_tdr_date_value"]
+    if y == 2027 or (mode == "old404" and y == 2026):
+        raise RuntimeError("HTTP 404: 404 Page not found")
+    real = "real" in params["type"]
+    hdr = "Date,5 YR" if real else "Date,3 Mo,2 Yr,5 Yr,10 Yr"
+    row = "12/31/2026,1.50" if real else "12/31/2026,3.60,3.48,3.70,4.17"
+    return R(hdr + "\\n" + row + "\\n")
+u.get = fake_get
+out = {}
+for name, fn in (("t10", lambda: u.f_treasury_10y()), ("t2", lambda: u.f_treasury(("2 Yr", None))),
+                 ("be5", lambda: u.f_treasury(("5 Yr", "real:5 YR")))):
+    try:
+        out[name] = fn()[0]
+    except Exception as e:
+        out[name] = "lỗi: " + str(e)
+print(json.dumps(out))
+`;
+
+function tsy(mode) {
+  const r = spawnSync('python3', ['-c', TSY_CODE], { cwd: JOBS, input: mode, encoding: 'utf8' });
+  if (r.error) return null;
+  assert.equal(r.status, 0, r.stderr);
+  return JSON.parse(r.stdout);
+}
+
+test('2/1: tệp Treasury năm mới chưa có (404) thì vẫn nối được phiên 31/12 của năm trước', (t) => {
+  const r = tsy('new404');
+  if (!r) return t.skip('không có python3 hoặc requests');
+  assert.deepEqual(r.t10, [['2026-12-31', 4.17]]);
+  assert.deepEqual(r.t2, [['2026-12-31', 3.48]]);
+  assert.deepEqual(r.be5, [['2026-12-31', 2.2]]);
+});
+
+test('tệp Treasury năm trước 404 thì vẫn báo lỗi nguồn phụ', (t) => {
+  const r = tsy('old404');
+  if (!r) return t.skip('không có python3 hoặc requests');
+  assert.match(r.t10, /^lỗi: HTTP 404/);
+  assert.match(r.t2, /^lỗi: HTTP 404/);
+});

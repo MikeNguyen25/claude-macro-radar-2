@@ -1,0 +1,42 @@
+{
+ "schemaVersion": 1,
+ "version": "2.14.2",
+ "date": "2027-01-02",
+ "createdAt": "2027-01-01T22:15:59Z",
+ "kind": "fix",
+ "title": "Đầu năm mới: lợi suất Mỹ không còn kẹt ở số năm cũ",
+ "summary": "Từ 1/1/2027 Treasury chưa có tệp số liệu năm 2027 (trả 404), làm hỏng cả nguồn phụ của lợi suất 10 năm, 2 năm, chênh 10 năm–2 năm, 10 năm–3 tháng và lạm phát kỳ vọng 5 năm. Nay tệp năm mới chưa có thì vẫn lấy số năm trước.",
+ "story": "Giờ khi FRED trễ hay bị chặn vào những ngày đầu năm, lợi suất 10 năm Mỹ trên trang vẫn được nối phiên 31/12 từ Treasury, thay vì đứng ở 30/12 và QA báo 5 dòng \"lỗi nguồn phụ\".",
+ "changes": [
+  "Job số liệu: đọc tệp Treasury từng năm riêng; tệp năm hiện tại trả 404 (trước phiên đầu tiên của năm) thì bỏ qua và dùng số năm trước. Tệp năm cũ lỗi thì vẫn báo lỗi như trước.",
+  "Áp dụng cho nguồn phụ và nguồn đối chiếu của lợi suất 10 năm, và nguồn phụ của lợi suất 2 năm, chênh 10 năm–2 năm, 10 năm–3 tháng, lạm phát kỳ vọng 5 năm.",
+  "Lần gọi thử nguồn sáng thứ Hai: tuần đầu tháng Giêng gọi thử tệp Treasury năm trước, không báo lỗi giả.",
+  "Thêm 2 kiểm thử: năm mới 404 vẫn nối được phiên 31/12; năm cũ 404 vẫn báo lỗi."
+ ],
+ "why": "Lợi suất 10 năm Mỹ là một trong 14 tài sản được dự báo; số cũ một phiên làm dự báo và radar vĩ mô chạy trên giá lỗi thời.",
+ "where": [
+  {
+   "label": "Độ tin cậy, chất lượng số liệu",
+   "route": "do-tin-cay"
+  },
+  {
+   "label": "Tài sản, lợi suất 10 năm Mỹ",
+   "route": "tai-san-ust10y"
+  }
+ ],
+ "metrics": [
+  {
+   "label": "Chuỗi báo \"lỗi nguồn phụ\" do Treasury 404 (QA 1/1/2027)",
+   "before": "5",
+   "after": "0 trong kiểm thử giả lập 404"
+  },
+  {
+   "label": "Ngày giá cuối của lợi suất 10 năm Mỹ trong data/ sáng 2/1",
+   "before": "30/12/2026",
+   "after": "nối 31/12 ở lượt chạy job kế tiếp nếu FRED vẫn trễ"
+  }
+ ],
+ "forecastImpact": "none",
+ "forecastNote": "Mã dự báo không đổi: A/B 28/28 mục giống hệt trên số liệu 2/1/2027. Sửa nguồn số liệu (jobs/): lượt job kế tiếp có thể thêm phiên 31/12 cho lợi suất Mỹ, A/B không bắt được loại thay đổi này.",
+ "by": "Claude · tác vụ cải tiến 05:13"
+}
