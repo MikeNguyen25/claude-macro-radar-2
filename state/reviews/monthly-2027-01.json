@@ -1,0 +1,338 @@
+{
+ "schemaVersion": 1,
+ "month": "2027-01",
+ "date": "2027-01-01",
+ "version": "2.14.0",
+ "backtest": {
+  "1m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.24012,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0817,
+    "coverage": 0.8197,
+    "tailSkill": 0.09089
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24745,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0167,
+    "coverage": 0.7993,
+    "tailSkill": 0.00634
+   },
+   "cmd_fx": {
+    "champion": "M1",
+    "brier": 0.25308,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0542,
+    "coverage": 0.8014,
+    "tailSkill": 0.03925
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.2555,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0825,
+    "coverage": 0.7992,
+    "tailSkill": 0.02664
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25381,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0384,
+    "coverage": 0.8129,
+    "tailSkill": 0.01537
+   }
+  },
+  "3m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.2287,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.1301,
+    "coverage": 0.815,
+    "tailSkill": 0.06838
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24977,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0819,
+    "coverage": 0.8182,
+    "tailSkill": 0.01069
+   },
+   "cmd_fx": {
+    "champion": "M5",
+    "brier": 0.23832,
+    "skill": 0.03407,
+    "pBetter": 0.9945,
+    "ece": 0.0513,
+    "coverage": 0.789,
+    "tailSkill": 0.02612
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.25228,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0703,
+    "coverage": 0.7897,
+    "tailSkill": 0.02291
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25595,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0836,
+    "coverage": 0.8166,
+    "tailSkill": 0.0018
+   }
+  }
+ },
+ "live": {
+  "1m": {
+   "cmd_fx": {
+    "intervals": 1,
+    "skill": 0,
+    "pBetter": 0
+   },
+   "crypto": {
+    "intervals": 1,
+    "skill": 0,
+    "pBetter": 0
+   },
+   "us_eq": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "sea": {
+    "intervals": 1,
+    "skill": 0,
+    "pBetter": 0
+   },
+   "vn": {
+    "intervals": 1,
+    "skill": 0,
+    "pBetter": 0
+   }
+  },
+  "3m": {
+   "cmd_fx": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "crypto": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "us_eq": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "sea": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   },
+   "vn": {
+    "intervals": 0,
+    "skill": null,
+    "pBetter": null
+   }
+  }
+ },
+ "champion": {
+  "us_eq": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "sea": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "cmd_fx": {
+   "1m": "M1",
+   "3m": "M5"
+  },
+  "vn": {
+   "1m": "M1",
+   "3m": "M1"
+  },
+  "crypto": {
+   "1m": "M1",
+   "3m": "M1"
+  }
+ },
+ "postmortems": [
+  {
+   "id": "2026-11-22-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "usdvnd"
+   ]
+  },
+  {
+   "id": "2026-11-23-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "btc"
+   ]
+  },
+  {
+   "id": "2026-11-24-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "btc",
+    "vni"
+   ]
+  },
+  {
+   "id": "2026-11-25-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "vni"
+   ]
+  },
+  {
+   "id": "2026-11-26-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "vni"
+   ]
+  },
+  {
+   "id": "2026-11-27-1m",
+   "cause": "regime",
+   "causeLabel": "Đổi chế độ thị trường",
+   "assets": [
+    "btc"
+   ]
+  },
+  {
+   "id": "2026-11-28-1m",
+   "cause": "missing",
+   "causeLabel": "Mô hình thiếu biến",
+   "assets": [
+    "btc"
+   ]
+  },
+  {
+   "id": "2026-11-29-1m",
+   "cause": "missing",
+   "causeLabel": "Mô hình thiếu biến",
+   "assets": [
+    "btc"
+   ]
+  },
+  {
+   "id": "2026-12-01-1m",
+   "cause": "missing",
+   "causeLabel": "Mô hình thiếu biến",
+   "assets": [
+    "btc"
+   ]
+  }
+ ],
+ "experiments": [
+  {
+   "id": "exp-001",
+   "title": "Xu hướng chỉ dùng 3 và 12 tháng",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-002",
+   "title": "Vĩ mô thêm độ dốc lợi suất",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-003",
+   "title": "Vùng giá bootstrap phần dư",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-004",
+   "title": "Vùng giá nở theo VIX",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-005",
+   "title": "Tổ hợp tin M1 ít hơn",
+   "status": "shadow",
+   "reason": "qua cửa kiểm định ở vn (M5)"
+  },
+  {
+   "id": "exp-006",
+   "title": "Việt Nam dùng xuất khẩu",
+   "status": "shadow",
+   "reason": "qua cửa kiểm định ở vn (M5)"
+  },
+  {
+   "id": "exp-u20261225-1",
+   "title": "Xu hướng chia độ biến động cùng kỳ",
+   "status": "rejected",
+   "reason": "không nhóm nào vừa đạt p_better ≥ 0.9 so với M1, vừa tốt hơn chính mô hình đó ở cấu hình hiện hành và tốt hơn nhà vô địch ở cả hai nửa giai đoạn"
+  },
+  {
+   "id": "exp-pm-2027-01-tail",
+   "title": "Rủi ro đuôi từ postmortem 2027-01",
+   "status": "proposed",
+   "reason": null
+  },
+  {
+   "id": "exp-pm-2027-01-regime",
+   "title": "Đổi chế độ từ postmortem 2027-01",
+   "status": "proposed",
+   "reason": null
+  }
+ ],
+ "optimize": {
+  "accepted": true,
+  "reason": "bộ thay đổi tốt hơn bộ cũ với p_better 1",
+  "changes": [
+   {
+    "key": "driftShrink",
+    "from": 0.5,
+    "to": 0.425,
+    "gain": 0.000405
+   }
+  ]
+ },
+ "qaIssues": [
+  "Nasdaq Composite: giá cũ hơn S&P 500 1 phiên (còn giá 30/12, S&P 500 đã có 31/12)",
+  "VIX: giá cũ hơn S&P 500 1 phiên (còn giá 30/12, S&P 500 đã có 31/12)",
+  "Lợi suất 10 năm Mỹ: giá cũ hơn S&P 500 1 phiên (còn giá 30/12, S&P 500 đã có 31/12)",
+  "Dầu Brent: giá cũ hơn Vàng 1 phiên (còn giá 30/12, Vàng đã có 31/12)",
+  "ust10y: không nối được nguồn phụ (lỗi nguồn phụ)",
+  "us_ff: nối 1 phiên từ NY Fed, lãi suất quỹ liên bang hiệu dụng (EFFR) (2026-12-30 → 2026-12-30)",
+  "cn_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
+  "w_boj: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar",
+  "w_th_policy: giữ số cũ RuntimeError: HTTP 503: body { font-family: \"Helvetica Neue\", Helvetica, Arial, sans-serif; line-height: 1.66666667; font-size: 16px; color: #333; background-color: #fff; mar"
+ ],
+ "next": [
+  "exp-pm-2027-01-tail: Rủi ro đuôi từ postmortem 2027-01",
+  "exp-pm-2027-01-regime: Đổi chế độ từ postmortem 2027-01"
+ ]
+}

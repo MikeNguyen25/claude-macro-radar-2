@@ -1,0 +1,173 @@
+{
+ "schemaVersion": 1,
+ "version": "2.14.1",
+ "date": "2027-01-01",
+ "from": "2.14.0",
+ "events": [
+  {
+   "kind": "patch",
+   "type": "config",
+   "text": "Tối ưu 1 tham số (driftShrink 0.5→0.425)"
+  }
+ ],
+ "snapshot": {
+  "config": {
+   "tail": {
+    "brent": {
+     "1m": 0.095,
+     "3m": 0.165
+    },
+    "us_eq": {
+     "1m": 0.06,
+     "3m": 0.085
+    },
+    "sea": {
+     "1m": 0.05,
+     "3m": 0.08
+    },
+    "usdvnd": {
+     "1m": 0.005,
+     "3m": 0.005
+    },
+    "ust10y": {
+     "1m": 0.3,
+     "3m": 0.5
+    },
+    "gold": {
+     "1m": 0.045,
+     "3m": 0.055
+    },
+    "vn": {
+     "1m": 0.065,
+     "3m": 0.115
+    },
+    "crypto": {
+     "1m": 0.225,
+     "3m": 0.425
+    }
+   },
+   "params": {
+    "driftShrink": 0.425
+   }
+  },
+  "configVersion": 2,
+  "champion": {
+   "us_eq": {
+    "1m": "M1",
+    "3m": "M1"
+   },
+   "sea": {
+    "1m": "M1",
+    "3m": "M1"
+   },
+   "cmd_fx": {
+    "1m": "M1",
+    "3m": "M5"
+   },
+   "vn": {
+    "1m": "M1",
+    "3m": "M1"
+   },
+   "crypto": {
+    "1m": "M1",
+    "3m": "M1"
+   }
+  }
+ },
+ "metrics": {
+  "1m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.24012,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0817,
+    "coverage": 0.8148,
+    "tailSkill": 0.09084
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24745,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0167,
+    "coverage": 0.7977,
+    "tailSkill": 0.00725
+   },
+   "cmd_fx": {
+    "champion": "M1",
+    "brier": 0.25308,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0542,
+    "coverage": 0.8005,
+    "tailSkill": 0.03958
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.2555,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0825,
+    "coverage": 0.811,
+    "tailSkill": 0.02818
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25381,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0384,
+    "coverage": 0.8112,
+    "tailSkill": 0.01739
+   }
+  },
+  "3m": {
+   "us_eq": {
+    "champion": "M1",
+    "brier": 0.2287,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.1301,
+    "coverage": 0.8183,
+    "tailSkill": 0.07108
+   },
+   "sea": {
+    "champion": "M1",
+    "brier": 0.24977,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0819,
+    "coverage": 0.8148,
+    "tailSkill": 0.01113
+   },
+   "cmd_fx": {
+    "champion": "M5",
+    "brier": 0.23832,
+    "skill": 0.03407,
+    "pBetter": 0.9945,
+    "ece": 0.0513,
+    "coverage": 0.7881,
+    "tailSkill": 0.02592
+   },
+   "vn": {
+    "champion": "M1",
+    "brier": 0.25228,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0703,
+    "coverage": 0.8016,
+    "tailSkill": 0.02609
+   },
+   "crypto": {
+    "champion": "M1",
+    "brier": 0.25595,
+    "skill": 0,
+    "pBetter": 0.5,
+    "ece": 0.0836,
+    "coverage": 0.8253,
+    "tailSkill": 0.00612
+   }
+  }
+ }
+}

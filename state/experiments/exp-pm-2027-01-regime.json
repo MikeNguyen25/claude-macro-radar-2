@@ -1,0 +1,19 @@
+{
+ "schemaVersion": 1,
+ "id": "exp-pm-2027-01-regime",
+ "title": "Đổi chế độ từ postmortem 2027-01",
+ "status": "proposed",
+ "hypothesis": "6 sự kiện trượt khi chế độ rủi ro đổi; thử tổ hợp nhạy hơn với log score gần đây.",
+ "override": {
+  "params": {
+   "ensembleEta": 1.5
+  }
+ },
+ "createdAt": "2027-01-01",
+ "history": [
+  {
+   "date": "2027-01-01",
+   "status": "proposed"
+  }
+ ]
+}

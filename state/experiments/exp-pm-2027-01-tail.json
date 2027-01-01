@@ -1,0 +1,17 @@
+{
+ "schemaVersion": 1,
+ "id": "exp-pm-2027-01-tail",
+ "title": "Rủi ro đuôi từ postmortem 2027-01",
+ "status": "proposed",
+ "hypothesis": "3 sự kiện trượt không do số liệu hay sự kiện bất ngờ; thử vùng giá nở theo VIX mạnh hơn.",
+ "override": {
+  "riskBandMultiplier": 0.2
+ },
+ "createdAt": "2027-01-01",
+ "history": [
+  {
+   "date": "2027-01-01",
+   "status": "proposed"
+  }
+ ]
+}
