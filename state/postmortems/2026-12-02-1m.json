@@ -1,0 +1,41 @@
+{
+ "schemaVersion": 1,
+ "id": "2026-12-02-1m",
+ "fd": "2026-12-02",
+ "h": "1m",
+ "end": "2027-01-01",
+ "cause": "missing",
+ "causeLabel": "Mô hình thiếu biến",
+ "assets": [
+  "btc",
+  "doge"
+ ],
+ "evidence": [
+  {
+   "a": "btc",
+   "p": 0.544,
+   "y": 0,
+   "ret": -0.231879,
+   "band": [
+    -0.177,
+    -0.0031,
+    0.1709
+   ],
+   "outside": true
+  },
+  {
+   "a": "doge",
+   "p": 0.467,
+   "y": 0,
+   "ret": -0.293562,
+   "band": [
+    -0.2798,
+    -0.0211,
+    0.2376
+   ],
+   "outside": true
+  }
+ ],
+ "lesson": "Đề xuất giả thuyết: thêm biến giải thích cho nhóm của các tài sản trên.",
+ "createdAt": "2027-01-02"
+}
